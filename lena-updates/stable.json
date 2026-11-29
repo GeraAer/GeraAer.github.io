@@ -3,42 +3,56 @@
   "channels": {
     "pocket": {
       "packageName": "com.lenalab.homev01",
-      "versionCode": 15,
-      "versionName": "0.4.9",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.4.9/LenaNightshift-Pocket.apk",
-      "sha256": "914f08629f52132610eb090343015bd3ec38710a07814da29c6ea62f0d85f3cf",
-      "size": 45234537,
+      "versionCode": 16,
+      "versionName": "0.5.0",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Pocket.apk",
+      "sha256": "9f74eeebe41f345d8eaf4372f6d93a9197ec32ee7d962d38a9257eccf9a813dc",
+      "size": 45292645,
       "deltas": [
         {
           "fromVersionCode": 13,
           "fromSha256": "9e45551b021a5e3e52b94efafe5baf91e26fa8f325352982de8e3197df55a5d0",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.4.9/LenaNightshift-Pocket-13-to-15.lnd",
-          "size": 25387374,
-          "sha256": "15cbbdbe54e7ba7c237c44904d77cd849df8ccdb8627f0a0fd205734f1b60264"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Pocket-13-to-16.lnd",
+          "size": 25445462,
+          "sha256": "5f40b660b919f6e74b59c627e2604aca56908332210da00f37e1323a967a670f"
+        },
+        {
+          "fromVersionCode": 15,
+          "fromSha256": "914f08629f52132610eb090343015bd3ec38710a07814da29c6ea62f0d85f3cf",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Pocket-15-to-16.lnd",
+          "size": 24263031,
+          "sha256": "70db221c5a8ecbb217675f11e4f4a22b691f1a351753221431a71f7ca4d7ae6e"
         }
       ]
     },
     "rokid": {
       "packageName": "com.lenalab.homev01.rokid",
-      "versionCode": 15,
-      "versionName": "0.4.9",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.4.9/LenaNightshift-Rokid.apk",
-      "sha256": "48b49d0c74011e419affe481c88cf1e217a845b3e3bec8dc7dd7323ac8ed2b20",
-      "size": 43754259,
+      "versionCode": 16,
+      "versionName": "0.5.0",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid.apk",
+      "sha256": "3e0ae897ef9035ddc99eb441a7ae7aebc2ea1cbd00798d4311b18ee9819f188e",
+      "size": 43810579,
       "deltas": [
         {
           "fromVersionCode": 13,
           "fromSha256": "1b38715188169a1fec4c78037c21c0c47e0868ca81dd3cb06b657419189c8a41",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.4.9/LenaNightshift-Rokid-13-to-15.lnd",
-          "size": 26606886,
-          "sha256": "874d3387df187f340eb5946f1d61adf8d30cfce0052805f0fe453d998d0472ba"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-13-to-16.lnd",
+          "size": 26732852,
+          "sha256": "35df5461ffc509d451155004d8f47e42d95a89ca3434fef1818105d321ea8064"
         },
         {
           "fromVersionCode": 14,
           "fromSha256": "9f18de1733c7c155731e7ff1807dd1111a44fb2dbd8b9085c0d24dd2adbad31a",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.4.9/LenaNightshift-Rokid-14-to-15.lnd",
-          "size": 26606971,
-          "sha256": "f7acbbeb0db64f3ccf1336327e8225dc69452f1788507383178f14929ce6cab0"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-14-to-16.lnd",
+          "size": 26732977,
+          "sha256": "b7353eac9e5437e10daf84f4cce71a8b28f0147784c3cfce141ad015f9841965"
+        },
+        {
+          "fromVersionCode": 15,
+          "fromSha256": "48b49d0c74011e419affe481c88cf1e217a845b3e3bec8dc7dd7323ac8ed2b20",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-15-to-16.lnd",
+          "size": 25514577,
+          "sha256": "132d137366c59881593baa84e3a085054ec1fb742f300fc5eaae5011c3719a4b"
         }
       ]
     }
