@@ -34,32 +34,39 @@
     },
     "rokid": {
       "packageName": "com.lenalab.homev01.rokid",
-      "versionCode": 16,
-      "versionName": "0.5.0",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid.apk",
-      "sha256": "3e0ae897ef9035ddc99eb441a7ae7aebc2ea1cbd00798d4311b18ee9819f188e",
-      "size": 43810579,
+      "versionCode": 20,
+      "versionName": "0.5.3",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.3/LenaNightshift-Rokid.apk",
+      "sha256": "af088785db1b4d31d7530f6a77ec1a333ac67255ec647020b950145fd6fcc720",
+      "size": 44013633,
       "deltas": [
         {
-          "fromVersionCode": 13,
-          "fromSha256": "1b38715188169a1fec4c78037c21c0c47e0868ca81dd3cb06b657419189c8a41",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-13-to-16.lnd",
-          "size": 26732852,
-          "sha256": "35df5461ffc509d451155004d8f47e42d95a89ca3434fef1818105d321ea8064"
+          "fromVersionCode": 16,
+          "fromSha256": "3e0ae897ef9035ddc99eb441a7ae7aebc2ea1cbd00798d4311b18ee9819f188e",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.3/LenaNightshift-Rokid-16-to-20.lnd",
+          "size": 25977930,
+          "sha256": "ef43c6509b2690c4bafdb220611bd7dc620737378d03e4344c6fc867a46308a7"
         },
         {
-          "fromVersionCode": 14,
-          "fromSha256": "9f18de1733c7c155731e7ff1807dd1111a44fb2dbd8b9085c0d24dd2adbad31a",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-14-to-16.lnd",
-          "size": 26732977,
-          "sha256": "b7353eac9e5437e10daf84f4cce71a8b28f0147784c3cfce141ad015f9841965"
+          "fromVersionCode": 17,
+          "fromSha256": "a6147b61606942e55a6d078b87bf8378d42ea110bba649c342f6130db4e08c30",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.3/LenaNightshift-Rokid-17-to-20.lnd",
+          "size": 25908272,
+          "sha256": "a7ff9e4a5b8f7bdef7797c1d17a26b8df333ed21e8072e8c2673236fc19bc66a"
         },
         {
-          "fromVersionCode": 15,
-          "fromSha256": "48b49d0c74011e419affe481c88cf1e217a845b3e3bec8dc7dd7323ac8ed2b20",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.0/LenaNightshift-Rokid-15-to-16.lnd",
-          "size": 25514577,
-          "sha256": "132d137366c59881593baa84e3a085054ec1fb742f300fc5eaae5011c3719a4b"
+          "fromVersionCode": 18,
+          "fromSha256": "d04dab19581755e230e6bb0ee9a963ff9f0e21980fc6926ab0b5c32b50517bf6",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.3/LenaNightshift-Rokid-18-to-20.lnd",
+          "size": 25680220,
+          "sha256": "ad461af250133d67a98d5e1af8bff215c1834bd16eca93c4a9300ef3f5f1c901"
+        },
+        {
+          "fromVersionCode": 19,
+          "fromSha256": "5add2579f65cc86defeda0374b98cfab3f8854f4cbd620b65a5504dfbe7e907b",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.3/LenaNightshift-Rokid-19-to-20.lnd",
+          "size": 25610891,
+          "sha256": "146adf42a59ab776734a7989ca8a52cb731476ebda7dff085565d6e1056c2872"
         }
       ]
     }
