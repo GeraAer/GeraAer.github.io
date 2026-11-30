@@ -3,32 +3,25 @@
   "channels": {
     "pocket": {
       "packageName": "com.lenalab.homev01",
-      "versionCode": 17,
-      "versionName": "0.5.1",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1/LenaNightshift-Pocket.apk",
-      "sha256": "0c1a081f025ae6326162eaba4743f06bb7b7a0435df13064e250d2b3feb6c5f0",
-      "size": 45391073,
+      "versionCode": 18,
+      "versionName": "0.5.1.1",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1.1/LenaNightshift-Pocket.apk",
+      "sha256": "f9620cc3b3e17724681226fea4327d9135726eb38f6e7203ed30c2dfcb05b11a",
+      "size": 45409169,
       "deltas": [
         {
           "fromVersionCode": 13,
           "fromSha256": "9e45551b021a5e3e52b94efafe5baf91e26fa8f325352982de8e3197df55a5d0",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1/LenaNightshift-Pocket-13-to-17.lnd",
-          "size": 25476666,
-          "sha256": "65ac7e04231fad07c9bb53c6283fa0b5a7048c6c03d046937748deb07f60ba6d"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1.1/LenaNightshift-Pocket-13-to-18.lnd",
+          "size": 25551872,
+          "sha256": "a1ed0a9c8920fb5f917fc51009e00fd46ec19ca91ab32a5094b7a0ab743ceeb3"
         },
         {
-          "fromVersionCode": 15,
-          "fromSha256": "914f08629f52132610eb090343015bd3ec38710a07814da29c6ea62f0d85f3cf",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1/LenaNightshift-Pocket-15-to-17.lnd",
-          "size": 24361469,
-          "sha256": "fc1bed6f19c095d87dbf31a9ebc222b69db31b724dcd4c59ff174cac38b9c470"
-        },
-        {
-          "fromVersionCode": 16,
-          "fromSha256": "9f74eeebe41f345d8eaf4372f6d93a9197ec32ee7d962d38a9257eccf9a813dc",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1/LenaNightshift-Pocket-16-to-17.lnd",
-          "size": 24361469,
-          "sha256": "8946e89dde0165b1eefdae07f9ed23ae6c57029e3296ed438df69507af676213"
+          "fromVersionCode": 17,
+          "fromSha256": "0c1a081f025ae6326162eaba4743f06bb7b7a0435df13064e250d2b3feb6c5f0",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.5.1.1/LenaNightshift-Pocket-17-to-18.lnd",
+          "size": 24220451,
+          "sha256": "9ffe15dd39a103ab73bb5f5bfaad5da60c4a6b3cdeec2538a02f0e7c34848f22"
         }
       ]
     },
