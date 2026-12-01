@@ -1,0 +1,50 @@
+body.portfolio-shell #hero.mayflare-hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;min-height:560px;padding-block:65px;background:linear-gradient(125deg,#fff7f4,#f0e8fb)}
+.mayflare-hero .cafe-hero-copy{max-width:none}
+.mayflare-hero h1{overflow-wrap:anywhere}
+.mayflare-hero .cafe-hero-actions{flex-wrap:wrap}
+.mayflare-field{position:relative;display:grid;isolation:isolate;align-items:stretch;min-width:0;margin:0;aspect-ratio:1;max-height:540px;width:100%;overflow:hidden;border-radius:46% 46% 20px 20px;background:radial-gradient(ellipse at 52% 46%,#482344 0%,#161328 62%,#0d1022);color:#f7e9f0;box-shadow:0 16px 40px #36182d30}
+.mayflare-field canvas{position:absolute;inset:0;width:100%;height:100%}
+.mayflare-field figcaption{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:12px;font:600 clamp(8px,1.2vw,11px)/1.25 monospace;letter-spacing:.06em}
+.mayflare-motion{position:absolute;right:14px;bottom:39px;padding:.35rem .65rem;border:1px solid #eed5e288;border-radius:4px;background:#161328;color:#fff;font:inherit;font-size:.75rem}
+.mayflare-motion[hidden],.mayflare-collection[hidden],.mayflare-shelf[hidden],.mayflare-lena[hidden],.mayflare-grid [hidden]{display:none!important}
+.cafe-projects #project-collections{display:block}
+.mayflare-collection{margin-block:2rem 4rem;scroll-margin-top:100px}
+.mayflare-collection-title{border-top:2px solid #c384a6;padding-block:1.4rem}
+.mayflare-art .mayflare-collection-title{border-color:#7e6aaf}
+.mayflare-collection-title>p:first-child{font:700 .78rem/1.5 monospace;letter-spacing:.13em;color:#69526e}
+.mayflare-collection-title h2{font-size:clamp(2rem,5vw,3rem);margin-top:.2rem}
+.mayflare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mayflare-lena .visual-work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;border-color:#aa93c6}
+.mayflare-shelf{margin-top:2.3rem}
+.mayflare-shelf>h3{font-size:1.38rem}
+@media(max-width:780px){body.portfolio-shell #hero.mayflare-hero{grid-template-columns:1fr;min-height:0;padding:38px 24px;gap:26px}.mayflare-field{max-width:480px;justify-self:center}.mayflare-grid,.mayflare-lena .visual-work{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mayflare-field *{transition:none!important;animation:none!important}}
+
+body.portfolio-shell #hero.mayflare-hero{background:radial-gradient(ellipse at 84% 45%,#3e223c,#231625 58%,#1c1524)}
+html[data-cafe-theme=day] body.portfolio-shell #hero.mayflare-hero{background:linear-gradient(125deg,#fff7f4,#f0e8fb)}
+.mayflare-collection-title>p:first-child{color:#cda5ca}
+html[data-cafe-theme=day] .mayflare-collection-title>p:first-child{color:#69526e}
+
+.mayflare-mascots{width:min(1216px,calc(100% - 64px));margin:4rem auto;border-block:1px solid var(--cafe-outline,#735c78);padding:2rem 0 2.7rem}
+.mayflare-mascots h2{font-size:clamp(2rem,5vw,3.3rem);margin:.22em 0}
+.mayflare-mascots header>p:last-child,.mayflare-mascot-content>p{color:var(--cafe-muted,#c9b0c6)}
+.mayflare-mascot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1.35rem;align-items:start}
+.mayflare-mascot{--signal:#f3a4c1;color:#f6edf5;background:#231b2d;border:1px solid #674763;border-radius:14px;overflow:hidden}
+.mayflare-mascot--iris{--signal:#9de2d8;background:#1c2831;border-color:#427474}
+.mayflare-mascot summary{padding:16px 20px;list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mayflare-mascot summary:focus-visible{outline:2px solid var(--signal);outline-offset:-4px;border-radius:12px}
+.mayflare-mascot summary::-webkit-details-marker{display:none}
+.mayflare-mascot summary mark,.mayflare-mascot summary small,.mayflare-mascot-toggle{display:block;color:var(--signal);font:700 .7rem/1.4 monospace;letter-spacing:.10em}
+.mayflare-mascot summary strong{display:block;font-size:1.5rem}
+.mayflare-mascot:not([open]) .mayflare-mascot-toggle span:last-child,.mayflare-mascot[open] .mayflare-mascot-toggle span:first-child{display:none}
+.mayflare-mascot-content{padding:0 13px}
+.mayflare-mascot-content>p{color:#eee0ed;margin:10px 6px 15px}
+.mayflare-mascot-image{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:#191726}
+.mayflare-mascot-image img{display:block;width:100%;height:auto}
+.mayflare-mascot[open] .mayflare-mascot-image img{animation:mascot-reveal .71s both steps(14,end)}
+.mayflare-mascot-scan{pointer-events:none;position:absolute;inset:0;opacity:.17;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--signal) 4px 5px,transparent 6px 9px)}
+.mayflare-mascot[open] .mayflare-mascot-scan:after{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--signal);box-shadow:0 0 14px 7px var(--signal);animation:mascot-scan .71s both}
+@keyframes mascot-reveal{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes mascot-scan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+@media(max-width:670px){.mayflare-mascots{width:calc(100% - 40px);margin:2.4rem auto}.mayflare-mascot-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mayflare-mascot[open] .mayflare-mascot-image img,.mayflare-mascot[open] .mayflare-mascot-scan:after{animation:none!important}.mayflare-mascot-scan:after{display:none}}
