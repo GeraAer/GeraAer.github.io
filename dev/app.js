@@ -117,7 +117,7 @@ function comparison(entry){
     if(response.status===401&&generation===attempt)gate();
     if(!response.ok)throw Error('暂时读不到实机记录，请重试。');
     const blob=await response.blob();
-    if(generation!==attempt)return null;
+    if(generation!==attempt||!pair.isConnected)return null;
     const url=URL.createObjectURL(blob);evidenceUrls.add(url);
     const visual=el(spec.type.startsWith('video/')?'video':'img');
     if(visual.tagName==='VIDEO'){visual.controls=true;visual.playsInline=true;visual.preload='metadata';}else visual.alt=spec.caption;
@@ -182,21 +182,46 @@ function teamNotes(column){
  block.append(el('h4','团队记录'),list,status,more,form);
  return {block,load:()=>{if(!loaded)read();}};
 }
-function drawColumns(columns){
- $('columns').replaceChildren(...columns.map(column=>{
-  const details=el('details',undefined,'ticket work-column');details.id=column.id;
-  const summary=el('summary');summary.append(el('strong',column.title,'title'),el('span',column.status,'badge'));
-  const body=el('article');body.append(el('h3','命题原文'),el('p',column.original,'original-brief'),el('h3','开发记录与实机对照'));
-  if(!column.entries.length)body.append(el('p','尚待提交改进前后实机截图或录像。','muted'));
-  for(const entry of column.entries){
-   const record=el('section',undefined,'column-record');
-   record.append(el('small',entry.date+' · '+entry.platform),el('h4',entry.title),el('p',entry.observation),comparison(entry));
-   body.append(record);
-  }
-  const notes=teamNotes(column);
-  details.addEventListener('toggle',()=>{if(details.open)notes.load();});
-  body.append(notes.block);details.append(summary,body);return details;
+function createColumn(column){
+ const details=el('details',undefined,'ticket work-column');details.id=column.id;
+ const summary=el('summary');summary.append(el('strong','','title'),el('span','','badge'));
+ const body=el('article'),notes=teamNotes(column);
+ body.append(el('h3','命题原文'),el('p','','original-brief'),el('h3','开发记录与实机对照'),el('div',undefined,'records'),notes.block);
+ details.addEventListener('toggle',()=>{if(details.open)notes.load();});
+ details.append(summary,body);return details;
+}
+function updateRecords(container,entries){
+ for(const visual of container.querySelectorAll('img,video')){
+  if(evidenceUrls.delete(visual.src))URL.revokeObjectURL(visual.src);
+ }
+ if(!entries.length){
+  container.replaceChildren(el('p','尚待提交改进前后实机截图或录像。','muted'));return;
+ }
+ container.replaceChildren(...entries.map(entry=>{
+  const record=el('section',undefined,'column-record');
+  record.append(el('small',[entry.date,entry.platform].filter(Boolean).join(' · ')),el('h4',entry.title),el('p',entry.observation));
+  if(entry.before?.url&&entry.after?.url)record.append(comparison(entry));
+  return record;
  }));
+}
+function drawColumns(columns,previous){
+ const container=$('columns');
+ const existing=new Map([...container.children].map(node=>[node.id,node]));
+ const last=new Map(previous.map(column=>[column.id,column]));
+ for(const [index,column] of columns.entries()){
+  const details=existing.get(column.id)||createColumn(column);
+  existing.delete(column.id);
+  const old=last.get(column.id);
+  if(old?.title!==column.title)details.querySelector('summary .title').textContent=column.title;
+  if(old?.status!==column.status)details.querySelector('summary .badge').textContent=column.status;
+  if(old?.original!==column.original)details.querySelector('.original-brief').textContent=column.original;
+  const entries=Array.isArray(column.entries)?column.entries:[];
+  if(!old||JSON.stringify(old.entries||[])!==JSON.stringify(entries))updateRecords(details.querySelector('.records'),entries);
+  if(container.children[index]!==details)container.insertBefore(details,container.children[index]||null);
+ }
+ for(const node of existing.values()){
+  updateRecords(node.querySelector('.records'),[]);node.remove();
+ }
 }
 function openLinkedItem(){
  if(!data)return;
@@ -214,14 +239,14 @@ function openLinkedItem(){
 }
 async function load(){
  const attempt=generation;
- const first=!data;
  const board=await api('/api/board');
  if(attempt!==generation)return;
+ const first=!data,previous=data?.columns||[],id=location.hash.slice(1);
  data=board;$('who').textContent='当前身份：'+data.actor;
- if(first)drawColumns(board.columns||[]);
+ drawColumns(board.columns||[],previous);
  options($('kind'),data.groups,true,$('kind').value);options($('state'),data.states,true,$('state').value);options($('new-kind'),data.groups,false,data.groups[0]);
  show('gate',false);show('board',true);setTab(tab);render();
- if(first)openLinkedItem();
+ if(first||(!previous.some(c=>c.id===id)&&board.columns?.some(c=>c.id===id)))openLinkedItem();
 }
 $('login').addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;busy=true;const f=e.currentTarget;
