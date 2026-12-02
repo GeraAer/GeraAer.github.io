@@ -7,3 +7,5 @@
 .work-column h3,.work-column h4{margin:1.25rem 0 .5rem}.column-record small,.team-note small{color:var(--dim)}
 .pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}
 .pair-grid figure{margin:0}.pair-grid img,.pair-grid video{display:block;width:100%;height:auto;margin:.45rem 0}.pair-grid figcaption{color:var(--dim)}
+.pair-grid figure button{margin-top:.5rem}.pair-grid .extra-clip{grid-column:1/-1;max-width:45rem}
+#capture-view{width:fit-content;max-width:96vw;max-height:94vh;overflow:auto}#capture-view figure{margin:.8rem 0 0}#capture-view img{display:block;max-width:100%;height:auto}

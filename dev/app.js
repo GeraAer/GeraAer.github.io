@@ -13,6 +13,7 @@ function gate(){
  if(posterUrl)URL.revokeObjectURL(posterUrl);
  for(const url of evidenceUrls)URL.revokeObjectURL(url);
  evidenceUrls.clear();$('columns').replaceChildren();
+ $('capture-view').close();$('capture-view').querySelector('figure').replaceChildren();
  posterUrl='';
  for(const id of ['tickets','assets','log','who','count'])$(id).replaceChildren();
  $('new-ticket').close();$('create').reset();
@@ -97,7 +98,7 @@ function setTab(name){
 }
 function comparison(entry){
  const pair=el('div',undefined,'capture-pair');
- const action=el('button','查看改进前后实机','subtle');
+ const action=el('button',entry.labels?'查看两张测试截图':'查看改进前后实机','subtle');
  action.type='button';
  const feedback=el('p','','muted');feedback.setAttribute('role','status');
  const output=el('div',undefined,'pair-grid');
@@ -105,7 +106,12 @@ function comparison(entry){
   const attempt=generation;
   action.disabled=true;feedback.textContent='正在读取实机记录…';
   try{
-   const figures=await Promise.all([['before','改进前'],['after','改进后']].map(async ([side,caption])=>{
+   const labels=entry.labels||['改进前','改进后'];
+   const sides=[['before',labels[0]],['after',labels[1]]];
+   if(entry.clip)sides.push(['clip',entry.clip.type.startsWith('video/')?'本次实机回放':'补充实机画面']);
+   if(entry.detail)sides.push(['detail','补充实机画面']);
+   if(entry.receipt)sides.push(['receipt','本单结算']);
+   const figures=await Promise.all(sides.map(async ([side,caption])=>{
     const spec=entry[side];
     const response=await request(spec.url);
     if(response.status===401&&generation===attempt)gate();
@@ -117,6 +123,16 @@ function comparison(entry){
     if(visual.tagName==='VIDEO'){visual.controls=true;visual.playsInline=true;visual.preload='metadata';}else visual.alt=spec.caption;
     visual.src=url;
     const figure=el('figure');figure.append(el('strong',caption),visual,el('figcaption',spec.caption+' · '+spec.build));
+    if(side!=='before'&&side!=='after')figure.className='extra-clip';
+    if(visual.tagName==='IMG'){
+     const enlarge=el('button','查看大图','subtle');enlarge.type='button';
+     enlarge.addEventListener('click',()=>{
+      const view=$('capture-view');
+      view.querySelector('figure').replaceChildren(visual.cloneNode(),el('figcaption',caption+' · '+spec.caption+' · '+spec.build));
+      view.showModal();
+     });
+     figure.append(enlarge);
+    }
     return figure;
    }));
    if(generation!==attempt)return;
@@ -127,6 +143,8 @@ function comparison(entry){
  action.addEventListener('click',display);
  pair.append(action,feedback,output);return pair;
 }
+$('close-capture').onclick=()=>$('capture-view').close();
+$('capture-view').addEventListener('close',()=>$('capture-view').querySelector('figure').replaceChildren());
 function teamNotes(column){
  const block=el('section'),list=el('div'),status=el('p','','muted'),more=el('button','展开更早记录','subtle');
  status.setAttribute('role','status');more.type='button';more.hidden=true;
