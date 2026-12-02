@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css"><script type="module" src="/dev/app.js"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css"><script type="module" src="/dev/app.js"></script></head>
 <body><main>
 <header><small>MAYFLARE / ART</small><h1>LENA <span>开发工单</span></h1><p>房间、玩法、美术与真机验证。</p></header>
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
@@ -6,6 +6,8 @@
 <section id="board" hidden>
 <nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="logout" class="subtle">退出</button></nav>
 <div id="tickets-panel">
+<section aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2><div id="columns"></div></section>
+<h2>工单列表</h2>
 <div class="filters"><label>搜索<input id="query" placeholder="编号、标题、负责人"></label><label>状态<select id="state"></select></label><label>分类<select id="kind"></select></label></div>
 <div id="tickets"></div></div>
 <div id="assets" hidden></div>

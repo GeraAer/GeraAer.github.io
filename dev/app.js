@@ -7,9 +7,12 @@ let data,tab='tickets',busy=false;
 const portfolio=location.origin==='https://mayflare.art';
 const apiOrigin=portfolio?'https://mayflare-lena-devlog.guoruizhinb.chatgpt.site':location.origin;
 let session='', generation=0, posterUrl='', posterRequest;
+const evidenceUrls=new Set();
 function gate(){
  generation++;session='';data=null;tab='tickets';posterRequest=null;
  if(posterUrl)URL.revokeObjectURL(posterUrl);
+ for(const url of evidenceUrls)URL.revokeObjectURL(url);
+ evidenceUrls.clear();$('columns').replaceChildren();
  posterUrl='';
  for(const id of ['tickets','assets','log','who','count'])$(id).replaceChildren();
  $('new-ticket').close();$('create').reset();
@@ -92,9 +95,97 @@ function setTab(name){
   return article;
  }));
 }
+function comparison(entry){
+ const pair=el('div',undefined,'capture-pair');
+ const action=el('button','查看改进前后实机','subtle');
+ action.type='button';
+ const feedback=el('p','','muted');feedback.setAttribute('role','status');
+ const output=el('div',undefined,'pair-grid');
+ async function display(){
+  const attempt=generation;
+  action.disabled=true;feedback.textContent='正在读取实机记录…';
+  try{
+   const figures=await Promise.all([['before','改进前'],['after','改进后']].map(async ([side,caption])=>{
+    const spec=entry[side];
+    const response=await request(spec.url);
+    if(response.status===401&&generation===attempt)gate();
+    if(!response.ok)throw Error('暂时读不到实机记录，请重试。');
+    const blob=await response.blob();
+    if(generation!==attempt)return null;
+    const url=URL.createObjectURL(blob);evidenceUrls.add(url);
+    const visual=el(spec.type.startsWith('video/')?'video':'img');
+    if(visual.tagName==='VIDEO'){visual.controls=true;visual.playsInline=true;visual.preload='metadata';}else visual.alt=spec.caption;
+    visual.src=url;
+    const figure=el('figure');figure.append(el('strong',caption),visual,el('figcaption',spec.caption+' · '+spec.build));
+    return figure;
+   }));
+   if(generation!==attempt)return;
+   output.replaceChildren(...figures);action.hidden=true;feedback.textContent='';
+  }catch(err){if(generation===attempt)feedback.textContent=err.message;}
+  finally{action.disabled=false;}
+ }
+ action.addEventListener('click',display);
+ pair.append(action,feedback,output);return pair;
+}
+function teamNotes(column){
+ const block=el('section'),list=el('div'),status=el('p','','muted'),more=el('button','展开更早记录','subtle');
+ status.setAttribute('role','status');more.type='button';more.hidden=true;
+ const form=el('form'),field=el('textarea'),save=el('button','追加记录');
+ field.maxLength=1500;field.required=true;
+ form.append(label('写一条开发或试玩记录',field),save);
+ const endpoint='/api/columns/'+column.id+'/notes';
+ const attempt=generation;
+ let next=null,loaded=false,busy=false;
+ async function read(reset=false){
+  if(busy||attempt!==generation)return;
+  busy=true;more.disabled=true;
+  try{
+   const result=await api(endpoint+(reset||!next?'':'?before='+next));
+   if(attempt!==generation)return;
+   if(reset)list.replaceChildren();
+   for(const row of result.items){
+    const note=el('div',undefined,'team-note');
+    note.append(el('small',row.author+' · '+new Date(row.created*1000).toLocaleString('zh-CN')),el('p',row.body));
+    list.append(note);
+   }
+   next=result.next;more.hidden=!next;more.textContent='展开更早记录';loaded=true;
+   status.textContent=list.childElementCount?'':'还没有团队手写记录。';
+  }catch(err){if(attempt===generation){status.textContent=err.message;more.hidden=false;more.textContent='重新读取';}}
+  finally{more.disabled=false;busy=false;}
+ }
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(save.disabled||busy||attempt!==generation||!field.value.trim())return;
+  save.disabled=true;
+  try{await api(endpoint,'POST',{body:field.value.trim()});if(attempt!==generation)return;field.value='';await read(true);}
+  catch(err){if(attempt===generation)status.textContent=err.message;}
+  finally{save.disabled=false;}
+ });
+ more.addEventListener('click',()=>read());
+ block.append(el('h4','团队记录'),list,status,more,form);
+ return {block,load:()=>{if(!loaded)read();}};
+}
+function drawColumns(columns){
+ $('columns').replaceChildren(...columns.map(column=>{
+  const details=el('details',undefined,'ticket work-column');details.id=column.id;
+  const summary=el('summary');summary.append(el('strong',column.title,'title'),el('span',column.status,'badge'));
+  const body=el('article');body.append(el('h3','命题原文'),el('p',column.original,'original-brief'),el('h3','开发记录与实机对照'));
+  if(!column.entries.length)body.append(el('p','尚待提交改进前后实机截图或录像。','muted'));
+  for(const entry of column.entries){
+   const record=el('section',undefined,'column-record');
+   record.append(el('small',entry.date+' · '+entry.platform),el('h4',entry.title),el('p',entry.observation),comparison(entry));
+   body.append(record);
+  }
+  const notes=teamNotes(column);
+  details.addEventListener('toggle',()=>{if(details.open)notes.load();});
+  body.append(notes.block);details.append(summary,body);return details;
+ }));
+}
 function openLinkedItem(){
  if(!data)return;
  const item=location.hash.slice(1);
+ if(data.columns?.some(column=>column.id===item)){
+  setTab('tickets');const section=$(item);section.open=true;section.scrollIntoView({block:'start'});return;
+ }
  if(item==='log'||item==='assets'){setTab(item);return;}
  if(item==='feedback'){setTab('tickets');if(!$('new-ticket').open)$('add').click();return;}
  if(/^LENA-\d+$/i.test(item)){
@@ -109,6 +200,7 @@ async function load(){
  const board=await api('/api/board');
  if(attempt!==generation)return;
  data=board;$('who').textContent='当前身份：'+data.actor;
+ if(first)drawColumns(board.columns||[]);
  options($('kind'),data.groups,true,$('kind').value);options($('state'),data.states,true,$('state').value);options($('new-kind'),data.groups,false,data.groups[0]);
  show('gate',false);show('board',true);setTab(tab);render();
  if(first)openLinkedItem();
