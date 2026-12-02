@@ -10,6 +10,7 @@ let session='', generation=0, posterUrl='', posterRequest;
 const evidenceUrls=new Set();
 function gate(){
  generation++;session='';data=null;tab='tickets';posterRequest=null;
+ resetMail();selectLoginMethod(true);
  if(posterUrl)URL.revokeObjectURL(posterUrl);
  for(const url of evidenceUrls)URL.revokeObjectURL(url);
  evidenceUrls.clear();$('columns').replaceChildren();
@@ -29,7 +30,7 @@ async function api(path,method='GET',payload){
  const attempt=generation;
  const r=await request(path,method,payload);
  let j;try{j=await r.json()}catch{throw new Error('暂时连不上工单服务。')}
- if(r.status===401&&path!=='/api/login'&&attempt===generation)gate();
+ if(r.status===401&&!['/api/login','/api/mail/verify'].includes(path)&&attempt===generation)gate();
  if(!r.ok){const e=new Error(j.error??'操作未保存');e.status=r.status;throw e}return j;
 }
 function options(select,items,all,preferred=''){
@@ -248,10 +249,165 @@ async function load(){
  show('gate',false);show('board',true);setTab(tab);render();
  if(first||(!previous.some(c=>c.id===id)&&board.columns?.some(c=>c.id===id)))openLinkedItem();
 }
+function selectLoginMethod(email) {
+ $('email-method').setAttribute('aria-pressed', String(email));
+ $('team-method').setAttribute('aria-pressed', String(!email));
+ show('email-entry', email);
+ show('team-entry', !email);
+}
+$('email-method').onclick = () => selectLoginMethod(true);
+$('team-method').onclick = () => { signInVerification.reset();selectLoginMethod(false); };
+
+function useSession(result) {
+ if (!portfolio) return;
+ if (!result.session) throw new Error('登录未完成，请重试。');
+ session = result.session;
+}
+
+function setupVerification(id, linking) {
+ const container = $(id);
+ container.append($('verification-fields').content.cloneNode(true));
+ const addressForm = container.querySelector('.verify-address');
+ const codeForm = container.querySelector('.verify-code');
+ const address = addressForm.elements.email, code = codeForm.elements.code;
+ const send = addressForm.querySelector('button'), verify = codeForm.querySelector('button');
+ const resend = codeForm.querySelector('.resend'), edit = codeForm.querySelector('.edit-email');
+ const message = container.querySelector('.verification-status');
+ const destination = container.querySelector('.destination');
+ if (linking) verify.textContent = '验证并绑定';
+ let challenge = '', version = 0, cooldownUntil = 0, timer, pending = false;
+
+ function controls() {
+  const seconds = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
+  send.disabled = verify.disabled = edit.disabled = address.readOnly = pending;
+  resend.disabled = pending || seconds > 0;
+  resend.textContent = seconds ? seconds + ' 秒后可重发' : '重发验证码';
+  if (!seconds) clearInterval(timer);
+ }
+ function reset(keepAddress = false) {
+  version++;pending = false;challenge = '';cooldownUntil = 0;
+  clearInterval(timer);codeForm.reset();
+  if (!keepAddress) addressForm.reset();
+  message.textContent = destination.textContent = '';
+  addressForm.hidden = false;codeForm.hidden = true;controls();
+ }
+ async function requestCode() {
+  if (pending) return;
+  if (!addressForm.reportValidity()) return;
+  const attempt = version, email = address.value.trim();
+  pending = true;controls();message.textContent = '正在申请验证码…';
+  try {
+   const result = await api('/api/mail/request', 'POST', {email});
+   if (attempt !== version) return;
+   challenge = result.challenge;address.value = email;code.value = '';
+   addressForm.hidden = true;codeForm.hidden = false;
+   destination.textContent = '验证邮箱　' + email;
+   message.textContent = linking ? '请查看收件箱，输入邮件里的 6 位数字。' : '如果这个邮箱已绑定团队账号，你会收到一封验证码邮件。';
+   cooldownUntil = Date.now() + (Number(result.retryAfter) || 60) * 1000;
+   clearInterval(timer);timer = setInterval(controls, 500);
+   code.focus();
+  } catch (error) {
+   if (attempt === version) message.textContent = error.message;
+  } finally {
+   if (attempt === version) {pending = false;controls();}
+  }
+ }
+ addressForm.onsubmit = event => {event.preventDefault();requestCode();};
+ resend.onclick = requestCode;
+ edit.onclick = () => {reset(true);address.focus();};
+ codeForm.onsubmit = async event => {
+  event.preventDefault();
+  if (pending || !challenge) return;
+  const attempt = version, identity = generation;
+  pending = true;controls();message.textContent = '正在验证…';
+  try {
+   const result = await api('/api/mail/verify', 'POST', {email:address.value, challenge, code:code.value});
+   if (attempt !== version || identity !== generation) return;
+   useSession(result);
+   reset();
+   if (!linking) await load();
+   if (identity !== generation || !data) return;
+   if (linking || !result.decided) {
+    openMail({verified:true, ...result});
+   } else {
+    notify('');
+   }
+  } catch (error) {
+   if (identity === generation && (version === attempt || !data)) {
+    message.textContent = error.message;code.select();
+   }
+  } finally {
+   if (attempt === version) {pending = false;controls();}
+  }
+ };
+ return {reset};
+}
+
+const signInVerification = setupVerification('sign-in-verification', false);
+const bindVerification = setupVerification('bind-verification', true);
+let mailView = 0;
+const mailDialog = $('mail-settings');
+function clearMailView() {
+ mailView++;
+ bindVerification.reset();$('mail-options').reset();
+ $('verified-email').textContent = $('mail-status').textContent = '';
+ show('mail-connect', false);show('mail-options', false);
+}
+function resetMail() {
+ clearMailView();signInVerification.reset();$('login').reset();
+ if (mailDialog.open) mailDialog.close();
+}
+function displayPreferences(prefs) {
+ show('mail-connect', !prefs.verified);show('mail-options', prefs.verified);
+ $('verified-email').textContent = prefs.email || '';
+ $('consent').checked = prefs.enabled === true;
+ $('consent').disabled = $('save-mail').disabled = $('decline-mail').disabled = false;
+ show('decline-mail', prefs.verified && (!prefs.decided || prefs.enabled));
+ $('decline-mail').textContent = prefs.enabled ? '停止订阅' : '暂不订阅';
+ $('mail-status').textContent = prefs.verified && prefs.decided ?
+   (prefs.enabled ? '当前已订阅。' : '当前未订阅。') : '';
+}
+async function openMail(verified) {
+ clearMailView();
+ const view = mailView;
+ if (!mailDialog.open) mailDialog.showModal();
+ if (verified) {displayPreferences(verified);return;}
+ $('mail-status').textContent = '正在读取邮件设置…';
+ try {
+  const prefs = await api('/api/mail/preferences');
+  if (view === mailView) displayPreferences(prefs);
+ } catch (error) {
+  if (view === mailView) $('mail-status').textContent = error.message;
+ }
+}
+async function savePreference(enabled) {
+ if ($('save-mail').disabled) return;
+ const view = mailView;
+ $('consent').disabled = $('save-mail').disabled = $('decline-mail').disabled = true;
+ $('mail-status').textContent = '正在保存…';
+ try {
+  const prefs = await api('/api/mail/preferences', 'PUT', {enabled});
+  if (view === mailView) {
+   displayPreferences(prefs);
+   $('mail-status').textContent = prefs.enabled ? '已订阅工单更新。' : '已保存。不会发送工单更新邮件。';
+  }
+ } catch (error) {
+  if (view === mailView) {
+   $('mail-status').textContent = error.message;
+   $('consent').disabled = $('save-mail').disabled = $('decline-mail').disabled = false;
+  }
+ }
+}
+$('open-mail').onclick = () => openMail();
+$('close-mail').onclick = () => mailDialog.close();
+mailDialog.addEventListener('close', () => {if (!mailDialog.open) clearMailView();});
+$('mail-options').onsubmit = event => {event.preventDefault();savePreference($('consent').checked);};
+$('decline-mail').onclick = () => savePreference(false);
+
 $('login').addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;busy=true;const f=e.currentTarget;
  try{const result=await api('/api/login','POST',Object.fromEntries(new FormData(f)));
-  if(portfolio){if(!result.session)throw new Error('登录未完成，请重试。');session=result.session;}
+  useSession(result);
   f.reset();await load();notify('');
  }catch(err){f.reset();notify(err.message);}finally{busy=false;}
 });
@@ -268,6 +424,5 @@ $('create').addEventListener('submit',async e=>{
  catch(e){$('form-notice').textContent=e.message;}finally{busy=false;}
 });
 if(portfolio){
- $('gate').querySelector('p').textContent='用团队昵称和共享密码进入。刷新或关闭页面后需要重新登录。';
  show('gate',true);
 }else load().catch(e=>{show('gate',true);if(e.status!==401)notify(e.message);});

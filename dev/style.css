@@ -9,3 +9,27 @@
 .pair-grid figure{margin:0}.pair-grid img,.pair-grid video{display:block;width:100%;height:auto;margin:.45rem 0}.pair-grid figcaption{color:var(--dim)}
 .pair-grid figure button{margin-top:.5rem}.pair-grid .extra-clip{grid-column:1/-1;max-width:45rem}
 #capture-view{width:fit-content;max-width:96vw;max-height:94vh;overflow:auto}#capture-view figure{margin:.8rem 0 0}#capture-view img{display:block;max-width:100%;height:auto}
+
+#gate { max-width: 29rem; }
+.login-method { display: flex; gap: .25rem; margin: 1rem 0; padding: .25rem; background: var(--bg); border: 1px solid var(--line); }
+#gate .login-method button { flex: 1; margin: 0; border-color: transparent; }
+.login-method button[aria-pressed="false"] { background: transparent; color: var(--dim); }
+.mail-hint { color: var(--dim); line-height: 1.6; margin: .5rem 0 1rem; }
+.mail-status { color: var(--mint); overflow-wrap: anywhere; font-size: .92rem; margin: .85rem 0 0; }
+.mail-status:empty { display: none; }
+.verify-address, .verify-code { display: grid; gap: .7rem; }
+.verify-address > button { justify-self: start; }
+#gate .verify-address button, #gate .verify-code button { margin-top: 0; }
+.verify-code .actions, #mail-options .actions { margin: .2rem 0 0; }
+.verify-code input { letter-spacing: .28em; }
+.destination { margin: .2rem 0; overflow-wrap: anywhere; color: var(--mint); }
+.mail-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem; }
+.mail-heading h2 { margin: 0; }
+.identity-line { display: grid; gap: .15rem; color: var(--dim); margin: .3rem 0 1.25rem; }
+.identity-line strong { color: var(--mint); font: 600 1rem ui-monospace,monospace; overflow-wrap: anywhere; }
+#mail-options .mail-choice { display: flex; align-items: flex-start; gap: .65rem; background: var(--panel); padding: .75rem; margin: 1rem 0; border: 1px solid var(--line); color: var(--ink); cursor: pointer; }
+.mail-choice input { flex: none; margin: .2rem 0 0; width: 1.15rem; height: 1.15rem; accent-color: var(--mint); }
+.mail-choice b { color: var(--lav); font-family: ui-monospace,monospace; }
+:is(#gate, #mail-settings) button { min-height: 2.65rem; }
+:is(#gate, #mail-settings) button:disabled { opacity: .55; cursor: wait; }
+:is(#gate, #mail-settings) button:enabled:hover { border-color: var(--mint); }

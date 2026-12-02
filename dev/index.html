@@ -2,9 +2,26 @@
 <body><main>
 <header><small>MAYFLARE / ART</small><h1>LENA <span>开发工单</span></h1><p>房间、玩法、美术与真机验证。</p></header>
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
-<section id="gate" hidden><h2>团队入口</h2><p>用团队昵称和共享密码进入。不需要 ChatGPT 账号。</p><form id="login" method="post" autocomplete="off"><label>你的团队昵称<input name="name" autocomplete="nickname" maxlength="28" required></label><label>工单访问密码<input name="password" type="password" autocomplete="off" maxlength="256" required></label><button>进入工单</button></form></section>
+<section id="gate" hidden>
+  <h2>进入工单</h2>
+  <div class="login-method" role="group" aria-label="登录方式">
+    <button id="email-method" type="button" aria-pressed="true" aria-controls="email-entry">邮箱验证码</button>
+    <button id="team-method" type="button" aria-pressed="false" aria-controls="team-entry">团队密码</button>
+  </div>
+  <div id="email-entry">
+    <p class="mail-hint">输入已绑定的邮箱。第一次来？用团队密码进入后，可以在「邮件设置」绑定邮箱。</p>
+    <div id="sign-in-verification"></div>
+  </div>
+  <div id="team-entry" hidden>
+    <form id="login" method="post" autocomplete="off">
+      <label>你的团队昵称<input name="name" autocomplete="nickname" maxlength="28" required></label>
+      <label>工单访问密码<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <button>进入工单</button>
+    </form>
+  </div>
+</section>
 <section id="board" hidden>
-<nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="logout" class="subtle">退出</button></nav>
+<nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="open-mail" class="subtle" aria-haspopup="dialog">邮件设置</button><button id="logout" class="subtle">退出</button></nav>
 <div id="tickets-panel">
 <section aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2><div id="columns"></div></section>
 <h2>工单列表</h2>
@@ -13,5 +30,34 @@
 <div id="assets" hidden></div>
 <div id="log" hidden></div>
 </section>
-<dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog><dialog id="new-ticket"><form id="create"><h2>新建工单</h2><label>标题<input name="title" required maxlength="100"></label><label>分类<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" maxlength="35"></label><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><p id="form-notice" role="status"></p><div class="actions"><button>创建</button><button type="button" id="cancel" class="subtle">取消</button></div></form></dialog>
+<dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog>
+<dialog id="new-ticket"><form id="create"><h2>新建工单</h2><label>标题<input name="title" required maxlength="100"></label><label>分类<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" maxlength="35"></label><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><p id="form-notice" role="status"></p><div class="actions"><button>创建</button><button type="button" id="cancel" class="subtle">取消</button></div></form></dialog>
+<dialog id="mail-settings" aria-labelledby="mail-title">
+  <div class="mail-heading"><h2 id="mail-title">邮件设置</h2><button type="button" id="close-mail" class="subtle">关闭</button></div>
+  <div id="mail-connect" hidden>
+    <h3>绑定登录邮箱</h3>
+    <p class="mail-hint">验证后，下次可以直接用这个邮箱登录。工单更新另行订阅。</p>
+    <div id="bind-verification"></div>
+  </div>
+  <form id="mail-options" hidden>
+    <p class="identity-line"><span>登录邮箱</span><strong id="verified-email"></strong></p>
+    <h3>工单更新邮件</h3>
+    <p class="mail-hint">有工单更新才寄，每周最多一封。也可通过邮件里的链接退订。</p>
+    <label class="mail-choice"><input id="consent" type="checkbox"><span>允许 <b>sage@mayflare.art</b> 给我发送工单更新邮件</span></label>
+    <div class="actions"><button id="save-mail" type="submit">保存选择</button><button type="button" id="decline-mail" class="subtle" hidden>暂不订阅</button></div>
+  </form>
+  <p id="mail-status" class="mail-status" role="status"></p>
+</dialog>
+<template id="verification-fields">
+  <form class="verify-address" method="post">
+    <label>邮箱地址<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <button type="submit">获取验证码</button>
+  </form>
+  <form class="verify-code" method="post" hidden>
+    <p class="destination"></p>
+    <label>6 位验证码<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <div class="actions"><button type="submit">验证并登录</button><button class="resend subtle" type="button">重发验证码</button><button class="edit-email subtle" type="button">更换邮箱</button></div>
+  </form>
+  <p class="verification-status mail-status" role="status"></p>
+</template>
 </main></body></html>
