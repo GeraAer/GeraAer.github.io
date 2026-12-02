@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css"><script type="module" src="/dev/app.js"></script></head>
+<body><main>
+<header><small>MAYFLARE / ART</small><h1>LENA <span>开发工单</span></h1><p>房间、玩法、美术与真机验证。</p></header>
+<noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
+<section id="gate" hidden><h2>团队入口</h2><p>用团队昵称和共享密码进入。不需要 ChatGPT 账号。</p><form id="login" method="post" autocomplete="off"><label>你的团队昵称<input name="name" autocomplete="nickname" maxlength="28" required></label><label>工单访问密码<input name="password" type="password" autocomplete="off" maxlength="256" required></label><button>进入工单</button></form></section>
+<section id="board" hidden>
+<nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="logout" class="subtle">退出</button></nav>
+<div id="tickets-panel">
+<div class="filters"><label>搜索<input id="query" placeholder="编号、标题、负责人"></label><label>状态<select id="state"></select></label><label>分类<select id="kind"></select></label></div>
+<div id="tickets"></div></div>
+<div id="assets" hidden></div>
+<div id="log" hidden></div>
+</section>
+<dialog id="new-ticket"><form id="create"><h2>新建工单</h2><label>标题<input name="title" required maxlength="100"></label><label>分类<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" maxlength="35"></label><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><p id="form-notice" role="status"></p><div class="actions"><button>创建</button><button type="button" id="cancel" class="subtle">取消</button></div></form></dialog>
+</main></body></html>
