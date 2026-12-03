@@ -47,6 +47,7 @@ function gate(keepSession=false){
  changeIdentity();if(!keepSession)session='';tab='tickets';
  resetMail();selectLoginMethod(true);$('member-login').close();$('member-bind').close();$('digest-dialog').close();
  for(const id of ['tickets','assets','log','who','count'])$(id).replaceChildren();
+ show('acceptance-summary',false);
  tickets.clear();plans.clear();$('new-ticket').close();$('create').reset();
  show('board',false);show('profile-gate',false);$('email-display-name').value='';
  showGuestPage();
@@ -132,7 +133,7 @@ function setTab(name){
 }
 function comparison(entry,keepUrl){
  const pair=el('div',undefined,'capture-pair');
- const action=el('button',entry.labels?'查看两张测试截图':'查看改进前后实机','subtle');
+ const action=el('button',entry.verdict?(entry.evidenceLabel||'查看本轮验收画面'):entry.labels?'查看两张测试截图':'查看改进前后实机','subtle');
  action.type='button';
  const feedback=el('p','','muted');feedback.setAttribute('role','status');
  const output=el('div',undefined,'pair-grid');
@@ -141,10 +142,9 @@ function comparison(entry,keepUrl){
   action.disabled=true;feedback.textContent='正在加载截图…';
   try{
    const labels=entry.labels||['改进前','改进后'];
-   const sides=[['before',labels[0]],['after',labels[1]]];
-   if(entry.clip)sides.push(['clip',entry.clip.type.startsWith('video/')?'本次实机回放':'补充实机画面']);
-   if(entry.detail)sides.push(['detail','补充实机画面']);
-   if(entry.receipt)sides.push(['receipt','本单结算']);
+   const sides=[['before',labels[0]],['after',entry.verdict?'验收画面':labels[1]],
+    ['clip',entry.clip?.type.startsWith('video/')?'本次实机回放':'补充画面'],['detail','补充画面'],['receipt',entry.verdict?'补充画面':'本单结算']]
+    .filter(([side])=>entry[side]?.url);
    const figures=await Promise.all(sides.map(async ([side,caption])=>{
     const spec=entry[side];
     const response=await request(spec.url);
@@ -233,7 +233,13 @@ function renderBrief(brief,keepUrl){
   for(const entry of brief.entries){
    const record=el('article',undefined,'column-record');
    record.append(el('small',[entry.date,entry.platform].filter(Boolean).join(' · ')),el('h4',entry.title),el('p',entry.observation));
-   if(entry.before?.url&&entry.after?.url)record.append(comparison(entry,keepUrl));
+   if(entry.verdict){
+    const result=el('strong',entry.verdict,'acceptance-verdict');
+    result.dataset.result=entry.verdict;
+    record.prepend(result);
+    if(entry.missing)record.append(el('p',entry.missing,'muted'));
+   }
+   if((entry.before?.url&&entry.after?.url)||(entry.verdict&&entry.after?.url))record.append(comparison(entry,keepUrl));
    section.append(record);
   }
  }
@@ -277,6 +283,10 @@ async function load(){
  data={...board,tickets:workdesk.items.map(t=>({...t,state:t.status,created_by:t.creator})),
   flows:workdesk.flows,permissions:workdesk.permissions,groups:[...new Set(['BUG','优化','数值','客户端','服务器','美术',...board.groups])]};
  $('who').textContent=data.actor;
+ const results=(board.columns||[]).flatMap(column=>column.entries?.find(entry=>entry.verdict)?.verdict||[]);
+ const counts=['通过','部分通过','待真机','未通过','受阻'].map(label=>[label,results.filter(result=>result===label).length]);
+ $('acceptance-summary').textContent=results.length?'本轮验收 '+results.length+' 条 · '+counts.filter(([,count])=>count).map(([label,count])=>label+' '+count).join(' · '):'';
+ show('acceptance-summary',results.length>0);
  const permissions=data.permissions;
  show('open-feedback-inbox',permissions.developer===true);if(!permissions.developer)inbox.clear();
  show('show-plans',!!permissions.member);show('team-tools',!permissions.member);show('open-mail',!!permissions.member&&!permissions.sendAnnouncements);
