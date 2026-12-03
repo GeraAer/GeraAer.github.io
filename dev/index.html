@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css"><script type="module" src="/dev/app.js"></script></head>
 <body><main>
-<header><small>MAYFLARE / ART</small><h1>LENA <span>开发工单</span></h1><p>房间、玩法、美术与真机验证。</p></header>
+<header class="masthead"><div class="identity"><a class="studio" href="/" aria-label="返回 Mayflare 作品集">Mayflare</a><h1><b>LENA</b> 开发工单</h1></div></header>
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
 <section id="gate" hidden>
   <h2>进入工单</h2>
@@ -22,19 +22,22 @@
   </div>
 </section>
 <section id="board" hidden>
-<nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="open-mail" class="subtle" aria-haspopup="dialog">邮件设置</button><button id="logout" class="subtle">退出</button></nav>
-<div id="tickets-panel">
-<section aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2>
+<nav class="main-nav" aria-label="开发工作台"><button id="show-tickets">工单</button><button id="show-briefs">工单栏目</button><button id="show-plans">AI 数据表</button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><span id="who" class="identity-chip"></span><button id="open-mail" class="subtle" aria-haspopup="dialog">邮件设置</button><button id="logout" class="subtle">退出</button></nav>
+<section id="tickets-panel" aria-labelledby="tickets-heading">
+<div class="section-header"><div><h2 id="tickets-heading">工单列表 <span class="count" id="count"></span></h2></div><button type="button" id="add" class="primary">＋ 新建工单</button></div>
+<div id="tickets"></div></section>
+<section id="briefs" hidden aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2>
 <label class="column-search">查找栏目<input id="column-query" type="search" placeholder="输入编号或栏目名称，例如 #10"></label>
 <div id="columns"></div><p id="column-empty" class="muted" role="status" hidden>没有符合条件的栏目。</p></section>
-<h2>工单列表</h2>
-<div class="filters"><label>搜索<input id="query" placeholder="编号、标题、负责人"></label><label>状态<select id="state"></select></label><label>分类<select id="kind"></select></label></div>
-<div id="tickets"></div></div>
+<section id="plans" hidden aria-label="AI 数据表"></section>
 <div id="assets" hidden></div>
 <div id="log" hidden></div>
 </section>
 <dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog>
-<dialog id="new-ticket"><form id="create"><h2>新建工单</h2><label>标题<input name="title" required maxlength="100"></label><label>分类<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" maxlength="35"></label><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><p id="form-notice" role="status"></p><div class="actions"><button>创建</button><button type="button" id="cancel" class="subtle">取消</button></div></form></dialog>
+<dialog id="new-ticket" aria-labelledby="new-heading"><form id="create"><div class="dialog-heading"><h2 id="new-heading">新建工单</h2><button type="button" id="cancel" class="subtle">关闭</button></div><label>标题<input name="title" required maxlength="100"></label><div class="form-grid"><label>类型<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" list="team-names" maxlength="35"></label><label>标签<input name="tags" placeholder="用逗号分隔" maxlength="250"></label></div><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><div id="new-attachments"></div><p id="form-notice" role="status"></p><div class="actions"><button class="primary">创建工单</button></div></form></dialog>
+<dialog id="ticket-detail" aria-label="工单详情"></dialog>
+<dialog id="plan-edit" aria-label="编辑策划行"></dialog>
+<datalist id="team-names"></datalist>
 <dialog id="mail-settings" aria-labelledby="mail-title">
   <div class="mail-heading"><h2 id="mail-title">邮件设置</h2><button type="button" id="close-mail" class="subtle">关闭</button></div>
   <div id="mail-connect" hidden>

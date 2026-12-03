@@ -1,0 +1,255 @@
+import {node,button,select,field,time,copy,download} from './controls.js';
+
+const root=()=>document.getElementById('plans');
+const dialog=()=>document.getElementById('plan-edit');
+const path='/api/workdesk/plans';
+const slug=encodeURIComponent;
+const labelOf=row=>row.values?.name||row.values?.title||row.id;
+function textOf(value){
+ if(value==null)return '';
+ if(Array.isArray(value))return value.map(v=>typeof v==='object'?(v.name||v.id||'')+(v.quantity!=null?' × '+v.quantity:''):String(v)).join('、');
+ return typeof value==='object'?JSON.stringify(value):String(value);
+}
+export function planningWorkspace({api,request,notify}){
+ let tables=[],permissions={},active='',search='',filterKey='',review='',station='',view='table',dirty=false;
+ let epoch=0,loadToken=0,versionToken=0,activeRow='',opening=false;
+ const datasets=new Map();
+ const keyFor=(table,id)=>table+'#'+id;
+ const rowByKey=key=>{const [t,id]=key.split('#');return datasets.get(t)?.rows.find(r=>String(r.id)===id);};
+ const titleOf=t=>tables.find(item=>item.id===t)?.title??t;
+ const tableData=()=>datasets.get(active);
+ const status=node('p','','notice');status.setAttribute('role','status');
+ const work=node('div');const shelf=node('div',null,'plan-shelf');const results=node('div');
+ const detail=node('div');const controls=node('div',null,'plan-tools');
+ const panel=dialog();panel.oncancel=e=>{if(dirty&&!window.confirm('放弃未保存的草稿？'))e.preventDefault();else dirty=false;};
+ const onExit=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
+ window.addEventListener('beforeunload',onExit);
+
+ async function fetchTable(id){
+  const current=epoch;
+  if(datasets.has(id))return datasets.get(id);
+  const result=await api(path+'/'+slug(id));
+  if(current!==epoch)return null;
+  datasets.set(id,result);return result;
+ }
+ function mount(){root().replaceChildren(node('h2','AI 数据表'),shelf,status,work);work.replaceChildren(controls,results,detail);}
+ async function open(){
+  if(!root().isConnected)return;
+  if(tables.length){if(!work.isConnected)mount();return;}
+  if(opening)return;opening=true;
+  const current=epoch;mount();status.textContent='正在读取策划目录…';
+  try{
+   const r=await api(path);if(current!==epoch)return;
+   tables=r.tables;permissions=r.permissions||{};status.textContent='';
+   if(tables.length){
+    const linked=decodeGraph();
+    await choose(linked?.t||tables[0].id);
+    if(linked){view='graph';activeRow=keyFor(linked.t,linked.id);toolbar();showRows();await graphFor(linked.t,linked.id);}
+   }
+   else status.textContent='还没有策划表。';
+  }catch(e){if(current===epoch){status.textContent=e.message;shelf.replaceChildren(button('重试',open));}}
+  finally{if(current===epoch)opening=false;}
+ }
+ async function choose(id){
+  const turn=++loadToken;active=id;activeRow='';search='';filterKey='';review=station='';detail.replaceChildren();results.replaceChildren();controls.replaceChildren();
+  shelf.replaceChildren(...tables.map(t=>{const b=button(t.title,()=>choose(t.id));b.setAttribute('aria-pressed',String(t.id===id));return b;}));
+  status.textContent='正在读取'+titleOf(id)+'…';
+  try{
+   const data=await fetchTable(id);if(!data||turn!==loadToken)return;
+   status.textContent='';toolbar();showRows();
+  }catch(e){if(turn===loadToken){status.textContent=e.message;controls.append(button('重试',()=>choose(id)));}}
+ }
+ function toolbar(){
+  const {table}=tableData();controls.replaceChildren();
+  const query=node('input');query.type='search';query.placeholder='搜索名称、编号或内容';query.value=search;query.setAttribute('aria-label','筛选策划数据');
+  const filters=select([['','所有字段'],['id','编号'],...table.columns.map(c=>[c.key,c.label])],filterKey);
+  filters.setAttribute('aria-label','检索字段');
+  query.oninput=()=>{search=query.value;showRows();};filters.onchange=()=>{filterKey=filters.value;showRows();};
+  const graph=button(view==='graph'?'返回数据表':'配方关系',()=>{view=view==='graph'?'table':'graph';activeRow='';detail.replaceChildren();toolbar();showRows();});graph.setAttribute('aria-pressed',String(view==='graph'));
+  const exp=button('导出 CSV',async()=>{exp.disabled=true;
+   try{const r=await request(path+'/'+slug(active)+'/export');if(!r.ok)throw Error('导出失败，请重试。');download(await r.blob(),titleOf(active)+'.csv');}catch(e){status.textContent=e.message;}finally{exp.disabled=false;}});
+  const all=button('导出全部 JSON',async()=>{
+   all.disabled=true;try{
+    const snapshot=await Promise.all(tables.map(t=>api(path+'/'+slug(t.id))));
+    download(new Blob([JSON.stringify({tables:snapshot},null,2)],{type:'application/json'}),'Lena-策划数据.json');
+   }catch(e){status.textContent=e.message;}finally{all.disabled=false;}
+  });
+  controls.append(query,filters);
+  const reviews=table.columns.find(c=>c.key==='reviewState')?.options;
+  if(reviews?.length){const s=select([['','全部填写状态'],...reviews],review);s.setAttribute('aria-label','填写状态筛选');s.onchange=()=>{review=s.value;showRows();};controls.append(s);}
+  if(table.columns.some(c=>c.key==='station')){
+   const names=[...new Set(tableData().rows.map(r=>r.values.station).filter(Boolean))];
+   const s=select([['','全部工房'],...names],station);s.setAttribute('aria-label','按工房筛选');s.onchange=()=>{station=s.value;showRows();};controls.append(s);
+  }
+  controls.append(graph,exp,all);
+  if(permissions.editPlans!==false)controls.append(button('＋ 新增行',()=>edit().catch(e=>status.textContent=e.message), 'primary'));
+ }
+ function matching(row){
+  if(review&&(row.values.reviewState||'待填写')!==review||station&&row.values.station!==station)return false;
+  const q=search.trim().toLocaleLowerCase();if(!q)return true;
+  const values=filterKey?(filterKey==='id'?[row.id]:[row.values[filterKey]]):[row.id,...Object.values(row.values)];
+  return values.some(val=>textOf(val).toLocaleLowerCase().includes(q));
+ }
+ function showRows(){
+  const {table,rows}=tableData();const chosen=rows.filter(matching);results.replaceChildren();
+  const message=node('p','显示 '+chosen.length+' / '+rows.length+' 行','muted');results.append(message);
+  if(!chosen.length){detail.replaceChildren();results.append(node('p','没有匹配的策划行。','empty'));return;}
+  if(view==='graph'){
+   const rail=node('div',null,'graph-list');for(const row of chosen)rail.append(button(labelOf(row),()=>graphFor(active,row.id)));
+   results.append(rail);if(!activeRow)graphFor(active,chosen[0].id);return;
+  }
+  const wrap=node('div',null,'table-scroll'),tbl=node('table',null,'plan-table'),head=node('thead'),titles=node('tr'),body=node('tbody');
+  titles.append(node('th','编号'),...table.columns.map(c=>node('th',c.label)),node('th','操作'));head.append(titles);tbl.append(head,body);
+  for(const row of chosen){
+   const r=node('tr');r.append(node('td',row.id,'mono'));
+   for(const c of table.columns)r.append(node('td',textOf(row.values[c.key])||'—'));
+   const actions=node('td',null,'row-tools');
+   if(permissions.editPlans!==false)actions.append(button('填写',()=>edit(row).catch(e=>status.textContent=e.message)));
+   actions.append(button('版本',()=>historyFor(row)),button('关系',()=>{view='graph';toolbar();activeRow=keyFor(active,row.id);showRows();graphFor(active,row.id);}));
+   r.append(actions);body.append(r);
+  }
+  wrap.append(tbl);results.append(wrap);
+ }
+ async function graphFor(t,id){
+  const serial=++versionToken;activeRow=keyFor(t,id);detail.replaceChildren(node('p','正在读取配方关系…','muted'));
+  try{
+   await Promise.all(tables.map(tab=>fetchTable(tab.id)));
+   if(serial!==versionToken||view!=='graph')return;
+   const key=keyFor(t,id),selected=rowByKey(key);
+   if(!selected){detail.replaceChildren(node('p','找不到所选条目。'));return;}
+   history.replaceState(null,'','#plan/'+slug(t)+'/'+slug(id));
+   const links=row=>{
+    const source=Array.isArray(row.values.inputs)?row.values.inputs:[];
+    const out=source.filter(i=>i&&i.table&&i.id).map(i=>({key:keyFor(i.table,i.id),amount:i.quantity}));
+    if(row.values.stationId)out.push({key:keyFor('rooms',row.values.stationId),amount:'工位'});
+    return out;
+   };
+   const downstream=[];for(const [tableId,dataset] of datasets){
+    for(const row of dataset.rows){const input=links(row).find(x=>x.key===key);if(input)downstream.push({key:keyFor(tableId,row.id),amount:input.amount});}
+   }
+   const group=(title,targets)=>{
+    const div=node('section',null,'graph-group');div.append(node('h4',title));
+    for(const target of targets){const [tab,targetId]=target.key.split('#'),entry=rowByKey(target.key);
+     div.append(button((entry?labelOf(entry):targetId)+(target.amount!=null?' · '+target.amount:''),()=>graphFor(tab,targetId)));
+    }
+    if(!targets.length)div.append(node('p','无','muted'));return div;
+   };
+   const diagram=node('div',null,'relation-graph'),center=node('section',null,'graph-center');center.append(node('small',titleOf(t)),node('h3',labelOf(selected)),node('code',id));
+   if(selected.values.price!=null)center.append(node('p','售价 '+selected.values.price+' 糖'));
+   if(selected.values.seconds!=null)center.append(node('p','制作 '+selected.values.seconds+' 秒'));
+   center.append(button('查看完整条目',async()=>{
+    view='table';await choose(t);if(active!==t||!tableData())return;
+    search=String(id);filterKey='id';toolbar();showRows();history.replaceState(null,'','#plans');
+    const matched=Array.from(results.querySelectorAll('tbody tr')).find(tr=>tr.firstElementChild?.textContent===String(id));
+    matched?.scrollIntoView({block:'nearest'});
+   }));
+   diagram.append(group('所需原料与工位',links(selected)),center,group('可用于',downstream));detail.replaceChildren(diagram);
+  }catch(e){if(serial===versionToken)detail.replaceChildren(node('p',e.message),button('重试',()=>graphFor(t,id)));}
+ }
+ async function historyFor(row){
+  const serial=++versionToken;const t=active;detail.replaceChildren(node('p','正在读取修订历史…','muted'));
+  try{
+   const r=await api(path+'/'+slug(t)+'/'+slug(row.id)+'/history');if(serial!==versionToken||active!==t)return;
+   detail.replaceChildren(node('h3',labelOf(row)+' · 修订记录'));
+   for(const [index,v] of r.items.entries()){
+    const block=node('details',null,'version'),summary=node('summary','v'+v.version+' · '+(v.actor||'团队')+' · '+time(v.created));block.append(summary);
+    if(v.reason)block.append(node('p',v.reason));const dl=node('dl');
+    const previous=r.items[index+1];
+    for(const c of tableData().table.columns){
+     const before=previous?.values[c.key],after=v.values[c.key];
+     if(previous&&JSON.stringify(before)===JSON.stringify(after))continue;
+     dl.append(node('dt',c.label));
+     const diff=node('dd');if(previous)diff.append(node('del',textOf(before)||'未填写'),document.createTextNode(' → '));
+     diff.append(node('span',textOf(after)||'未填写'));dl.append(diff);
+    }
+    if(previous&&!dl.childElementCount)block.append(node('p','本次保留原有字段。','muted'));
+    block.append(dl);detail.append(block);
+   }
+   if(!r.items.length)detail.append(node('p','尚无修订。','muted'));detail.scrollIntoView({block:'nearest'});
+  }catch(e){if(serial===versionToken)detail.replaceChildren(node('p',e.message),button('重试',()=>historyFor(row)));}
+ }
+ function decodeGraph(){
+  const match=/^#plan\/([^/]+)\/([^/]+)$/.exec(location.hash);
+  if(!match)return null;try{const t=decodeURIComponent(match[1]);return tables.some(p=>p.id===t)?{t,id:decodeURIComponent(match[2])}:null;}catch{return null;}
+ }
+ async function follow(){
+  if(!tables.length){await open();return;}const linked=decodeGraph();if(!linked)return;
+  await choose(linked.t);view='graph';activeRow=keyFor(linked.t,linked.id);toolbar();showRows();await graphFor(linked.t,linked.id);
+ }
+ async function edit(row){
+  const t=active,table=tableData().table;const form=node('form'),head=node('div',null,'dialog-heading');
+  const epochAtStart=epoch;
+  if(table.columns.some(c=>c.key==='inputs'||c.key==='stationId'))await Promise.all(tables.map(t=>fetchTable(t.id)));
+  if(active!==t||epoch!==epochAtStart)return;
+  dirty=false;const dismiss=()=>{if(!dirty||window.confirm('放弃未保存的草稿？')){dirty=false;panel.close();}};
+  head.append(node('h2',table.title+' · '+(row?'填写':'新增行')),button('关闭',dismiss));form.append(head);
+  const id=node('input');id.value=row?.id||'';id.required=true;id.readOnly=!!row;id.maxLength=100;form.append(field('行编号',id));
+  const fields=new Map();
+  for(const c of table.columns){
+   const value=row?.values[c.key];let control;
+   const isList=c.key==='inputs'||Array.isArray(value)||['json','array','list'].includes(c.type);
+   if(c.key==='inputs'){
+    const editor=ingredientEditor(value||[]);fields.set(c.key,editor);form.append(editor.control);continue;
+   }
+   if(c.key==='stationId'&&datasets.has('rooms')){control=select([['','未指定'],...datasets.get('rooms').rows.map(r=>[r.id,labelOf(r)])],value??'');}
+   else if(c.options?.length){control=select(c.options,value??c.options[0]);}
+   else if(isList){control=node('textarea');control.value=JSON.stringify(value??[],null,2);control.spellcheck=false;control.className='code-area';}
+   else if(c.type==='number'||typeof value==='number'){control=node('input');control.type='number';control.step='any';control.value=value??'';}
+   else if(c.type==='boolean'||typeof value==='boolean'){control=node('input');control.type='checkbox';control.checked=!!value;}
+   else {control=node('textarea');control.rows=c.key==='name'?1:2;control.value=value??'';}
+   control.required=!!c.required;fields.set(c.key,{control,isList});form.append(field(c.label,control));
+  }
+  if(fields.has('stationId')&&fields.has('station')){
+   const pick=fields.get('stationId').control;pick.onchange=()=>{const room=rowByKey(keyFor('rooms',pick.value));if(room)fields.get('station').control.value=labelOf(room);};
+  }
+  const reason=node('input');reason.maxLength=400;form.append(field('修订说明',reason));
+  const info=node('p','','notice');info.setAttribute('role','status');form.append(info);
+  const values=()=>{
+   const out={...row?.values};
+   for(const [k,{control,isList,read}] of fields){
+    if(read)out[k]=read();
+    else if(isList){try{out[k]=JSON.parse(control.value||'[]');}catch{throw Error('「'+table.columns.find(c=>c.key===k).label+'」需要有效的 JSON。');}}
+    else if(control.type==='number')out[k]=control.value===''?'':Number(control.value);
+    else if(control.type==='checkbox')out[k]=control.checked;
+    else out[k]=control.value.trim();
+   }return out;
+  };
+  const save=node('button','保存到策划表','primary'),tools=node('div',null,'actions');
+  tools.append(save,button('复制草稿',()=>{try{copy(JSON.stringify({id:id.value,values:values(),reason:reason.value},null,2),msg=>info.textContent=msg);}catch(e){info.textContent=e.message;}}));
+  form.append(tools);form.oninput=()=>{dirty=true;};form.onsubmit=async e=>{e.preventDefault();if(save.disabled)return;save.disabled=true;
+   try{
+    const record={values:values(),reason:reason.value};
+    if(row)await api(path+'/'+slug(t)+'/'+slug(row.id),'PATCH',{...record,version:row.version});
+    else await api(path+'/'+slug(t),'POST',{...record,id:id.value.trim()});
+    dirty=false;panel.close();datasets.delete(t);await choose(t);notify('策划数据已保存。');
+   }catch(err){info.textContent=err.status===409?'此行已被更新。请复制草稿后重新查看最新版本。':err.message;}
+   finally{save.disabled=false;}};
+  panel.replaceChildren(form);panel.showModal();(row?fields.values().next().value?.control:id)?.focus();
+ }
+ function ingredientEditor(value){
+  const wrap=node('fieldset',null,'ingredients'),rows=node('div');wrap.append(node('legend','所需原料与数量'),rows);
+  const choices=[];for(const [tableId,data] of datasets){
+   if(tableId==='rooms')continue;
+   for(const row of data.rows)choices.push([keyFor(tableId,row.id),titleOf(tableId)+' · '+labelOf(row)]);
+  }
+  const records=[];
+  function add(initial){
+   const line=node('div',null,'ingredient-row');const key=initial?keyFor(initial.table,initial.id):'';
+   const opts=choices.slice();if(key&&!opts.some(pair=>pair[0]===key))opts.push([key,initial.name||initial.id]);
+   const pick=select([['','选择材料或中间产物'],...opts],key);pick.required=true;pick.setAttribute('aria-label','选择原料');
+   const amount=node('input');amount.type='number';amount.min='0.001';amount.step='any';amount.value=initial?.quantity??1;amount.required=true;amount.setAttribute('aria-label','原料数量');
+   const record={pick,amount,initial};records.push(record);
+   line.append(pick,amount,button('移除',()=>{records.splice(records.indexOf(record),1);line.remove();dirty=true;}));rows.append(line);
+  }
+  for(const v of value)if(v&&typeof v==='object')add(v);
+  wrap.append(button('添加原料',()=>{add();dirty=true;}));
+  return {control:wrap,read:()=>records.map(({pick,amount,initial})=>{
+   const [table,id]=pick.value.split('#');if(!table||!id)throw Error('请选择每项原料。');
+   const row=rowByKey(pick.value);return {...initial,table,id,name:row?labelOf(row):initial?.name||id,quantity:Number(amount.value)};
+  })};
+ }
+ function clear(){
+  epoch++;loadToken++;versionToken++;dirty=false;opening=false;activeRow='';tables=[];active='';datasets.clear();permissions={};panel.close();panel.replaceChildren();root().replaceChildren();detail.replaceChildren();results.replaceChildren();controls.replaceChildren();shelf.replaceChildren();
+ }
+ return {open,clear,follow,hasDraft:()=>dirty&&panel.open};
+}
