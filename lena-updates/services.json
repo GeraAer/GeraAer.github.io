@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": "Lena Nightshift",
+  "updates": {
+    "windows": "./desktop.json",
+    "androidAndRokid": "./stable.json"
+  },
+  "homeBackup": {
+    "origin": "https://lena-nightshift-service.guoruizhinb.chatgpt.site",
+    "health": "/v1/health"
+  }
+}
