@@ -1,6 +1,6 @@
 import { feedbackInbox } from './feedback.js';
-import { ticketWorkspace } from './tickets.js?v=20261203-2';
-import { planningWorkspace } from './planning.js?v=20261203-2';
+import { ticketWorkspace } from './tickets.js?v=20261203-gameart';
+import { planningWorkspace } from './planning.js?v=20261203-gameart';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const notify=s=>$('notice').textContent=s;
@@ -138,7 +138,7 @@ function comparison(entry,keepUrl){
  const output=el('div',undefined,'pair-grid');
  async function display(){
   const attempt=generation;
-  action.disabled=true;feedback.textContent='正在读取实机记录…';
+  action.disabled=true;feedback.textContent='正在加载截图…';
   try{
    const labels=entry.labels||['改进前','改进后'];
    const sides=[['before',labels[0]],['after',labels[1]]];
@@ -149,7 +149,7 @@ function comparison(entry,keepUrl){
     const spec=entry[side];
     const response=await request(spec.url);
     if(response.status===401&&generation===attempt)gate();
-    if(!response.ok)throw Error('暂时读不到实机记录，请重试。');
+    if(!response.ok)throw Error('测试画面没加载出来，请重试。');
     const blob=await response.blob();
     if(generation!==attempt||!pair.isConnected)return null;
     const url=keepUrl(blob);
@@ -184,7 +184,7 @@ function teamNotes(column){
  status.setAttribute('role','status');more.type='button';more.hidden=true;
  const form=el('form'),field=el('textarea'),save=el('button','追加记录');
  field.maxLength=1500;field.required=true;
- form.append(label(data.permissions.member?'写一条团队内部开发记录':'写一条访客可见的试玩记录',field),save);
+ form.append(label(data.permissions.member?'写开发记录（仅团队可见）':'写试玩记录（访客可见）',field),save);
  const endpoint='/api/columns/'+column.id+'/notes';
  const attempt=generation;
  let next=null,loaded=false,busy=false;
@@ -202,7 +202,7 @@ function teamNotes(column){
     list.append(note);
    }
    next=result.next;more.hidden=!next;more.textContent='展开更早记录';loaded=true;
-   status.textContent=list.childElementCount?'':'暂无可查看的记录。';
+   status.textContent=list.childElementCount?'':'这里还没有记录。';
   }catch(err){if(attempt===generation){status.textContent=err.message;more.hidden=false;more.textContent='重新读取';}}
   finally{more.disabled=false;busy=false;}
  }
@@ -310,7 +310,7 @@ $('visit').onsubmit=async event=>{
   await load();if(identity!==generation || !data)return;
   notify('');
   try{const prefs=await api('/api/mail/preferences');if(identity===generation && !prefs.decided && !prefs.enabled)$('digest-dialog').showModal();}
-  catch(e){if(identity===generation)notify('已进入工单。订阅设置暂时无法读取，可稍后在「工单订阅」查看。');}
+  catch(e){if(identity===generation)notify('订阅设置没加载出来，稍后再点「工单订阅」试试。');}
  }catch(e){notify(e.message);}finally{button.disabled=false;}
 };
 $('visit').elements.name.value=rememberedVisitor().name||'';
@@ -329,7 +329,7 @@ $('digest-yes').onclick=()=>{$('digest-dialog').close();openMail();};
 $('digest-prefs').onclick=()=>openMail();
 $('send-digest').onclick=async()=>{
  const b=$('send-digest');b.disabled=true;
- try{const r=await api('/api/mail/digest/send','POST',{});$('mail-status').textContent=r.sent?'已发送 '+r.sent+' 封工单摘要。':r.pending?'已将待发摘要加入投递队列。':'当前没有待发送的更新。';}
+ try{const r=await api('/api/mail/digest/send','POST',{});$('mail-status').textContent=r.sent?'已发送 '+r.sent+' 封工单摘要。':r.pending?'摘要已排队，稍后发出。':'没有新的工单更新。';}
  catch(e){$('mail-status').textContent=e.message;}finally{b.disabled=false;}
 };
 

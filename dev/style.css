@@ -107,6 +107,12 @@ dialog::backdrop{background:#27223b65}#ticket-detail{width:min(calc(100% - 2rem)
 #profile-gate{max-width:29rem;margin:clamp(2.5rem,10vh,7rem) auto;padding:1.5rem;border:1px solid #d5d3e2;border-top:3px solid #7862a3;border-radius:8px} .sign-name{margin-bottom:.35rem} #email-display-name{display:block;width:100%;box-sizing:border-box} #sign-name-note{font-size:.91rem}
 
 .issue-number{font-variant-numeric:tabular-nums;text-decoration:none;font-weight:640;margin-right:.4rem}.issue-table td:first-child{white-space:nowrap}.issue-table td .copy-number{font:inherit;font-size:.77rem;padding:.14rem .35rem;border:1px solid var(--line);border-radius:1rem;background:white;color:var(--dim)}
+img.ui-icon{object-fit:contain;pointer-events:none}
+.main-nav img.ui-icon{width:1.85rem;height:1.85rem;vertical-align:middle}
+.main-nav .subtle img.ui-icon{width:1.45rem;height:1.45rem}
+.issue-title img.ui-icon{width:1.5rem;height:1.5rem;vertical-align:middle}
+button.primary img.ui-icon{width:1.55rem;height:1.55rem;vertical-align:middle}
+@media(max-width:640px){.main-nav img.ui-icon{width:1.55rem;height:1.55rem}.main-nav .subtle img.ui-icon{width:1.25rem;height:1.25rem}}
 .state-select[data-state="审核中"]{background:#f2eafb;color:#68409a}.state-select[data-state="测试验收"]{background:#e8efff;color:#304e93}.state-select[data-state="验收完成"]{background:#e0f1e8;color:#225e45;border-color:#b3d7c2}
 .type-tag[data-kind="BUG"]{background:#fce6e5;color:#972e34}.type-tag[data-kind="数值"]{background:#fff0d4;color:#855016}.type-tag[data-kind="服务器"]{background:#d9f2ef;color:#195e58}.type-tag[data-kind="客户端"]{background:#e3ecff;color:#275695}.type-tag[data-kind="优化"]{background:#eee5ff;color:#593c82}.type-tag[data-kind="美术"]{background:#f6e4f0;color:#77315f}
 .audit-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:.6rem 0 1.05rem}.audit-facts>div{background:var(--alt);padding:.65rem .8rem}.audit-facts dt,.audit-facts dd small,.audit-list time,.actor-code{color:var(--dim);font-size:.83rem}.audit-facts dd{margin:.25rem 0 0;font-weight:600}.audit-facts dd small{display:block;font-weight:400}.audit-list{padding:0;list-style:none;margin:.25rem 0 1rem}.audit-list li{border-left:2px solid var(--line);margin-left:.2rem;padding:.35rem .75rem}.audit-change{margin:0;font-size:.9rem}.actor-code{font-variant-numeric:tabular-nums;margin-left:.5rem}

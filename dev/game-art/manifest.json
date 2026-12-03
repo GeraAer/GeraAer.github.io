@@ -1,0 +1,1600 @@
+{
+  "version": 1,
+  "tables": {
+    "rooms": {
+      "room-1": {
+        "name": "星灯吧台",
+        "file": "room-1.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_01.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "bed05b5b70eef42e581464b6d05835d648d100348a7a8e3de1fa1404c2c983bf",
+        "rank": 1
+      },
+      "room-2": {
+        "name": "月芽花房",
+        "file": "room-2.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_02.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "12255d87e3eeb19eb8d2e3051aad9fee0c0d58ac2391f5a5dd3c3c0ae91cdd3a",
+        "rank": 1
+      },
+      "room-3": {
+        "name": "咖啡间",
+        "file": "room-3.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_03.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "b02bcab378f1a8a5cdac3228c9c48dcb9ecee0853648e9c7e56f973aa7006615",
+        "rank": 1
+      },
+      "room-4": {
+        "name": "枕云阁",
+        "file": "room-4.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_04.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "9df1790a43a605e51e16a08a0b4038911b0c2400c74e538bd1524ea4147923ab",
+        "rank": 1
+      },
+      "room-5": {
+        "name": "月桥码头",
+        "file": "room-5.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_05.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "555c1c41f78e8851d19f2c6f59fcf14f3313303b787d88ac3a59bde5f0985465",
+        "rank": 1
+      },
+      "room-6": {
+        "name": "月轮磨坊",
+        "file": "room-6.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_06.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "1345898cc2bf31dac6a40bf85f2d7fca9925a27124da2b7b0288f7d4ebe8b80a",
+        "rank": 1
+      },
+      "room-7": {
+        "name": "雨露蒸馏塔",
+        "file": "room-7.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_07.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "b849b9521fa71d01a72bac7e2d412b8001e80a69e75224e17af77b08e697e517",
+        "rank": 1
+      },
+      "room-8": {
+        "name": "菌丝豆库",
+        "file": "room-8.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_08.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "33cc8e3186a440c86960bb4a9a143d91c23f6b9a0b53fa59f7cd6926e8a5a8ae",
+        "rank": 1
+      },
+      "room-9": {
+        "name": "夜波电台",
+        "file": "room-9.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_09.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "762e7de7d335594500c0d7a7fd1ea250bbcbb055586a49ff71a4c181ea2c6d55",
+        "rank": 1
+      },
+      "room-10": {
+        "name": "星砂窑",
+        "file": "room-10.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_10.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "97158e050462e8cc3153c3b42be51d432882aa413ce0a1acf16f51af5725efad",
+        "rank": 1
+      },
+      "room-11": {
+        "name": "夜班档案馆",
+        "file": "room-11.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_11.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "589d5d8282bbabbc0c9a14da9dbb5740e1ebc8e61d627b2705b1983d5d205ef1",
+        "rank": 1
+      },
+      "room-12": {
+        "name": "午夜茶室",
+        "file": "room-12.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_12.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "8d5a39e733d5a4a0f3af37bad6dd84207d3870e1d35170fa2743d431202be810",
+        "rank": 1
+      },
+      "room-13": {
+        "name": "灯阵晒糖台",
+        "file": "room-13.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_13.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "b930c3983d857b24893fb34919ec64595b893c45f866cec63514531ba1adb7a4",
+        "rank": 1
+      },
+      "room-14": {
+        "name": "回渣育苗所",
+        "file": "room-14.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_14.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "b1ae5fe938693c80c4349210fed41b2892e21e048f3c4282ab4011693f4ef0ec",
+        "rank": 1
+      },
+      "room-15": {
+        "name": "末班保温亭",
+        "file": "room-15.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_15.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "3dd1a0c4a2a92cff24fc9a83e10f04a0c7c78c5daeea750f72382d37393747a2",
+        "rank": 1
+      },
+      "room-16": {
+        "name": "镜管快饮站",
+        "file": "room-16.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_16.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "15184432ea7db0ed40e00fd16f0e528c211a1a392a460655d285a543422b51ec",
+        "rank": 1
+      },
+      "room-17": {
+        "name": "冰滴长廊",
+        "file": "room-17.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_17.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "25f4ee4cffbae9021a83d681fe14e77a89f263fa978be77710b9ea26449e33de",
+        "rank": 1
+      },
+      "room-18": {
+        "name": "焙香弦鼓",
+        "file": "room-18.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_18.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "05509b5819ba0f938ce3d6196ffd31e8a249f86af40d072d763e16862c9e7c0f",
+        "rank": 1
+      },
+      "room-19": {
+        "name": "月相骰厅",
+        "file": "room-19.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_19.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "9fe56901c7096afd9a6d1551b74ae3ba4d866e01cca535ef6192e7c4914ee80d",
+        "rank": 1
+      },
+      "room-20": {
+        "name": "回声井入口",
+        "file": "room-20.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_20.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "55f96383e700e201136e20ed2d11428c4989c29f1624239ba84dcc1dda06a1a3",
+        "rank": 1
+      },
+      "room-21": {
+        "name": "苹果农场",
+        "file": "room-21.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_21.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "d4f6f14e42d9f5ae25445e257527272b7330a09e8f3b3b1d7902108896fe14ca",
+        "rank": 1
+      },
+      "room-22": {
+        "name": "果品加工厂",
+        "file": "room-22.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_22.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "c9e37718a9696e1d91afeffa6fa4f5bc6d0597bac0454a015f17ac85bc9f9b7c",
+        "rank": 1
+      },
+      "room-23": {
+        "name": "霓虹拱廊",
+        "file": "room-23.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_23.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "844a5d1f35cf6c3e06bf844a3cdb11ff4abad251da30df0b70e9092626a7b30f",
+        "rank": 1
+      },
+      "room-24": {
+        "name": "潮汐盐田",
+        "file": "room-24.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_24.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "0524fe08b0321b9beb1db453384bb05f103a95ff8501f5d6ede10a2fe549b31d",
+        "rank": 1
+      },
+      "room-25": {
+        "name": "玻璃莓棚",
+        "file": "room-25.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_25.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "034cc56c4bf16b1054e820463b626231c3f308dec3baac16ae77f198341e781c",
+        "rank": 1
+      },
+      "room-26": {
+        "name": "雾麦风磨",
+        "file": "room-26.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_26.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "aaaa37c663982a39e7be71f5bd05b4cc1fcd567bee1c52fc5a8cda5785c08c6d",
+        "rank": 1
+      },
+      "room-27": {
+        "name": "菌伞育床",
+        "file": "room-27.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_27.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "fc2bd41ef25b05eb52b32ef18cef11257a3a62a1cada74296ba59890ffc4a612",
+        "rank": 1
+      },
+      "room-28": {
+        "name": "黑曜可可坊",
+        "file": "room-28.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_28.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "c79e6d665e70b44db75d1bc3a436f2ef03b1ee5cd80ad58eda08f4743768973f",
+        "rank": 1
+      },
+      "room-29": {
+        "name": "紫苏焙房",
+        "file": "room-29.webp",
+        "source": "Unity desktop room model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_29.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "7838103ff4b421e091bb33ba7ecd050bef927e650fb7225fa861940965e03ae2",
+        "rank": 1
+      }
+    },
+    "materials": {
+      "sugar": {
+        "name": "星糖",
+        "file": "sugar.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 星糖.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "883a515eefb421685086f4eddeb231257577a9e9ae2da33939502c7b3b38ae80"
+      },
+      "bean": {
+        "name": "星豆",
+        "file": "bean.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 星豆.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "9cc619b5ee11fd519567dafa8f4ac671f1da0887f32eb25841b82717237b9cfa"
+      },
+      "coffee": {
+        "name": "库存咖啡",
+        "file": "coffee.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 咖啡.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "6fe0065664d9e080b3249044f33d08792b60419dc51fd11eee12175da7e1197c",
+        "gameName": "咖啡"
+      },
+      "apple": {
+        "name": "苹果",
+        "file": "apple.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 苹果.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "c45cf7bd6308d43eeea1444d8103bc8fedf384d077f81a949e5e02a8e890ad4e"
+      },
+      "preserve-1": {
+        "name": "苹果酱",
+        "file": "preserve-1.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 苹果酱.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "1d17575049e8d79339d8b07062851696ae507111fb34f4fcf3aefee3f551e2b8"
+      },
+      "preserve-2": {
+        "name": "苹果脆",
+        "file": "preserve-2.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 苹果脆.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "b25489b4730fa57172948a29a172caf6315fa493e685f3716fb7b3ac70cf05a1"
+      },
+      "preserve-3": {
+        "name": "糖渍果丁",
+        "file": "preserve-3.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 糖渍果丁.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "ac2dd02af6893904001d723111a9603612bff4990f7b01be85a21df43127862f"
+      },
+      "house-1": {
+        "name": "海盐",
+        "file": "house-1.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 海盐.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "217aee230295ee0dfae0ed7cb63335e7da15a1884a4d8e49c2fcc6277275854c"
+      },
+      "house-2": {
+        "name": "温室草莓",
+        "file": "house-2.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 温室草莓.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "eeb7aebb3a4cf2fd98f8e13b6f68c0d0b8753765cdc597e5b8c29ab5b9d4d2cd"
+      },
+      "house-3": {
+        "name": "雾麦粉",
+        "file": "house-3.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 雾麦粉.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "db2715c51df080d717e42136e9e98b0adc1b53db48e5bcabc767e65987054f88"
+      },
+      "house-4": {
+        "name": "山菌",
+        "file": "house-4.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 山菌.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "697f2ac5b7f5d0748ae501361b4e9ffe54a7b4d6e0295a5a961e1a93fcda0b3d"
+      },
+      "house-5": {
+        "name": "夜焙可可",
+        "file": "house-5.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 夜焙可可.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "847d65442c6aa1ef8e7cc7c39c85158c73ee036adef2988dc734ec1a35f3ac4e"
+      },
+      "house-6": {
+        "name": "紫苏叶",
+        "file": "house-6.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 紫苏叶.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "1b019dd0e7e8c2e45f9cecf9b4d47c38d77234a6ddcf76687fcb242ce3838b19"
+      },
+      "house-7": {
+        "name": "精制盐花",
+        "file": "house-7.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 精制盐花.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "c48569070fcdbe59cd8a46d8800f69acb0ae86a60d6cb13548be8c31ee81e5b4"
+      },
+      "house-8": {
+        "name": "冻干莓",
+        "file": "house-8.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 冻干莓.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "07cafec182cab4d05536474a434935698619c27b918bcb6de3ee5ad9dd95cd25"
+      },
+      "house-9": {
+        "name": "酵母种",
+        "file": "house-9.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 酵母种.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "e1e1755ad8bff9212924d7a62a5e2fd22ad3c17c5fb20fbd8b876eb14dcdb188"
+      },
+      "house-10": {
+        "name": "菌露",
+        "file": "house-10.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 菌露.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "1699f9784be73e3d4e9be4d7ca9bbc46febc2a044ea6b9331b6c1d62a7e62254"
+      },
+      "house-11": {
+        "name": "黑巧块",
+        "file": "house-11.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 黑巧块.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "8067b8afbd4d0df505711fc803ba5044d6e061d049c66ffbe0936f7a865af003"
+      },
+      "house-12": {
+        "name": "紫苏糖浆",
+        "file": "house-12.webp",
+        "source": "AtlasKind.Material → DrawStockIcon → 紫苏糖浆.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeInventoryGuide.cs",
+          "HomeInventoryArt.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "ce86633a1661eddbd283ffab22571614607cb9282e05679b5bfd734c0abb2ace"
+      }
+    },
+    "recipes": {
+      "dish-1": {
+        "name": "星糖脆饼",
+        "file": "dish-1.webp",
+        "source": "AtlasKind.Dish[0] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "cc85afa9ec9282a30f41a8d78486af986a11b8173e7b1a9894aab9319f2c82dd"
+      },
+      "dish-2": {
+        "name": "豆茸团",
+        "file": "dish-2.webp",
+        "source": "AtlasKind.Dish[1] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "c3075eeaab55e2a83ae321846e7b267f5b796742ac4c3be2db1652c0f7a0bdb7"
+      },
+      "dish-3": {
+        "name": "手冲咖啡",
+        "file": "dish-3.webp",
+        "source": "AtlasKind.Dish[2] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "07bbd91ad583ed6e57041d71fa2684bc1f2b91ce891c2b2dd35beab1abc62d55"
+      },
+      "dish-4": {
+        "name": "窑边指印脆饼",
+        "file": "dish-4.webp",
+        "source": "AtlasKind.Dish[3] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "33ff359230f8d51dc27dace2edaa688396c7f424423a9bbd2f72bcc90b32c982"
+      },
+      "dish-5": {
+        "name": "窗台豆苗团",
+        "file": "dish-5.webp",
+        "source": "AtlasKind.Dish[4] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "dbf55403a97455c264c780602404afdde188ff2d473c65db3b5854144400c81a"
+      },
+      "dish-6": {
+        "name": "双拍空心卷",
+        "file": "dish-6.webp",
+        "source": "AtlasKind.Dish[5] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "5aaec79350ee7b2e4a640cea11e0414f1c6ba236fa81c7a35e896d4da8e141b4"
+      },
+      "dish-7": {
+        "name": "裂纹碗深焙",
+        "file": "dish-7.webp",
+        "source": "AtlasKind.Dish[6] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "22e575c3529de7b47d26a205b060c5c41a203aefb06dcc4f660374060f7715e4"
+      },
+      "dish-8": {
+        "name": "逆风豆砖",
+        "file": "dish-8.webp",
+        "source": "AtlasKind.Dish[7] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "5122ac6ca32162a41291ffdbbbe7e2909d04a9b4a2d518621c6395ba2a8607a8"
+      },
+      "dish-9": {
+        "name": "末班轮渡双杯",
+        "file": "dish-9.webp",
+        "source": "AtlasKind.Dish[8] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "2b7c6a7f24304c4686fff0b67936c25ee2e51401e565b0f663c93ecea0093570"
+      },
+      "dish-10": {
+        "name": "雨棚雾饮",
+        "file": "dish-10.webp",
+        "source": "AtlasKind.Dish[9] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "44b9cdc2b5d6099e0f7502cd8824fc88214c7cffdc84e60925f9f71870b4b1bd"
+      },
+      "dish-11": {
+        "name": "留种菌窖方糕",
+        "file": "dish-11.webp",
+        "source": "AtlasKind.Dish[10] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "f0815f8d513d6b5cb5040f5c1091df4c5b129a1365748563a56caa759bf2c5fc"
+      },
+      "dish-12": {
+        "name": "炉门月牙",
+        "file": "dish-12.webp",
+        "source": "AtlasKind.Dish[11] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "06ce8f2c694a78c11f0a7282553091569e5511c8bfb3c46721a61d9bcf073913"
+      },
+      "dish-13": {
+        "name": "苗床口袋团",
+        "file": "dish-13.webp",
+        "source": "AtlasKind.Dish[12] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "231c27b5343a7c462eb5e979089036847483e329782a7eb6f324a06f14ef5769"
+      },
+      "dish-14": {
+        "name": "床头半糖杯",
+        "file": "dish-14.webp",
+        "source": "AtlasKind.Dish[13] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "cbed4e56f342140e7b1e514cb5bcadbfd4cf7d6602d617b05fcd54f2e28b50ae"
+      },
+      "dish-15": {
+        "name": "缆桩双份豆糕",
+        "file": "dish-15.webp",
+        "source": "AtlasKind.Dish[14] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "fdb48688cc609c9c75725831b0c60fb3a7e81c66e78915482ecb5ae370d9c87e"
+      },
+      "dish-16": {
+        "name": "静音软糕",
+        "file": "dish-16.webp",
+        "source": "AtlasKind.Dish[15] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "1321df8ff014d3a142d26891294e2dc3aa55887b6a1f195f72280e340545e644"
+      },
+      "dish-17": {
+        "name": "窑口琥珀片",
+        "file": "dish-17.webp",
+        "source": "AtlasKind.Dish[16] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "e915abe6f74905652e3025b51a19e2aa47bf1e6e08bc2232da9ae6c09fb67459"
+      },
+      "dish-18": {
+        "name": "书脊压纹饼",
+        "file": "dish-18.webp",
+        "source": "AtlasKind.Dish[17] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "978bc69581e2bf9e3c76cc2420f2b2293180648af7d40daa85fe920742badeb0"
+      },
+      "dish-19": {
+        "name": "对座夜航杯",
+        "file": "dish-19.webp",
+        "source": "AtlasKind.Dish[18] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "e927d1a3fc34ff548783106fdacea7224b07b2ba91e140b6235d6864ba168683"
+      },
+      "dish-20": {
+        "name": "月台酥皮焗豆",
+        "file": "dish-20.webp",
+        "source": "AtlasKind.Dish[19] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "d93add1679344e92972e0cda2ddc6719f2a8c7f37c14262a800368d357b574ce"
+      },
+      "dish-21": {
+        "name": "琥珀焦糖布丁",
+        "file": "dish-21.webp",
+        "source": "AtlasKind.Dish[20] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "bcc61bcbd20a9b688ce30170c530de9a268a324fb065e6c4ca17af9eddc4cbe5"
+      },
+      "dish-22": {
+        "name": "双层星云冰咖",
+        "file": "dish-22.webp",
+        "source": "AtlasKind.Dish[21] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "9a65764362957cea77c142b4f1e631bf4a3f483507c4a1589d56bfa147d52961"
+      },
+      "dish-23": {
+        "name": "红苹果酱塔",
+        "file": "dish-23.webp",
+        "source": "AtlasKind.Dish[22] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "0af0a54d02f854e2bc3f867c45c6dcaab09d83412f12ec1d3ae4720f2af708fd"
+      },
+      "dish-24": {
+        "name": "月牙苹果脆饼",
+        "file": "dish-24.webp",
+        "source": "AtlasKind.Dish[23] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "cd65038e0dc13ad42ea0fc7c9f7e430f307fd6953cf7e8fccb3c2c689252a0df"
+      },
+      "dish-25": {
+        "name": "糖渍苹果豆糕",
+        "file": "dish-25.webp",
+        "source": "AtlasKind.Dish[24] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "43617e16175abfc17cad5a9ca688fbeebdcdfbc3ab98a1d6a2e950a4ca7681b5"
+      },
+      "dish-26": {
+        "name": "盐雪薄脆",
+        "file": "dish-26.webp",
+        "source": "AtlasKind.Dish[25] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "766feba750f96e606709c8786785d245574f953a1d5f46bd4f75401d258104bb"
+      },
+      "dish-27": {
+        "name": "盐烤暖豆",
+        "file": "dish-27.webp",
+        "source": "AtlasKind.Dish[26] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "642f9e250b053dec269ddf38b6575dfa55a843952417d6b4b75e5b3c8659d695"
+      },
+      "dish-28": {
+        "name": "潮池麦卷",
+        "file": "dish-28.webp",
+        "source": "AtlasKind.Dish[27] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "7159df919eb797a8cdbfa92a35f56e4a40be1ab173b845d44c9695bf64f6587b"
+      },
+      "dish-29": {
+        "name": "盐花黑巧砖",
+        "file": "dish-29.webp",
+        "source": "AtlasKind.Dish[28] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "6698fa169f43979e196397e93e187c0d06fe33d6842d8d8eba5a5cd18dbc56bf"
+      },
+      "dish-30": {
+        "name": "莓雨碎冰",
+        "file": "dish-30.webp",
+        "source": "AtlasKind.Dish[29] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "52ebcdb9eeae99881cb16f2e0f0ffbfeecc08b89d21f978e5f33ef9191ed8a31"
+      },
+      "dish-31": {
+        "name": "莓心糖团",
+        "file": "dish-31.webp",
+        "source": "AtlasKind.Dish[30] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "990c167671b8fa63c63252bc58c8f87ef4c96445a0b59087e92236f8d2ec353f"
+      },
+      "dish-32": {
+        "name": "草莓盐渍汽水",
+        "file": "dish-30.webp",
+        "source": "AtlasKind.Dish[31] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "52ebcdb9eeae99881cb16f2e0f0ffbfeecc08b89d21f978e5f33ef9191ed8a31"
+      },
+      "dish-33": {
+        "name": "莓棚千层酥",
+        "file": "dish-33.webp",
+        "source": "AtlasKind.Dish[32] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "827de4cb4ada0952a2dde9fb5e1acec329f6ba58e3ae4a838516d56db449bae0"
+      },
+      "dish-34": {
+        "name": "雾麦煎饼",
+        "file": "dish-34.webp",
+        "source": "AtlasKind.Dish[33] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "4a3c5a3e4e3c646c32644a9afc724e35966e3e7b2b9ccdd36b0d0e37006510ba"
+      },
+      "dish-35": {
+        "name": "海盐烫面卷",
+        "file": "dish-35.webp",
+        "source": "AtlasKind.Dish[34] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "9c46cb61d9a0556549c78fabc997aff5c6edb18fba90b91d174467bde857ddaa"
+      },
+      "dish-36": {
+        "name": "麦香紫苏团",
+        "file": "dish-36.webp",
+        "source": "AtlasKind.Dish[35] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "83798fec839fd6b2644a75aebbd0fb6de060dfe440007a2f414a63c2d8f4a088"
+      },
+      "dish-37": {
+        "name": "草莓酵香面包",
+        "file": "dish-35.webp",
+        "source": "AtlasKind.Dish[36] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "9c46cb61d9a0556549c78fabc997aff5c6edb18fba90b91d174467bde857ddaa"
+      },
+      "dish-38": {
+        "name": "雨窗菌汤",
+        "file": "dish-38.webp",
+        "source": "AtlasKind.Dish[37] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "4fbd1676e6194bf09849ef132dabebe656a7c2c03d550920a18131c65660b469"
+      },
+      "dish-39": {
+        "name": "盐盖炙山菌",
+        "file": "dish-39.webp",
+        "source": "AtlasKind.Dish[38] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "86e01209c4d5febf4467545e9b143883dfd2b32ed86406ee47f4ab4553016f16"
+      },
+      "dish-40": {
+        "name": "菌褶麦饺",
+        "file": "dish-40.webp",
+        "source": "AtlasKind.Dish[39] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "a92fed779947653e85dd4272893d0dbeed8dec16151f68a9f7a2164d06e15951"
+      },
+      "dish-41": {
+        "name": "山菌紫苏清露",
+        "file": "dish-41.webp",
+        "source": "AtlasKind.Dish[40] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "f30d34f43ab0a4ed240503cdc3776ae60a76e8f2df3aa3ab386e0682298691bd"
+      },
+      "dish-42": {
+        "name": "可可夜露",
+        "file": "dish-42.webp",
+        "source": "AtlasKind.Dish[41] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "b8a737a7efcfce2025d4bb00490af533f36accf4f65065de9e594128ab30490b"
+      },
+      "dish-43": {
+        "name": "脆壳可可松露",
+        "file": "dish-43.webp",
+        "source": "AtlasKind.Dish[42] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "538ba057abc876cb8118f6473f5cb5bdc327dca7108413333ab77c3ab32b9283"
+      },
+      "dish-44": {
+        "name": "莓心黑巧片",
+        "file": "dish-44.webp",
+        "source": "AtlasKind.Dish[43] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "c0edff2dc5e5180e00c7d6a25785a0c5ba087f243b1b57cf33e924cfb75692a0"
+      },
+      "dish-45": {
+        "name": "雾麦熔岩糕",
+        "file": "dish-45.webp",
+        "source": "AtlasKind.Dish[44] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "caa4d3b0fbec08b87c660079143173b093e8479f915fd1345f3c5a53ec3c5232"
+      },
+      "dish-46": {
+        "name": "紫苏夜茶",
+        "file": "dish-46.webp",
+        "source": "AtlasKind.Dish[45] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "1d9865a219c0037b84cdf07f0eb836e90279567961622d5edb4756330b439c50"
+      },
+      "dish-47": {
+        "name": "紫苏盐香烧",
+        "file": "dish-47.webp",
+        "source": "AtlasKind.Dish[46] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "572b9919afe69bde2cbed98f08921a7206235fba910ae82af8fb31627ef9c6b2"
+      },
+      "dish-48": {
+        "name": "绀紫莓酿",
+        "file": "dish-48.webp",
+        "source": "AtlasKind.Dish[47] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "be99d60a651c9b722c4d66a7335226dc5b8299a7a60e99a05f07517cb71d971a"
+      },
+      "dish-49": {
+        "name": "六点钟的菌宴",
+        "file": "dish-49.webp",
+        "source": "AtlasKind.Dish[48] → ReadDishCard → ServiceItemArt.Draw.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs",
+          "HomeDishGallery.cs",
+          "ServiceItemArt.cs",
+          "HomeHouseArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "f1fba7f6b67a03277da813e79449f784bcca532853b8452defc98a24c48da484"
+      }
+    },
+    "actions": {
+      "guest": {
+        "name": "露台客人",
+        "file": "action-guest.webp",
+        "source": "HomeArt.Guest: terrace guest, variant 0.",
+        "sourceFiles": [
+          "HomeTerrace.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "3c08d8ed3628bc3160db67989c5867208b68923028636f69f44cc11109f51cdb"
+      },
+      "parcel": {
+        "name": "商店盲盒",
+        "file": "action-parcel.webp",
+        "source": "MysteryParcel: sealed shop parcel.",
+        "sourceFiles": [
+          "HomeMysteryShop.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "05958eca7161a7cfcf882e36f11c8b98bfdffba55194418972d3b1d4092dca4b"
+      },
+      "room-card": {
+        "name": "星砂窑",
+        "file": "action-room-card.webp",
+        "source": "AtlasStation(Kiln): blueprint furniture thumbnail.",
+        "sourceFiles": [
+          "HomeArt.Discoveries.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "eb93da66366be795bd7ad346bdd0d8bad6462652d9ed3c23e5d516a7d09661ee"
+      },
+      "explore": {
+        "name": "回声井入口",
+        "file": "action-explore.webp",
+        "source": "AtlasStation(Dungeon): Journey menu.",
+        "sourceFiles": [
+          "HomeArt.Discoveries.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "2ad6fcb7b62bf5e571f9ba12a01698f10bec8c58cefe115cb012a9a41c4ee520"
+      },
+      "lena": {
+        "name": "Lena 设置",
+        "file": "action-lena.webp",
+        "source": "AtlasKind.Lena → DrawSlipLena: Lena menu portrait.",
+        "sourceFiles": [
+          "HomeSaleTicketView.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "83362bbde5cf8c3c56b21d92e5c45cf0a04b4504459753efd9f3dbe7aa843908"
+      },
+      "ticket": {
+        "name": "订单",
+        "file": "action-ticket.webp",
+        "source": "AtlasFeatureIcon(Feature.Orders) → AtlasRoom(Mill): order menu icon.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "53289e8b5a7e5bb264b84699f71372ec440ab3262c1c2c15e03103c5a36770e0"
+      },
+      "overview": {
+        "name": "万物图鉴",
+        "file": "action-overview.webp",
+        "source": "AtlasKind.Index → AtlasRoom(Garden): overview menu icon.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "e8fa591f13b251546bfca4e55ab28826dec34147e9d48fea3410f6249fa6226c"
+      },
+      "planning": {
+        "name": "配方大全",
+        "file": "dish-23.webp",
+        "source": "AtlasKind.Dishes → AtlasKind.Dish[22]: recipe menu icon.",
+        "sourceFiles": [
+          "HomeWorldAtlas.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "0af0a54d02f854e2bc3f867c45c6dcaab09d83412f12ec1d3ae4720f2af708fd"
+      },
+      "archive": {
+        "name": "夜班档案馆",
+        "file": "action-archive.webp",
+        "source": "AtlasStation(Archive): archive room catalogue icon.",
+        "sourceFiles": [
+          "HomeArt.Discoveries.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "6bd3365386060001acaa45f09419089a6458f639d406f35d741bb3529047fca2"
+      },
+      "mail": {
+        "name": "夜波电台",
+        "file": "action-mail.webp",
+        "source": "AtlasStation(Radio): radio room catalogue icon.",
+        "sourceFiles": [
+          "HomeArt.Discoveries.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "94859b2a6cb065c8bb6e2b04f7b6b274ecd063dcdcb23e2b3ab609193ee0906f"
+      },
+      "pass": {
+        "name": "街坊采购证",
+        "file": "action-pass.webp",
+        "source": "AtlasSupply(TradePass) → KitchenIcon: shop procurement pass.",
+        "sourceFiles": [
+          "HomeKitchenTradeArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "ac4ca239d32b70d3cb30602cc45b227367f45329dae61e875b2a3cdc7f76c05e"
+      },
+      "lenses": {
+        "name": "采集透镜",
+        "file": "action-lenses.webp",
+        "source": "AtlasSupply(Lenses) → DrawStockIcon: collection lenses.",
+        "sourceFiles": [
+          "HomeInventoryArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "a833db8f8e2a402cea16f06d5f6a60d2f00511b72049d333a038f3e09c6ed7ba"
+      },
+      "price-board": {
+        "name": "手写价牌",
+        "file": "action-price-board.webp",
+        "source": "AtlasSupply(PriceBoard) → KitchenIcon: handwritten price board.",
+        "sourceFiles": [
+          "HomeKitchenTradeArt.cs"
+        ],
+        "width": 128,
+        "height": 128,
+        "sha256": "59a36c0331a7da492a30f9c6c1ea67453928124dfcfc984d67a8e5f7308439d7"
+      },
+      "fusion-1": {
+        "name": "1阶星砂窑",
+        "file": "room-10.webp",
+        "source": "Unity desktop star-sand kiln model → Pocket catalogue frame; rank 1.",
+        "sourceFiles": [
+          "lena_stall_10.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "97158e050462e8cc3153c3b42be51d432882aa413ce0a1acf16f51af5725efad",
+        "rank": 1
+      },
+      "fusion-2": {
+        "name": "2阶星砂窑",
+        "file": "action-fusion-2.webp",
+        "source": "Unity desktop star-sand kiln model → Pocket catalogue frame; rank 2.",
+        "sourceFiles": [
+          "lena_stall_10.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "baed5b7458c2cb680db2c2fd767a8298a221dd67b3230d6d5ec8049751b665a8",
+        "rank": 2
+      },
+      "fusion-3": {
+        "name": "3阶星砂窑",
+        "file": "action-fusion-3.webp",
+        "source": "Unity desktop star-sand kiln model → Pocket catalogue frame; rank 3.",
+        "sourceFiles": [
+          "lena_stall_10.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "22e5586fd16450d6af60e6722a41146ba56c0810e0d9c2118bd1e6a0d35d45dd",
+        "rank": 3
+      },
+      "fusion": {
+        "name": "2阶星砂窑",
+        "file": "action-fusion-2.webp",
+        "source": "Unity desktop star-sand kiln model → Pocket catalogue frame; rank 2.",
+        "sourceFiles": [
+          "lena_stall_10.png",
+          "catalogue.tsv"
+        ],
+        "width": 256,
+        "height": 224,
+        "sha256": "baed5b7458c2cb680db2c2fd767a8298a221dd67b3230d6d5ec8049751b665a8",
+        "rank": 2
+      }
+    }
+  },
+  "sources": {
+    "lena_stall_01.png": "b6b471be85bf6651611eb73b2c4a456f6e99d5b2e20874fe7e52fc2bef5cc8d0",
+    "catalogue.tsv": "0e499e8a4a44c125cf4c95c8b91392fdc15d75d7449c4417daa5f53ab6baa16c",
+    "lena_stall_02.png": "d1a0246c8bfbed1374c256fd23daff8872de466651776563e4144943576f9b0a",
+    "lena_stall_03.png": "b3329b2155cb05bb4de4b905cc5e47530ee661f9d7cc900e5745e5d3fa4be7c5",
+    "lena_stall_04.png": "966172efff9a89a6487f8e5a59bef315f0f91f58cf923fe2891ce69606c2cfc8",
+    "lena_stall_05.png": "f20da80569b5d4bca72855e6daa45f3aa767354c9adc5583590ec0fa839f8696",
+    "lena_stall_06.png": "2bbc82e500840b3687a2d03c0805e6d8a5bf021dacc482fa53b41dc09f86045f",
+    "lena_stall_07.png": "075c6b5fa8c4ada9882d552d6bbaac520a94d5ad5aa04f82f6cf9f84cd26b684",
+    "lena_stall_08.png": "58b90e8dfee7590a3d0ff99cc66946f6c6a0e3a82ea72a2ad531a1660b3368e0",
+    "lena_stall_09.png": "5479fcd30ce7c33e29747a5912f9407bb76ae28ff5b7e6fe12f519f7b6f2fef9",
+    "lena_stall_10.png": "fc52f2ea2096ad296a67cdcf56755af25502cf99fc1d052780f1ed7a1c271286",
+    "lena_stall_11.png": "161ad4282c3205138fe60dcd83fd95fb6f8b73d1734ee41e02c98be38f70be75",
+    "lena_stall_12.png": "22f869314646223e6deb210d5f7a668151f2e8c3c8dab88a7f97e674abee7e69",
+    "lena_stall_13.png": "7eff8c987f58b4124c20373021af1f3417c7f391038ddb8881e553a01457b40c",
+    "lena_stall_14.png": "61d2cff4779dcedc42440262c5cbd8f7277643cd472ff4971fc65a71e96996ec",
+    "lena_stall_15.png": "cb9b71d2c5d653c5495d53fcf0b4b5dcbdd3ab327fff348c1b05c5a12ab6451b",
+    "lena_stall_16.png": "7e156af0348edc205a608590176796e3846df407b3eaef019ef61a39e3f7e874",
+    "lena_stall_17.png": "af3f16435caad858f4549c85409b59644417d8fdad51977e9e6a0a7e2af7d169",
+    "lena_stall_18.png": "b64cac043039b76ed89fb00955c83beadb6746c231151e9332ba5dc28588e977",
+    "lena_stall_19.png": "8bb41fa4f392dc1da5667f659f1d2cb10a661d54d0e5e25135e59813f217899b",
+    "lena_stall_20.png": "f5c1aec1d95b9c0cc6a82c6665a9bb0854813c58becfd32db3761e96eec39a0e",
+    "lena_stall_21.png": "9cf70f865ea99ab244ad9a6f83bdbb15e6958aca9051cb32a0c0410b0c6db716",
+    "lena_stall_22.png": "e1314daba4d08e64f1786b56009094c940c1243ce3309f90ef6056f31ae2dca8",
+    "lena_stall_23.png": "1c2378510138469f57944a6bd113448b116a4bf07ca9988decd660ac8cc40428",
+    "lena_stall_24.png": "aeca078216344e9f92efb48bf38a3eaad4abe095304dd4eba3641ca50b79a1be",
+    "lena_stall_25.png": "977ff1f5009c0005e0d3c0c8fa7e5709b08418dfb31d9ee42826f032937f1913",
+    "lena_stall_26.png": "92558263614c43160dbfcebe489ad971742e42cf1cdf5229b0f84111259538fe",
+    "lena_stall_27.png": "ccfea05cda2c3d34207c19269f4307875515f7b213f3add796d4c185d4d2f3ea",
+    "lena_stall_28.png": "23e1245922f44826ca1a70ae559fd73fe1e190072c4b9e1536caf4553e910877",
+    "lena_stall_29.png": "999ce789b892045e1b732c275736cb20d1c2792f60969c642ebc06e6bdfceb8e",
+    "HomeWorldAtlas.cs": "150e4445fcb08f8b66dab22262cd067b609d10ba5893de5494ae7d5e52e2d01a",
+    "HomeInventoryGuide.cs": "8afc002e2d7f018f86f8ef1280c00a300abaae0eca0ef9237be7bed684706c5c",
+    "HomeInventoryArt.cs": "e13ff47410aa586b2d615c1ffcc33ed7d094a391fd1f542aebf904a4db1996e7",
+    "ServiceItemArt.cs": "433cef0d36e74cfd97499566945117c58ac2a502ef025a5d10cc463cd11d4d78",
+    "HomeHouseArt.cs": "c6c7ba53f1ad07b5fb608bd074befe5fffad4a46094d499172ad90b12759338b",
+    "HomeDishGallery.cs": "5ef36595ccebbd3f62640393039e3099665e0079c7b5d5d406850a64774d3cb0",
+    "HomeTerrace.cs": "40ff0a07ab11bb91c864cc385a94c241eb78edfabd293d0e936d4edd2306ee3b",
+    "HomeMysteryShop.cs": "525abeadfaee9fa330771db0c52cc1f4382507a38846c43afc5c4333711858b3",
+    "HomeArt.Discoveries.cs": "cca2e05f1da544593dfaf403c3ac30d66196ffdb444031be047514cf0053ddec",
+    "HomeSaleTicketView.cs": "ec7e0560875d994783f4e6c3dd88ec2392c5ca08e473db427f33c68cd0657ef5",
+    "HomeKitchenTradeArt.cs": "1a775fbfef3224fd4dd9d0c71799cee9c4fbabc9841412079468e47d51317776"
+  }
+}

@@ -35,11 +35,11 @@ function attachmentPicker(caption){
  }));list.hidden=!files.length;}
  function append(values){message.textContent='';
   for(const file of values){
-   if(!file.size||file.size>8*1024*1024){message.textContent=file.name+' 无法加入。请选择 1 字节到 8 MiB 的文件。';continue;}
+   if(!file.size||file.size>8*1024*1024){message.textContent=file.name+' 无法上传。请选择非空文件，最大 8 MiB。';continue;}
    if(!files.some(f=>f.name===file.name&&f.size===file.size&&f.lastModified===file.lastModified))files.push(file);
   }draw();}
  fileInput.onchange=()=>{append(fileInput.files);fileInput.value='';};
- const drop=node('div','可在此拖入文件或粘贴截图','drop');drop.tabIndex=0;
+ const drop=node('div','拖入文件，或在这里粘贴截图','drop');drop.tabIndex=0;
  drop.ondragover=e=>{e.preventDefault();};drop.ondrop=e=>{e.preventDefault();append(e.dataTransfer.files);};
  const paste=e=>{const values=Array.from(e.clipboardData?.files||[]);if(values.length){e.preventDefault();append(values);}};
  box.append(field(caption,fileInput),drop,list,message);draw();
@@ -61,8 +61,8 @@ function auditView(ticket,events){
   ['发起人',ticket.creator,ticket.creatorId,ticket.created,'未记录'],
   ['验收人',ticket.acceptanceOwner,null,null,'待指定'],
   ['当前负责人',ticket.assignee,ticket.assigneeId,null,'待认领'],
-  ['提交审核',ticket.reviewedBy,ticket.reviewedById,ticket.reviewedAt,'暂无署名记录'],
-  ['实际验收签字',ticket.acceptedBy,ticket.acceptedById,ticket.acceptedAt,'暂无署名记录']
+  ['提交审核',ticket.reviewedBy,ticket.reviewedById,ticket.reviewedAt,'未留署名'],
+  ['实际验收签字',ticket.acceptedBy,ticket.acceptedById,ticket.acceptedAt,'未留署名']
  ]){
   const cell=node('div'),dd=node('dd');
   if(name)dd.append(signedBy(name,id));else dd.textContent=empty;
@@ -83,7 +83,7 @@ function auditView(ticket,events){
   }
   history.append(li);
  }
- section.append(history.children.length?history:node('p','这张工单还没有署名操作记录。','muted'));
+ section.append(history.children.length?history:node('p','还没有操作记录。','muted'));
  return section;
 }
 function attachAsync(buttonEl,action,status){
@@ -186,7 +186,7 @@ export function ticketWorkspace({api,request,load,notify,num,board,renderBrief})
    const creator=node('td');creator.append(signedBy(ticket.created_by,ticket.creatorId));
    tr.append(id,title,state,group,node('td',ticket.assignee||'待认领'),creator,node('td',ticket.acceptanceOwner||'待指定'),ts,labels);body.append(tr);
   }
-  if(!rows.length){const tr=node('tr'),td=node('td',board().tickets.length?'没有符合筛选条件的工单。':'还没有工单。用「新建工单」记录问题或建议。','empty');td.colSpan=columns.length;tr.append(td);body.append(tr);}
+  if(!rows.length){const tr=node('tr'),td=node('td',board().tickets.length?'没有符合筛选条件的工单。':'还没有工单。点「新建工单」写下第一个问题。','empty');td.colSpan=columns.length;tr.append(td);body.append(tr);}
   byId('count').textContent=String(board().tickets.length);summary.textContent='显示 '+rows.length+' 条，共 '+board().tickets.length+' 条';
   const prev=button('上一页',()=>{page--;draw();}),next=button('下一页',()=>{page++;draw();});
   prev.disabled=page<=1;next.disabled=page>=pages;navigation.replaceChildren(prev,node('span',page+' / '+pages),next);

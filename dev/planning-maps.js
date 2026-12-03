@@ -1,71 +1,93 @@
 import {node,button} from './controls.js';
-import {icon,mark,tableIcon} from './icons.js';
+import './game-art.js';
+
+const examples={rooms:'room-1',materials:'sugar',recipes:'dish-1'};
+
+export function gameImage(table,row=examples[table]){
+ const image=window.LenaGameArt.icon(table,row);
+ if(image){
+  image.classList.add('planning-art');
+  image.dataset.gameTable=table;
+  image.dataset.gameId=typeof row==='string'?row:row?.id;
+  image.alt='';
+ }
+ return image;
+}
+export function withGameImage(element,table,row){
+ const art=gameImage(table,row);
+ if(art)element.prepend(art);
+ return element;
+}
 
 function connector(label){
  const link=node('div',null,'flow-connector');
- link.append(node('span',label),icon('arrow'));return link;
+ link.append(node('span',label));
+ return link;
 }
-function flowCard(kind,title,sub,action){
- const card=button('',action,'flow-card');card.dataset.kind=kind;
- const text=node('span',null,'flow-caption');text.append(node('strong',title),node('small',sub));
- card.append(icon(kind),text);return card;
+function flowCard(table,id,title,sub,action){
+ const card=button('',action,'flow-card');
+ const caption=node('span',null,'flow-caption');
+ caption.append(node('strong',title),node('small',sub));
+ card.append(caption);return withGameImage(card,table,id);
 }
-function flowSection(title,kind){const s=node('section',null,'flow-section');s.append(mark(node('h3',title),kind));return s;}
+function flowSection(title){
+ const s=node('section',null,'flow-section');s.append(node('h3',title));return s;
+}
 
 const gameplay=[
- ['counter','开店','星灯吧台','星灯吧台是起始工位。查看餐签，选择本次要交付的菜品。'],
- ['room','备料','房间生产','按餐签需要准备材料。花房产豆，部分工房还要先消耗原料才能加工。'],
- ['recipe','烹调','按方制作','配方指定工房、投入数量和烹调时长。不同菜品占用的工位与时间不同。'],
- ['serve','交付','客人收餐','把成品送到客人手上，结算这笔营业收入，接下一张餐签。']
+ ['actions','guest','点小票接单','客人点了星糖脆饼','打开星灯吧台的小票，点星糖脆饼，Lena 就接下这一单。'],
+ ['materials','sugar','Lena 取 2 颗糖','一份脆饼的用料','Lena 会自己取料。库存少于 2 颗星糖时，到星灯吧台收糖。'],
+ ['rooms','room-1','吧台烤 5 秒','星灯吧台','Lena 在星灯吧台烤 5 秒，然后把脆饼端到窗口。'],
+ ['recipes','dish-1','客人取餐付款','基础售价 5 星糖','Lena 把脆饼送到窗口。客人付款后，打开小票就能看到实收和用料。']
 ];
 const economy=[
- ['material','库存','星糖、豆与成品','材料有来源也有去向。星糖既能支付建设，也能作为部分菜品的原料。'],
- ['recipe','配方投入','星糖脆饼 ×1','基础配方消耗 2 星糖，在星灯吧台烹调 5 秒。'],
- ['coin','营业收入','基础售价 5 星糖','这份脆饼按基础价结算 5 星糖。只计算直接投入时，这一单的星糖净增加 3。'],
- ['build','再投入','扩建或升级','把收入用于购买房卡或升级已有房间。把新工房接到门边，就能继续备料或加工。']
+ ['materials','sugar','花 2 颗星糖','做一份脆饼','先从钱袋里拿 2 颗星糖当原料。'],
+ ['recipes','dish-1','卖出星糖脆饼','收 5 颗星糖','一份脆饼的基础售价是 5 颗星糖。'],
+ ['materials','sugar','赚 3 颗星糖','5 − 2 = 3','按基础价卖出后，扣掉做脆饼的 2 颗原料，钱袋里多了 3 颗。'],
+ ['rooms','room-2','攒钱添房','月芽花房产星豆','开局的月芽花房房卡要 6 颗星糖。把花房接到门上，收下星豆就能做豆茸团。']
+];
+const growth=[
+ ['actions','parcel','打开一扇封门','封门盲盒','取一个封门盲盒，把它接到空门上，开门才知道里面是哪种房。'],
+ ['rooms','room-10','找到自己的星砂窑','商店里看房号','如果开出星砂窑，在房间商店点星砂窑的样房。点「找已有房」，沙盘会标出它的位置和房号。'],
+ ['actions','room-card','再建两间','用同一张图纸','选星砂窑房卡，看清标价，把门对齐再确认。想合成，需要三间同阶的单格星砂窑。'],
+ ['actions','fusion','三间合成一间','一阶升二阶需 12 秒','把三间空闲的同阶单格窑沿边接起来，点「三间合成」。等 12 秒，三间一阶窑就合成一间二阶窑。']
 ];
 function pathDiagram(section,role,items,edges,back){
  const stage=node('div',null,'flow-track'),readout=node('p',null,'flow-readout');readout.setAttribute('role','status');
  section.dataset.flow=role;
  const cards=[];
- function select(i){cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===i)));readout.replaceChildren(icon(items[i][0]),node('strong',items[i][1]),document.createTextNode(items[i][3]));}
- items.forEach(([kind,title,sub],i)=>{
+ function select(i){
+  cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===i)));
+  readout.textContent=items[i][4];
+ }
+ items.forEach(([table,id,title,sub],i)=>{
   if(i)stage.append(connector(edges[i-1]));
-  const card=flowCard(kind,title,sub,()=>select(i));cards.push(card);stage.append(card);
+  const card=flowCard(table,id,title,sub,()=>select(i));cards.push(card);stage.append(card);
  });
  section.append(stage);
- if(back){const line=node('div',null,'flow-return');line.append(icon('repeat'),node('span',back));section.append(line);}
+ if(back)section.append(node('div',back,'flow-return'));
  section.append(readout);select(0);
 }
 export function gameOverview(){
  const content=node('div',null,'game-overview'),head=node('header',null,'map-heading');
- head.append(mark(node('h2','游戏总览'),'map'));
- const play=flowSection('一轮营业怎么走','counter'),balance=flowSection('星糖怎样回到生产','repeat');
- pathDiagram(play,'gameplay',gameplay,['接单','投料','出餐'],'交付后接下一单，回到吧台');
- pathDiagram(balance,'economy',economy,['消耗 2 糖','烹调 5 秒','结算后支出'],'扩建或升级工房，回到备料与生产');
- const growth=flowSection('从扩建到升阶','build');
- pathDiagram(growth,'growth',[
-  ['map','探索封门','选择一扇未开过的门','把密封盲盒对准可探索的门，确认开启后揭示房间。'],
-  ['room','发现新房','记录房号与图纸','在房间商店选中一种房间，可以查看已有数量、房号和沙盘位置。'],
-  ['build','复建同类','支付房卡报价','获得可复建图纸后可用星糖购买同类房间。摆到合适的相邻门位，再确认建设。'],
-  ['flow','三间合成','相邻、同阶、可用','三间符合规则的同类型单格房沿边连通后能开工。普通一阶合二阶的基础用时为 12 秒，走廊不能合成。']
- ],['开门','取得图纸','连通三间']);
- content.append(head,play,balance,growth);return content;
+ head.append(node('h2','游戏总览'));
+ const play=flowSection('一份星糖脆饼怎么上桌'),balance=flowSection('卖一份脆饼能赚多少'),rooms=flowSection('星砂窑怎么升到二阶');
+ pathDiagram(play,'gameplay',gameplay,['取料','开工','出餐'],'选「连续营业」，Lena 会自动接下一位客人的单');
+ pathDiagram(balance,'economy',economy,['做成','扣去原料','用收入扩建'],'花房产星豆，下单就能做豆茸团');
+ pathDiagram(rooms,'growth',growth,['发现','复建','连好三间']);
+ content.append(head,play,balance,rooms);return content;
 }
 
 export function schemaMap(tables,onTable){
- const section=flowSection('策划数据表关系','flow');section.classList.add('schema-map');
- const descriptions={rooms:'工位与合成上限',materials:'来源、投入与数量',recipes:'耗时与基础售价'};
- const data=new Map(tables.map(t=>[t.id,t])),track=node('div',null,'flow-track schema-track');
- ['rooms','materials','recipes'].forEach((id,i)=>{
-  const t=data.get(id);if(!t)return;
-  if(track.childElementCount)track.append(connector(i===1?'提供产出工位':'作为配方投入'));
-  const card=flowCard(tableIcon(id),t.title,t.count+' 行 · '+descriptions[id],()=>onTable(id));
+ const section=flowSection('房间、材料和菜谱');section.classList.add('schema-map');
+ const descriptions={rooms:'星灯吧台能做哪些菜',materials:'哪些菜要用星糖',recipes:'做一份菜要用什么'};
+ const track=node('div',null,'flow-track schema-track');
+ for(const id of ['rooms','materials','recipes']){
+  const t=tables.find(table=>table.id===id);if(!t)continue;
+  if(track.childElementCount)track.append(connector(id==='materials'?'产出':'用来做菜'));
+  const card=flowCard(id,examples[id],t.title+' · '+t.count,descriptions[id],()=>onTable(id));
   card.dataset.table=id;track.append(card);
- });
- section.append(track);
- if(data.has('rooms')&&data.has('recipes')){
-  const line=node('div',null,'flow-return');line.append(icon('flow'),node('span','房间也直接指定菜谱的烹调工位'));section.append(line);
  }
+ section.append(track);
  return section;
 }
