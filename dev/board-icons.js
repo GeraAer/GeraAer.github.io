@@ -1,12 +1,12 @@
 import {mark} from './icons.js?v=20261203-gameart';
-import {gameOverview} from './planning-maps.js?v=20261203-gameart';
-const ids={'show-tickets':'ticket','show-overview':'map','show-plans':'plans','show-assets':'image','show-log':'book',logout:'exit',
+import {gameOverview} from './planning-maps.js?v=20261203-routes';
+const ids={'open-public-overview':'map','show-tickets':'ticket','show-overview':'map','show-plans':'plans','show-assets':'image','show-log':'book',logout:'exit',
  'team-tools':'user','open-mail':'mail','digest-prefs':'mail',add:'add','tickets-heading':'ticket','gate-heading':'user','profile-heading':'user',
  'new-heading':'ticket','digest-title':'mail','member-title':'user','member-bind-title':'mail','send-digest':'mail','save-mail':'check',
  'close-mail':'close','member-close':'close','member-bind-close':'close',cancel:'close','close-capture':'close','open-feedback-inbox':'mail',
  'email-method':'mail','team-method':'user','digest-yes':'mail','digest-later':'close','digest-close':'close','mail-title':'mail','inbox-title':'mail'};
 function decorate(root){
- for(const e of root.querySelectorAll('button,h2,h3,a.issue-title')){
+ for(const e of root.querySelectorAll('button,h2,h3,a.issue-title,a.public-map-link')){
   if(e.closest('.flow-section,.game-overview,.relation-graph,.graph-list,.plan-shelf,.plan-table') || e.querySelector(':scope > img'))continue;
   let kind=ids[e.id];const s=e.textContent.trim();
   if(!kind){
@@ -32,7 +32,15 @@ function decorate(root){
  }
 }
 const overview=document.getElementById('overview');
-if(overview)overview.replaceChildren(gameOverview());
+if(overview){
+ const paint=new MutationObserver(mount);
+ function mount(){
+  if(overview.hidden)return;
+  paint.disconnect();overview.replaceChildren(gameOverview());
+ }
+ paint.observe(overview,{attributes:true,attributeFilter:['hidden']});
+ mount();
+}
 decorate(document);
 // Dynamic dialogs and row actions share the same visual vocabulary as permanent navigation.
 const pending=new Set();let queued=false;

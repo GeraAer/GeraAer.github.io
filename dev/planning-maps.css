@@ -2,6 +2,11 @@
 button>.ui-icon,h2>.ui-icon,h3>.ui-icon,a>.ui-icon,small>.ui-icon{margin-inline-end:.42em}
 .game-overview,.schema-map,.relation-graph{--graph-ink:#25243c;--graph-line:#cbc9d9;--graph-purple:#5c4691;--graph-teal:#23675a}
 .game-overview{display:grid;gap:1rem;padding:.8rem 0 1.75rem}
+.item-amount{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
+.item-amount>img.game-art{width:1.38em;height:1.38em;object-fit:contain;flex:none;vertical-align:middle}
+.overview-jumps{display:flex;flex-wrap:wrap;gap:.45rem}.overview-jumps button{display:inline-flex;align-items:center;gap:.35rem}.overview-jumps .planning-art{width:1.65rem;height:1.65rem}
+.public-map-link,#public-map-nav a{display:inline-flex;align-items:center;gap:.3em;padding:.4rem 0}.public-map-link{margin-top:.8rem}
+.ingredient-choice{min-width:0;display:flex;align-items:center;gap:.35rem}.ingredient-choice select{min-width:0;flex:1}
 .map-heading h2,#plans>h2{margin:.2rem 0 .5rem;font-size:clamp(1.4rem,2.5vw,2rem)}
 .flow-section{border:1px solid #d6d5e4;border-radius:12px;background:#fff;padding:clamp(1rem,2.1vw,1.5rem);color:var(--graph-ink)}
 .flow-section h3{font-size:1.16rem;margin:0 0 1rem}
@@ -23,9 +28,11 @@ button>.ui-icon,h2>.ui-icon,h3>.ui-icon,a>.ui-icon,small>.ui-icon{margin-inline-
 :is(.schema-map>.subtle,.graph-list button,.graph-group button,.plan-shelf button){display:inline-flex;align-items:center;gap:.4rem}
 :is(.graph-list button,.graph-group button,.plan-shelf button,.schema-map>.subtle,.plan-table td)>.planning-art{width:2.35rem;height:2.35rem;border-radius:.22rem;background:#f0edf4}
 .plan-table td>.planning-art{margin-inline-end:.4rem}.plan-table td:has(>.planning-art){min-width:9rem}
+.plan-table .plan-room-route{min-width:13rem;max-width:20rem;white-space:normal}
 .relation-graph{display:grid;grid-template-columns:minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr);gap:.45rem;align-items:start}
 .record-edge{align-self:center}.graph-center,.graph-group{min-width:0}.graph-center>.planning-art{display:block;margin:0 0 .45rem}
 .graph-center p,.graph-center h3{margin:.4rem 0}
+.graph-center h3>.planning-art,.graph-center h3>.item-amount>img{display:block;width:4.5rem;height:4.5rem;object-fit:contain}
 .graph-group button{max-width:100%;text-align:left;line-height:1.4}.graph-group button small{font-weight:400;color:#575567}
 .graph-list button[aria-pressed=true]{border-color:#7054a4;background:#eee9f6}
 .graph-list{display:flex;flex-wrap:wrap;gap:.35rem;max-height:15rem}

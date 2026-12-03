@@ -1,5 +1,7 @@
 import {node,button} from './controls.js';
 import './game-art.js';
+import {appendItemText} from './item-art.js';
+import {roomRoutes} from './room-routes.js';
 
 const examples={rooms:'room-1',materials:'sugar',recipes:'dish-1'};
 
@@ -27,7 +29,7 @@ function connector(label){
 function flowCard(table,id,title,sub,action){
  const card=button('',action,'flow-card');
  const caption=node('span',null,'flow-caption');
- caption.append(node('strong',title),node('small',sub));
+ caption.append(appendItemText(node('strong'),title),appendItemText(node('small'),sub));
  card.append(caption);return withGameImage(card,table,id);
 }
 function flowSection(title){
@@ -35,22 +37,16 @@ function flowSection(title){
 }
 
 const gameplay=[
- ['actions','guest','点小票接单','客人点了星糖脆饼','打开星灯吧台的小票，点星糖脆饼，Lena 就接下这一单。'],
- ['materials','sugar','Lena 取 2 颗糖','一份脆饼的用料','Lena 会自己取料。库存少于 2 颗星糖时，到星灯吧台收糖。'],
- ['rooms','room-1','吧台烤 5 秒','星灯吧台','Lena 在星灯吧台烤 5 秒，然后把脆饼端到窗口。'],
- ['recipes','dish-1','客人取餐付款','基础售价 5 星糖','Lena 把脆饼送到窗口。客人付款后，打开小票就能看到实收和用料。']
+ ['actions','guest','Take an order','Tap the biscuit on the ticket','Open the ticket at the Starlight Counter and tap the biscuit to have Lena make one order.'],
+ ['materials','sugar','Lena picks up the ingredients','2 sugar per biscuit','Lena collects the ingredients for you. If you have less than 2 sugar, collect a finished batch at the Starlight Counter.'],
+ ['rooms','room-1','Bake at the counter','5 seconds','Lena bakes the biscuit at the Starlight Counter, then takes it to the serving window.'],
+ ['recipes','dish-1','Serve the guest','5 sugar at the base price','The guest pays when the biscuit arrives. Open the receipt to see what you spent and what the guest paid.']
 ];
 const economy=[
- ['materials','sugar','花 2 颗星糖','做一份脆饼','先从钱袋里拿 2 颗星糖当原料。'],
- ['recipes','dish-1','卖出星糖脆饼','收 5 颗星糖','一份脆饼的基础售价是 5 颗星糖。'],
- ['materials','sugar','赚 3 颗星糖','5 − 2 = 3','按基础价卖出后，扣掉做脆饼的 2 颗原料，钱袋里多了 3 颗。'],
- ['rooms','room-2','攒钱添房','月芽花房产星豆','开局的月芽花房房卡要 6 颗星糖。把花房接到门上，收下星豆就能做豆茸团。']
-];
-const growth=[
- ['actions','parcel','打开一扇封门','封门盲盒','取一个封门盲盒，把它接到空门上，开门才知道里面是哪种房。'],
- ['rooms','room-10','找到自己的星砂窑','商店里看房号','如果开出星砂窑，在房间商店点星砂窑的样房。点「找已有房」，沙盘会标出它的位置和房号。'],
- ['actions','room-card','再建两间','用同一张图纸','选星砂窑房卡，看清标价，把门对齐再确认。想合成，需要三间同阶的单格星砂窑。'],
- ['actions','fusion','三间合成一间','一阶升二阶需 12 秒','把三间空闲的同阶单格窑沿边接起来，点「三间合成」。等 12 秒，三间一阶窑就合成一间二阶窑。']
+ ['materials','sugar','Spend 2 sugar','One batch, one biscuit','The 2 sugar comes out of the same stock you use to buy rooms.'],
+ ['recipes','dish-1','Sell the biscuit','Collect 5 sugar','At the base price the guest pays 5 sugar for one biscuit.'],
+ ['materials','sugar','Keep 3 sugar','5 − 2 = 3','After covering the ingredients, you have 3 sugar more than you started with.'],
+ ['rooms','room-2','Add a garden','6 sugar for the first room card','Buy the Moonbud Garden card for 6 sugar and fit it to an open door. Harvest its beans to put bean cakes on the menu.']
 ];
 function pathDiagram(section,role,items,edges,back){
  const stage=node('div',null,'flow-track'),readout=node('p',null,'flow-readout');readout.setAttribute('role','status');
@@ -58,7 +54,7 @@ function pathDiagram(section,role,items,edges,back){
  const cards=[];
  function select(i){
   cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===i)));
-  readout.textContent=items[i][4];
+  readout.replaceChildren();appendItemText(readout,items[i][4]);
  }
  items.forEach(([table,id,title,sub],i)=>{
   if(i)stage.append(connector(edges[i-1]));
@@ -70,12 +66,17 @@ function pathDiagram(section,role,items,edges,back){
 }
 export function gameOverview(){
  const content=node('div',null,'game-overview'),head=node('header',null,'map-heading');
- head.append(node('h2','游戏总览'));
- const play=flowSection('一份星糖脆饼怎么上桌'),balance=flowSection('卖一份脆饼能赚多少'),rooms=flowSection('星砂窑怎么升到二阶');
- pathDiagram(play,'gameplay',gameplay,['取料','开工','出餐'],'选「连续营业」，Lena 会自动接下一位客人的单');
- pathDiagram(balance,'economy',economy,['做成','扣去原料','用收入扩建'],'花房产星豆，下单就能做豆茸团');
- pathDiagram(rooms,'growth',growth,['发现','复建','连好三间']);
- content.append(head,play,balance,rooms);return content;
+ head.append(node('h2','Game overview'));
+ const rooms=roomRoutes(),play=flowSection('From the order ticket to the serving window'),balance=flowSection('What you earn on one biscuit');
+ pathDiagram(play,'gameplay',gameplay,['Pick up','Bake','Serve'],'Choose continuous service and Lena takes the next order automatically.');
+ pathDiagram(balance,'economy',economy,['Bake','Deduct cost','Reinvest'],'Harvest beans in the garden to serve bean cakes on later orders.');
+ const jump=node('nav',null,'overview-jumps');
+ jump.setAttribute('aria-label','Jump to a diagram');
+ for(const [target,label,table,id] of [[rooms,'Room routes','actions','room-card'],[play,'Serve a guest','actions','guest'],[balance,'Cost and earnings','materials','sugar']]){
+  target.tabIndex=-1;
+  jump.append(withGameImage(button(label,()=>{target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}),table,id));
+ }
+ head.append(jump);content.lang='en';content.append(head,rooms,play,balance);return content;
 }
 
 export function schemaMap(tables,onTable){

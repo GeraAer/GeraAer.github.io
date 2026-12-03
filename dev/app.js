@@ -1,6 +1,6 @@
 import { feedbackInbox } from './feedback.js';
 import { ticketWorkspace } from './tickets.js?v=20261203-gameart';
-import { planningWorkspace } from './planning.js?v=20261203-gameart';
+import { planningWorkspace } from './planning.js?v=20261203-routes';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const notify=s=>$('notice').textContent=s;
@@ -48,12 +48,12 @@ function gate(keepSession=false){
  resetMail();selectLoginMethod(true);$('member-login').close();$('member-bind').close();$('digest-dialog').close();
  for(const id of ['tickets','assets','log','who','count'])$(id).replaceChildren();
  tickets.clear();plans.clear();$('new-ticket').close();$('create').reset();
- show('board',false);show('profile-gate',false);show('gate',true);$('email-display-name').value='';
- updateLoginDestination();
+ show('board',false);show('profile-gate',false);$('email-display-name').value='';
+ showGuestPage();
 }
 function requireProfile(){
  if(!$('profile-gate').hidden)return;
- gate(true);show('gate',false);show('profile-gate',true);
+ gate(true);show('gate',false);show('overview',false);show('public-map-nav',false);show('profile-gate',true);
  $('profile-form').elements.name.focus();
 }
 $('profile-form').onsubmit=async event=>{
@@ -247,8 +247,14 @@ function updateLoginDestination(){
  message.hidden=!(Number.isSafeInteger(number)&&number>0);
  message.textContent=message.hidden?'':'登录后继续查看工单 #'+number+'。';
 }
+function showGuestPage(){
+ if(!$('profile-gate').hidden)return;
+ const publicMap=location.hash==='#overview';
+ show('gate',!publicMap);show('overview',publicMap);show('public-map-nav',publicMap);
+ updateLoginDestination();
+}
 function openLinkedItem(){
- if(!data){updateLoginDestination();return;}
+ if(!data){showGuestPage();return;}
  const item=location.hash.slice(1);
  if(/^LENA-\d+$/i.test(item)){setTab('tickets');tickets.open(Number(item.slice(5)));return;}
  const legacy=/^brief-(\d+)$/i.exec(item);
@@ -278,7 +284,7 @@ async function load(){
  $('new-visibility').hidden=!permissions.member;
  $('create').elements.assignee.closest('label').hidden=!permissions.editTickets;
  options($('new-kind'),data.groups,false,$('new-kind').value||data.groups[0]);
- show('profile-gate',false);show('gate',false);show('board',true);setTab(tab);tickets.render();
+ show('profile-gate',false);show('gate',false);show('public-map-nav',false);show('board',true);setTab(tab);tickets.render();
  if(first)openLinkedItem();
 }
 function selectLoginMethod(email) {
@@ -507,5 +513,5 @@ for(const item of ['tickets','assets','log','overview','plans']){
 window.addEventListener('hashchange',openLinkedItem);
 $('add').onclick=()=>tickets.create();
 if(portfolio){
- show('gate',true);updateLoginDestination();
+ showGuestPage();
 }else load().catch(e=>{if(e.status===428)return;show('gate',true);if(e.status!==401)notify(e.message);});

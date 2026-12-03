@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css?v=20261203-gameart"><script type="module" src="/dev/app.js?v=20261203-gameart"></script><link rel="stylesheet" href="/dev/planning-maps.css?v=20261203-gameart"><script type="module" src="/dev/board-icons.js?v=20261203-gameart"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css?v=20261203-gameart"><script type="module" src="/dev/app.js?v=20261203-routes"></script><link rel="stylesheet" href="/dev/planning-maps.css?v=20261203-routes"><link rel="stylesheet" href="/dev/room-routes.css?v=20261203-routes"><script type="module" src="/dev/board-icons.js?v=20261203-routes"></script></head>
 <body><main>
 <header class="masthead"><div class="identity"><a class="studio" href="/" aria-label="返回 Mayflare 作品集">Mayflare</a><h1><b>LENA</b> 开发工单</h1></div></header>
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
@@ -9,6 +9,7 @@
     <label>昵称或姓名<input name="name" autocomplete="nickname" maxlength="28" required></label>
     <button type="submit" class="primary">进入工单</button>
   </form>
+  <a class="public-map-link" id="open-public-overview" href="#overview" lang="en">Game overview</a>
 </section>
 <section id="profile-gate" hidden aria-labelledby="profile-heading">
   <h2 id="profile-heading">填写工单署名</h2>
@@ -17,15 +18,16 @@
   <div class="actions"><button class="primary" type="submit">保存并进入工单</button><button id="profile-exit" type="button">退出登录</button></div></form>
 </section>
 <section id="board" hidden>
-<nav class="main-nav" aria-label="开发工作台"><button id="show-tickets">工单</button><button id="show-overview">游戏总览</button><button id="show-plans">AI 数值策划</button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><span id="who" class="identity-chip"></span><button id="open-feedback-inbox" hidden class="subtle" aria-haspopup="dialog">玩家反馈</button><button id="team-tools" class="subtle">团队管理</button><button id="digest-prefs" class="subtle">工单订阅</button><button id="open-mail" hidden class="subtle" aria-haspopup="dialog">验证团队邮箱</button><button id="logout" class="subtle">退出</button></nav>
+<nav class="main-nav" aria-label="开发工作台"><button id="show-tickets">工单</button><button id="show-overview" lang="en">Game overview</button><button id="show-plans">AI 数值策划</button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><span id="who" class="identity-chip"></span><button id="open-feedback-inbox" hidden class="subtle" aria-haspopup="dialog">玩家反馈</button><button id="team-tools" class="subtle">团队管理</button><button id="digest-prefs" class="subtle">工单订阅</button><button id="open-mail" hidden class="subtle" aria-haspopup="dialog">验证团队邮箱</button><button id="logout" class="subtle">退出</button></nav>
 <section id="tickets-panel" aria-labelledby="tickets-heading">
 <div class="section-header"><div><h2 id="tickets-heading">工单列表 <span class="count" id="count"></span></h2></div><button type="button" id="add" class="primary">新建工单</button></div>
 <div id="tickets"></div></section>
-<section id="overview" hidden aria-label="游戏总览"></section>
 <section id="plans" hidden aria-label="AI 数值策划"></section>
 <div id="assets" hidden></div>
 <div id="log" hidden></div>
 </section>
+<nav id="public-map-nav" hidden lang="en" aria-label="Site navigation"><a href="#tickets">Open work orders</a></nav>
+<section id="overview" hidden lang="en" aria-label="Game overview"></section>
 <dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog>
 <dialog id="new-ticket" aria-labelledby="new-heading"><form id="create"><div class="dialog-heading"><h2 id="new-heading">新建工单</h2><button type="button" id="cancel" class="subtle">关闭</button></div><label>标题<input name="title" required maxlength="100"></label><div class="form-grid"><label>类型<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label id="new-visibility" hidden>可见范围<select name="visibility"><option value="team">仅团队</option><option value="public">署名访客可见</option></select></label><label>负责人<input name="assignee" list="team-names" maxlength="35"></label><label>标签<input name="tags" placeholder="用逗号分隔" maxlength="250"></label></div><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><div id="new-attachments"></div><p id="form-notice" role="status"></p><div class="actions"><button class="primary">创建工单</button></div></form></dialog>
 <dialog id="feedback-inbox" aria-labelledby="inbox-title"><div class="dialog-heading"><h2 id="inbox-title">玩家反馈</h2><button type="button" data-close>关闭</button></div><p role="status"></p><ol></ol><button type="button" data-more hidden>加载更早的反馈</button></dialog>
