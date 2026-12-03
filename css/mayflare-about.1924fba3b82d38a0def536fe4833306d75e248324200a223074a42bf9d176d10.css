@@ -1,0 +1,59 @@
+.mf-about {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(43%, 27rem));
+  grid-template-areas: "intro portrait" "links portrait";
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 7.5vw, 6.5rem);
+}
+
+.mf-about-intro { grid-area: intro; padding-block-start: clamp(.5rem, 3.1vw, 2.4rem); }
+.mf-about-links { grid-area: links; }
+
+.mf-about-portrait {
+  grid-area: portrait;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #7aaccf;
+  border-radius: clamp(1.2rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(ellipse at 52% 54%, #a2c4eb 0%, #536f9c 31%, transparent 70%),
+    radial-gradient(ellipse at 3% 85%, #437da1, transparent 58%),
+    linear-gradient(142deg, #0c233d, #1c2d51 65%, #282d59);
+  box-shadow: 0 1.25rem 2.8rem -1.7rem #254b80ad, inset 0 0 1.7rem #9bcbf526;
+}
+
+.mf-about-portrait img {
+  position: absolute;
+  inset: auto 0 -7%;
+  width: 100%;
+  mask-image: linear-gradient(#000 72%, #000e 83%, transparent 100%);
+  filter: drop-shadow(0 0 12px #deecff45);
+}
+
+.mf-about-portrait .mf-motion { right: .75rem; bottom: .75rem; border-radius: .55rem; }
+
+.mf-about-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mf-about-orbit-front { z-index: 1; }
+
+@media (max-width: 600px) {
+  .mf-about {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "portrait" "links";
+    grid-template-rows: auto;
+    gap: 1.6rem;
+    padding-block: 2.2rem 3rem;
+  }
+
+  .mf-about-intro { padding-block-start: 0; }
+  .mf-about-portrait { width: min(100%, 25rem); }
+  .mf-about-links details { margin-block-start: 0; }
+}

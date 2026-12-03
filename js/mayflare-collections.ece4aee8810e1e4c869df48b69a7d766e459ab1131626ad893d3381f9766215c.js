@@ -7,6 +7,16 @@
   const motionToggle = document.querySelector("[data-motion]");
   const paused = () => preference.matches || motionToggle?.getAttribute("aria-pressed") === "true";
 
+  if (motionToggle?.hasAttribute("data-about-motion")) {
+    const showToggle = () => { motionToggle.hidden = preference.matches; };
+    motionToggle.addEventListener("click", () => {
+      const isPaused = motionToggle.getAttribute("aria-pressed") === "true";
+      motionToggle.setAttribute("aria-pressed", String(!isPaused));
+    });
+    preference.addEventListener("change", showToggle);
+    showToggle();
+  }
+
   function line(path, ax, ay, bx, by) {
     path.moveTo(ax, ay);
     path.lineTo(bx, by);
@@ -129,6 +139,78 @@
         ctx.fill();
         if (trail === 0) light(ctx, x, y, 19, color, .66);
       }
+    }
+    ctx.restore();
+  }
+
+  const portraitStar = new Path2D();
+  for (let vertex = 0; vertex < 8; vertex += 1) {
+    const angle = -Math.PI / 2 + vertex * Math.PI / 4;
+    const radius = vertex % 2 === 0 ? 1 : .26;
+    portraitStar.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+  }
+  portraitStar.closePath();
+
+  function portraitOrbit({ ctx, width, height, time, drift }, foreground) {
+    const size = Math.min(width, height);
+    const tilt = -.38 + drift * .09;
+    const reach = size * .408;
+    const depth = size * .244;
+    const centerY = height * .54;
+
+    if (!foreground) {
+      for (let i = 0; i < 34; i += 1) {
+        const x = width * ((i * .61803 + .18) % 1);
+        const y = height * ((i * .75488 + .07) % 1);
+        const shine = .25 + .16 * Math.sin(i * 2.73 + time * .8);
+        ctx.fillStyle = "rgba(218, 240, 255, " + shine + ")";
+        ctx.fillRect(x, y, i % 7 === 0 ? 2 : 1, i % 7 === 0 ? 2 : 1);
+      }
+    }
+
+    ctx.save();
+    ctx.translate(width * .5, centerY);
+    ctx.rotate(tilt);
+    const guide = ctx.createLinearGradient(-reach, 0, reach, 0);
+    guide.addColorStop(0, "rgba(153, 223, 255, .16)");
+    guide.addColorStop(.45, foreground ? "rgba(211, 238, 255, .44)" : "rgba(162, 207, 255, .54)");
+    guide.addColorStop(1, "rgba(219, 177, 255, .29)");
+    const start = foreground ? 0 : Math.PI;
+    for (const inset of [0, size * .016]) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, reach - inset, depth - inset, 0, start, start + Math.PI);
+      ctx.strokeStyle = guide;
+      ctx.lineWidth = inset ? .5 : 1.1;
+      ctx.stroke();
+    }
+
+    const stars = ["111, 224, 255", "209, 174, 255"];
+    for (const [index, color] of stars.entries()) {
+      const angle = time * .39 + .06 + index * Math.PI;
+      for (let point = 14; point > 0; point -= 1) {
+        const tail = angle - point * .038;
+        if ((Math.sin(tail) >= 0) !== foreground) continue;
+        const shine = 1 - point / 15;
+        const dot = .45 + 1.4 * shine;
+        ctx.fillStyle = "rgba(" + color + ", " + shine * .82 + ")";
+        ctx.fillRect(reach * Math.cos(tail) - dot / 2, depth * Math.sin(tail) - dot / 2, dot, dot);
+      }
+      if ((Math.sin(angle) >= 0) !== foreground) continue;
+
+      const x = reach * Math.cos(angle);
+      const y = depth * Math.sin(angle);
+      const radius = size * (index === 0 ? .055 : .044) * (1 + .09 * Math.sin(time * 2 + index));
+      light(ctx, x, y, radius * 2.5, color, .78);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(time * (index === 0 ? .24 : -.18) - tilt);
+      ctx.scale(radius * .82, radius);
+      ctx.fillStyle = "rgba(" + color + ", .92)";
+      ctx.fill(portraitStar);
+      ctx.scale(.55, .55);
+      ctx.fillStyle = "#f5fcff";
+      ctx.fill(portraitStar);
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -275,7 +357,13 @@
     if (!ctx) return;
     const section = canvas.parentElement;
     const theme = canvas.dataset.collectionEffect;
-    const render = { frost, orbit: orbits, "tulips-cover": tulipsCover }[theme] || ((stage) => pageSky(stage, theme));
+    const render = {
+      frost,
+      orbit: orbits,
+      "tulips-cover": tulipsCover,
+      "portrait-back": (stage) => portraitOrbit(stage, false),
+      "portrait-front": (stage) => portraitOrbit(stage, true)
+    }[theme] || ((stage) => pageSky(stage, theme));
     const stage = { ctx, width: 0, height: 0, time: 0, drift: 0 };
     let desiredDrift = 0;
     let visible = false;
