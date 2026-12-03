@@ -13,3 +13,23 @@ body.showcase-page #profileHeader .form-control::placeholder{color:#bcad9e!impor
 body.showcase-page #profileHeader .navbar-toggler{border-color:#ffffff50!important;background:#ffffff16!important}
 .showcase-heading{margin-bottom:24px}.showcase-playbar{padding:0 0 24px;border-bottom:0}.showcase-film video{max-height:none}
 @media(max-width:760px){.showcase-playbar{padding:0 0 24px}.showcase-playbar strong{font-size:20px}.showcase-playbar>div>span{font-size:11px}.showcase-actions{margin-top:14px}}
+
+.showcase-tulips .showcase-heading h1 {
+  font-family: "Pixelify Sans", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.showcase-tulips .showcase-heading h1 span {
+  font-family: "Pixelify Sans", Georgia, serif;
+  font-weight: 500;
+  font-style: normal;
+}
+.showcase-tulips .showcase-breadcrumb,
+.showcase-tulips .showcase-kicker,
+.showcase-tulips .showcase-playbar > div > span,
+.showcase-tulips .play-primary,
+.showcase-tulips .play-download,
+.showcase-tulips .film-label,
+.showcase-tulips .film-bottom {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
