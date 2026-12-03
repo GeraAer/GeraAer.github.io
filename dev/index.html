@@ -4,6 +4,7 @@
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
 <section id="gate" hidden>
   <h2>进入工单</h2>
+  <p id="linked-login" class="linked-login" role="status" hidden></p>
   <div class="login-method" role="group" aria-label="登录方式">
     <button id="email-method" type="button" aria-pressed="true" aria-controls="email-entry">邮箱验证码</button>
     <button id="team-method" type="button" aria-pressed="false" aria-controls="team-entry">团队密码</button>
@@ -23,7 +24,9 @@
 <section id="board" hidden>
 <nav><button id="show-tickets">工单 <span id="count"></span></button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><button id="add">新建工单</button><span id="who" class="badge"></span><button id="open-mail" class="subtle" aria-haspopup="dialog">邮件设置</button><button id="logout" class="subtle">退出</button></nav>
 <div id="tickets-panel">
-<section aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2><div id="columns"></div></section>
+<section aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2>
+<label class="column-search">查找栏目<input id="column-query" type="search" placeholder="输入编号或栏目名称，例如 #10"></label>
+<div id="columns"></div><p id="column-empty" class="muted" role="status" hidden>没有符合条件的栏目。</p></section>
 <h2>工单列表</h2>
 <div class="filters"><label>搜索<input id="query" placeholder="编号、标题、负责人"></label><label>状态<select id="state"></select></label><label>分类<select id="kind"></select></label></div>
 <div id="tickets"></div></div>

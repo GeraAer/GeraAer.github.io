@@ -2,6 +2,10 @@
 
 #login label{margin:.6rem 0}#who{align-self:center}
 .work-column{border-left-color:var(--mint);scroll-margin-top:1rem}.work-column article{max-width:68rem}
+.column-search{max-width:25rem;margin:.6rem 0 1rem}.column-number{flex:none;min-width:2.6ch;color:var(--mint);font:700 1rem/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.column-share{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}.column-share a{color:var(--mint);text-underline-offset:.2em}.column-share button{font-size:.9rem}.column-share [role=status]{font-size:.85rem}
+.linked-login{color:var(--mint);margin:.45rem 0 .75rem}
+@media(max-width:550px){.work-column summary .title{min-width:6.5rem;flex:1}.work-column summary .badge{font-size:.78rem}}
 .work-column .original-brief{line-height:1.7}.column-record,.team-note{border-top:1px solid var(--line);padding-top:.75rem}
 .work-column textarea{width:100%;min-height:3.5rem}.work-column form button{margin-top:.5rem}
 .work-column h3,.work-column h4{margin:1.25rem 0 .5rem}.column-record small,.team-note small{color:var(--dim)}

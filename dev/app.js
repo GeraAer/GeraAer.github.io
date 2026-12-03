@@ -3,6 +3,20 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefine
 const notify=s=>$('notice').textContent=s;
 const show=(id,on)=>$(id).hidden=!on;
 const num=id=>'LENA-'+String(id).padStart(3,'0');
+// Keep existing bookmarks working while a cached board response has no number field.
+const legacyColumnNumbers=new Map([
+ ['desk-zoom',1],['harvest-bubbles',2],['lena-prompts',3],['room-fusion',4],
+ ['room-first-ui',5],['advanced-materials',6],['lena-expansion',7],['rokid-room-panel',8],
+ ['worklog-email',9],['regional-kitchens',10],['delve-encounters',11],['moon-dice-guests',12],
+ ['room-regalia',13],['harbor-residency',14],
+]);
+function columnNumber(column){
+ return Number.isSafeInteger(column.number)&&column.number>0?column.number:legacyColumnNumbers.get(column.id);
+}
+function columnForHash(columns,hash){
+ const match=/^brief-(\d+)$/i.exec(hash);
+ return match?columns.find(column=>columnNumber(column)===Number(match[1])):columns.find(column=>column.id===hash);
+}
 let data,tab='tickets',busy=false;
 const portfolio=location.origin==='https://mayflare.art';
 const apiOrigin=portfolio?'https://mayflare-lena-devlog.guoruizhinb.chatgpt.site':location.origin;
@@ -13,12 +27,13 @@ function gate(){
  resetMail();selectLoginMethod(true);
  if(posterUrl)URL.revokeObjectURL(posterUrl);
  for(const url of evidenceUrls)URL.revokeObjectURL(url);
- evidenceUrls.clear();$('columns').replaceChildren();
+ evidenceUrls.clear();$('columns').replaceChildren();$('column-query').value='';show('column-empty',false);
  $('capture-view').close();$('capture-view').querySelector('figure').replaceChildren();
  posterUrl='';
  for(const id of ['tickets','assets','log','who','count'])$(id).replaceChildren();
  $('new-ticket').close();$('create').reset();
  show('board',false);show('gate',true);
+ updateLoginDestination();
 }
 function request(path,method='GET',payload){
  const headers=payload?{'content-type':'application/json'}:{};
@@ -185,9 +200,22 @@ function teamNotes(column){
 }
 function createColumn(column){
  const details=el('details',undefined,'ticket work-column');details.id=column.id;
- const summary=el('summary');summary.append(el('strong','','title'),el('span','','badge'));
+ const summary=el('summary');
+ summary.append(el('span','','column-number'),el('strong','','title'),el('span','','badge'));
  const body=el('article'),notes=teamNotes(column);
- body.append(el('h3','命题原文'),el('p','','original-brief'),el('h3','开发记录与实机对照'),el('div',undefined,'records'),notes.block);
+ const share=el('div',undefined,'column-share'),link=el('a'),copy=el('button','复制链接','subtle');
+ const status=el('span','','muted');status.setAttribute('role','status');copy.type='button';
+ copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(link.href);status.textContent='链接已复制';}
+  catch{link.focus();status.textContent='可从栏目链接复制地址';}
+ });
+ share.append(link,copy,status);
+ body.append(share,el('h3','命题原文'),el('p','','original-brief'),el('h3','开发记录与实机对照'),el('div',undefined,'records'),notes.block);
+ summary.addEventListener('click',()=>{
+  const anchor=details.dataset.anchor;
+  if(!details.open)history.replaceState(null,'','#'+anchor);
+  else if(location.hash==='#'+anchor||location.hash==='#'+details.id)history.replaceState(null,'',location.pathname+location.search);
+ });
  details.addEventListener('toggle',()=>{if(details.open)notes.load();});
  details.append(summary,body);return details;
 }
@@ -212,8 +240,16 @@ function drawColumns(columns,previous){
  for(const [index,column] of columns.entries()){
   const details=existing.get(column.id)||createColumn(column);
   existing.delete(column.id);
-  const old=last.get(column.id);
-  if(old?.title!==column.title)details.querySelector('summary .title').textContent=column.title;
+  const old=last.get(column.id),number=columnNumber(column);
+  const title=number?column.title.replace(new RegExp('^#'+number+'\\s*[·.:：-]\\s*'),''):column.title;
+  if(!old||old.title!==column.title||columnNumber(old)!==number){
+   const badge=details.querySelector('.column-number'),link=details.querySelector('.column-share a');
+   details.dataset.anchor=number?'brief-'+number:column.id;
+   badge.textContent=number?'#'+number:'';badge.hidden=!number;
+   details.querySelector('summary .title').textContent=title;
+   link.textContent=number?'栏目 #'+number+' 的链接':'栏目链接';
+   link.href='https://mayflare.art/dev/#'+details.dataset.anchor;
+  }
   if(old?.status!==column.status)details.querySelector('summary .badge').textContent=column.status;
   if(old?.original!==column.original)details.querySelector('.original-brief').textContent=column.original;
   const entries=Array.isArray(column.entries)?column.entries:[];
@@ -223,12 +259,32 @@ function drawColumns(columns,previous){
  for(const node of existing.values()){
   updateRecords(node.querySelector('.records'),[]);node.remove();
  }
+ filterColumns();
+}
+function filterColumns(){
+ const query=$('column-query').value.trim().toLowerCase();
+ const number=/^(?:栏目\s*)?[#＃]?(\d+)$/.exec(query);
+ const items=[...$('columns').children];
+ for(const item of items){
+  item.hidden=number?item.dataset.anchor!=='brief-'+Number(number[1]):!item.querySelector('.title').textContent.toLowerCase().includes(query);
+ }
+ show('column-empty',Boolean(query)&&!items.some(item=>!item.hidden));
+}
+$('column-query').addEventListener('input',filterColumns);
+function updateLoginDestination(){
+ const match=/^#brief-(\d+)$/i.exec(location.hash);
+ const number=match&&Number(match[1]),message=$('linked-login');
+ message.hidden=!(Number.isSafeInteger(number)&&number>0);
+ message.textContent=message.hidden?'':'登录后继续查看工单栏目 #'+number+'。';
 }
 function openLinkedItem(){
- if(!data)return;
+ if(!data){updateLoginDestination();return;}
  const item=location.hash.slice(1);
- if(data.columns?.some(column=>column.id===item)){
-  setTab('tickets');const section=$(item);section.open=true;section.scrollIntoView({block:'start'});return;
+ const linked=columnForHash(data.columns||[],item);
+ if(linked){
+  setTab('tickets');const section=$(linked.id);
+  if(section.hidden){$('column-query').value='';filterColumns();}
+  section.open=true;section.scrollIntoView({block:'start'});return;
  }
  if(item==='log'||item==='assets'){setTab(item);return;}
  if(item==='feedback'){setTab('tickets');if(!$('new-ticket').open)$('add').click();return;}
@@ -247,7 +303,7 @@ async function load(){
  drawColumns(board.columns||[],previous);
  options($('kind'),data.groups,true,$('kind').value);options($('state'),data.states,true,$('state').value);options($('new-kind'),data.groups,false,data.groups[0]);
  show('gate',false);show('board',true);setTab(tab);render();
- if(first||(!previous.some(c=>c.id===id)&&board.columns?.some(c=>c.id===id)))openLinkedItem();
+ if(first||(!columnForHash(previous,id)&&columnForHash(board.columns||[],id)))openLinkedItem();
 }
 function selectLoginMethod(email) {
  $('email-method').setAttribute('aria-pressed', String(email));
@@ -424,5 +480,5 @@ $('create').addEventListener('submit',async e=>{
  catch(e){$('form-notice').textContent=e.message;}finally{busy=false;}
 });
 if(portfolio){
- show('gate',true);
+ show('gate',true);updateLoginDestination();
 }else load().catch(e=>{show('gate',true);if(e.status!==401)notify(e.message);});
