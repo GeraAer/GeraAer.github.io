@@ -3,49 +3,42 @@
   "channels": {
     "pocket": {
       "packageName": "com.lenalab.homev01",
-      "versionCode": 30,
-      "versionName": "0.6.0",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Pocket.apk",
-      "sha256": "860f94a9e76857027ebc0104650e76dd8e203c238a1bd8c1af64f5383fbd33bd",
-      "size": 45896680,
+      "versionCode": 31,
+      "versionName": "0.6.1",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.1/LenaNightshift-Pocket.apk",
+      "sha256": "7369ec5990a8012e28c4061eff581d7571411cc037f0d6d7a8c7cffc7ec088af",
+      "size": 45910148,
       "deltas": [
         {
-          "fromVersionCode": 22,
-          "fromSha256": "6644bf907cea2490f8af135210f9c66f42a9b7925bf2720fcc3cebb0afb2f5cd",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Pocket-22-to-30.lnd",
-          "size": 24693184,
-          "sha256": "af1984297f46129d90d13a0cdad03cf813189be5612664362adefe0b28ac578c"
-        },
-        {
-          "fromVersionCode": 28,
-          "fromSha256": "0cfe563c78f012607eb659b42f18b25639a194f48eb5c4d9aed88b29c8887b9a",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Pocket-28-to-30.lnd",
-          "size": 15169794,
-          "sha256": "46c1102af2f371e02eb6acf164c32769931a6223fc580a9b8ccc476faf19cabc"
+          "fromVersionCode": 30,
+          "fromSha256": "860f94a9e76857027ebc0104650e76dd8e203c238a1bd8c1af64f5383fbd33bd",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.1/LenaNightshift-Pocket-30-to-31.lnd",
+          "size": 17524048,
+          "sha256": "63bbbaa91e298b9146be051da571462e28cd2732a02ce9d25243d3740592a444"
         }
       ]
     },
     "rokid": {
       "packageName": "com.lenalab.homev01.rokid",
-      "versionCode": 30,
-      "versionName": "0.6.0",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Rokid.apk",
-      "sha256": "2cd7b2ec63ab7b7c9ddf23ec615c9184e512e4dbf3d8fb2dc1717d737e19ebb9",
-      "size": 44464706,
+      "versionCode": 31,
+      "versionName": "0.6.1",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.1/LenaNightshift-Rokid.apk",
+      "sha256": "4b4ff5c88bfd1e7c1cd67f09d6a060e1977c8a9baaa7b23d8e885818008aea66",
+      "size": 44473958,
       "deltas": [
-        {
-          "fromVersionCode": 28,
-          "fromSha256": "9b8506deee89000e0008821a12555f9c0680f212a5e5ea186ff3d6be0cc9adcf",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Rokid-28-to-30.lnd",
-          "size": 26016111,
-          "sha256": "d235554c33044f192fb7548bb3bda10a2c8558804b1325336c40cfabac973e88"
-        },
         {
           "fromVersionCode": 29,
           "fromSha256": "c9038f16f29a29a369755f92e42a4e02c077b64eb216626a70eac3d24ce53da1",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.0/LenaNightshift-Rokid-29-to-30.lnd",
-          "size": 16900735,
-          "sha256": "28a00d4ff5ca80f4fa84cebaa19597f2c11e57861ee67d6fb02f140d7113b141"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.1/LenaNightshift-Rokid-29-to-31.lnd",
+          "size": 17137938,
+          "sha256": "23c3423f295a88a74f05119281bac2918b6f6a2f5fc7a0409d06a42d8b9eba93"
+        },
+        {
+          "fromVersionCode": 30,
+          "fromSha256": "2cd7b2ec63ab7b7c9ddf23ec615c9184e512e4dbf3d8fb2dc1717d737e19ebb9",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.1/LenaNightshift-Rokid-30-to-31.lnd",
+          "size": 16866627,
+          "sha256": "33e7bda646ea9f12b06ebf85b705266e6b7af3c75319a2744cfbd27d85d19890"
         }
       ]
     }
