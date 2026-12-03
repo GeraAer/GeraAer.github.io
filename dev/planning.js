@@ -1,7 +1,6 @@
 import {node,button,select,field,time,copy,download} from './controls.js';
-import {schemaMap,withGameImage,gameImage} from './planning-maps.js?v=20261203-routes';
+import {schemaMap,withGameImage,gameImage} from './planning-maps.js?v=20261203-hover';
 import {appendItemText,itemAmount} from './item-art.js';
-import {roomRouteSummary} from './room-routes.js';
 
 const root=()=>document.getElementById('plans');
 const dialog=()=>document.getElementById('plan-edit');
@@ -179,7 +178,6 @@ export function planningWorkspace({api,request,notify}){
   }
   const wrap=node('div',null,'table-scroll'),tbl=node('table',null,'plan-table'),head=node('thead'),titles=node('tr'),body=node('tbody');
   titles.append(node('th','编号'),...table.columns.map(c=>node('th',fieldName(c))));
-  if(active==='rooms')titles.append(node('th','游戏内建造条件'));
   titles.append(node('th','操作'));head.append(titles);tbl.append(head,body);
   for(const row of chosen){
    const r=node('tr'),code=node('td',null,'mono');r.dataset.record=row.id;
@@ -190,10 +188,6 @@ export function planningWorkspace({api,request,notify}){
     if(c.key==='name')recordCaption(cell,active,row);
     else planValue(cell,c.key,row.values[c.key]);
     r.append(cell);
-   }
-   if(active==='rooms'){
-    const route=node('td',null,'plan-room-route');route.lang='en';
-    r.append(appendItemText(route,roomRouteSummary(row.id)||'—'));
    }
    const actions=node('td',null,'row-tools');
    if(permissions.editPlans!==false)actions.append(button('编辑',()=>edit(row).catch(e=>status.textContent=e.message)));
@@ -234,10 +228,6 @@ export function planningWorkspace({api,request,notify}){
    center.dataset.table=t;center.dataset.record=id;
    center.append(node('small',titleOf(t)),recordCaption(node('h3'),t,selected));
    if(!isCurrency(t,id))center.append(node('code',id));
-   if(t==='rooms'){
-    const summary=roomRouteSummary(id);
-    if(summary){const route=node('p');route.lang='en';center.append(appendItemText(route,summary));}
-   }
    if(selected.values.price!=null)center.append(planValue(node('p','售价 '),'price',selected.values.price));
    if(selected.values.seconds!=null)center.append(node('p','制作 '+selected.values.seconds+' 秒'));
    center.append(button('查看完整条目',async()=>{

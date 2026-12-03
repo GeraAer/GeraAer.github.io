@@ -1,6 +1,6 @@
 import { feedbackInbox } from './feedback.js';
 import { ticketWorkspace } from './tickets.js?v=20261203-gameart';
-import { planningWorkspace } from './planning.js?v=20261203-routes';
+import { planningWorkspace } from './planning.js?v=20261203-hover';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const notify=s=>$('notice').textContent=s;

@@ -4,7 +4,12 @@ button>.ui-icon,h2>.ui-icon,h3>.ui-icon,a>.ui-icon,small>.ui-icon{margin-inline-
 .game-overview{display:grid;gap:1rem;padding:.8rem 0 1.75rem}
 .item-amount{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
 .item-amount>img.game-art{width:1.38em;height:1.38em;object-fit:contain;flex:none;vertical-align:middle}
-.overview-jumps{display:flex;flex-wrap:wrap;gap:.45rem}.overview-jumps button{display:inline-flex;align-items:center;gap:.35rem}.overview-jumps .planning-art{width:1.65rem;height:1.65rem}
+.game-overview>.map-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.overview-diagrams{display:grid;gap:1rem;min-width:0}
+.overview-language{display:inline-flex;gap:.15rem;padding:.15rem;border:1px solid #cec9da;border-radius:.5rem;background:white}
+.overview-language button{min-height:2.1rem;border:1px solid transparent;border-radius:.32rem;background:transparent;padding:.2rem .62rem}
+.overview-language button[aria-pressed=true]{color:#513c83;background:#eee9f7;border-color:#d2c6e3}
+.overview-language button:focus-visible{outline:2px solid #7158ba;outline-offset:1px}
 .public-map-link,#public-map-nav a{display:inline-flex;align-items:center;gap:.3em;padding:.4rem 0}.public-map-link{margin-top:.8rem}
 .ingredient-choice{min-width:0;display:flex;align-items:center;gap:.35rem}.ingredient-choice select{min-width:0;flex:1}
 .map-heading h2,#plans>h2{margin:.2rem 0 .5rem;font-size:clamp(1.4rem,2.5vw,2rem)}
@@ -28,7 +33,6 @@ button>.ui-icon,h2>.ui-icon,h3>.ui-icon,a>.ui-icon,small>.ui-icon{margin-inline-
 :is(.schema-map>.subtle,.graph-list button,.graph-group button,.plan-shelf button){display:inline-flex;align-items:center;gap:.4rem}
 :is(.graph-list button,.graph-group button,.plan-shelf button,.schema-map>.subtle,.plan-table td)>.planning-art{width:2.35rem;height:2.35rem;border-radius:.22rem;background:#f0edf4}
 .plan-table td>.planning-art{margin-inline-end:.4rem}.plan-table td:has(>.planning-art){min-width:9rem}
-.plan-table .plan-room-route{min-width:13rem;max-width:20rem;white-space:normal}
 .relation-graph{display:grid;grid-template-columns:minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr);gap:.45rem;align-items:start}
 .record-edge{align-self:center}.graph-center,.graph-group{min-width:0}.graph-center>.planning-art{display:block;margin:0 0 .45rem}
 .graph-center p,.graph-center h3{margin:.4rem 0}
