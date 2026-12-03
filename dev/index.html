@@ -1,57 +1,79 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css"><script type="module" src="/dev/app.js"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://mayflare-lena-devlog.guoruizhinb.chatgpt.site; img-src 'self' blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"><link rel="canonical" href="https://mayflare.art/dev/"><title>LENA 开发工单 · Mayflare</title><link rel="stylesheet" href="/dev/style.css?v=20261203-2"><script type="module" src="/dev/app.js?v=20261203-2"></script><link rel="stylesheet" href="/dev/planning-maps.css?v=20261203-2"><script type="module" src="/dev/board-icons.js?v=20261203-2"></script></head>
 <body><main>
 <header class="masthead"><div class="identity"><a class="studio" href="/" aria-label="返回 Mayflare 作品集">Mayflare</a><h1><b>LENA</b> 开发工单</h1></div></header>
 <noscript><p>请开启 JavaScript 后登录团队工单。</p></noscript><p id="notice" class="notice" role="status" aria-live="polite"></p>
 <section id="gate" hidden>
   <h2>进入工单</h2>
   <p id="linked-login" class="linked-login" role="status" hidden></p>
+  <form id="visit" autocomplete="off">
+    <label>昵称或姓名<input name="name" autocomplete="nickname" maxlength="28" required></label>
+    <button type="submit" class="primary">进入工单</button>
+  </form>
+</section>
+<section id="profile-gate" hidden aria-labelledby="profile-heading">
+  <h2 id="profile-heading">填写工单署名</h2>
+  <p>这个名字会显示在你创建、审核和验收的工单上。</p>
+  <form id="profile-form"><label>昵称或姓名<input name="name" autocomplete="nickname" required maxlength="28"></label>
+  <div class="actions"><button class="primary" type="submit">保存并进入工单</button><button id="profile-exit" type="button">退出登录</button></div></form>
+</section>
+<section id="board" hidden>
+<nav class="main-nav" aria-label="开发工作台"><button id="show-tickets">工单</button><button id="show-overview">游戏总览</button><button id="show-plans">AI 数值策划</button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><span id="who" class="identity-chip"></span><button id="open-feedback-inbox" hidden class="subtle" aria-haspopup="dialog">玩家反馈</button><button id="team-tools" class="subtle">团队管理</button><button id="digest-prefs" class="subtle">工单订阅</button><button id="open-mail" hidden class="subtle" aria-haspopup="dialog">验证团队邮箱</button><button id="logout" class="subtle">退出</button></nav>
+<section id="tickets-panel" aria-labelledby="tickets-heading">
+<div class="section-header"><div><h2 id="tickets-heading">工单列表 <span class="count" id="count"></span></h2></div><button type="button" id="add" class="primary">＋ 新建工单</button></div>
+<div id="tickets"></div></section>
+<section id="overview" hidden aria-label="游戏总览"></section>
+<section id="plans" hidden aria-label="AI 数值策划"></section>
+<div id="assets" hidden></div>
+<div id="log" hidden></div>
+</section>
+<dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog>
+<dialog id="new-ticket" aria-labelledby="new-heading"><form id="create"><div class="dialog-heading"><h2 id="new-heading">新建工单</h2><button type="button" id="cancel" class="subtle">关闭</button></div><label>标题<input name="title" required maxlength="100"></label><div class="form-grid"><label>类型<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label id="new-visibility" hidden>可见范围<select name="visibility"><option value="team">仅团队</option><option value="public">署名访客可见</option></select></label><label>负责人<input name="assignee" list="team-names" maxlength="35"></label><label>标签<input name="tags" placeholder="用逗号分隔" maxlength="250"></label></div><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><div id="new-attachments"></div><p id="form-notice" role="status"></p><div class="actions"><button class="primary">创建工单</button></div></form></dialog>
+<dialog id="feedback-inbox" aria-labelledby="inbox-title"><div class="dialog-heading"><h2 id="inbox-title">玩家反馈</h2><button type="button" data-close>关闭</button></div><p role="status"></p><ol></ol><button type="button" data-more hidden>加载更早的反馈</button></dialog>
+<dialog id="ticket-detail" aria-label="工单详情"></dialog>
+<dialog id="plan-edit" aria-label="编辑策划行"></dialog>
+<datalist id="team-names"></datalist>
+<dialog id="member-login" aria-labelledby="member-title">
+ <div class="dialog-heading"><h2 id="member-title">团队管理登录</h2><button id="member-close" type="button">关闭</button></div>
   <div class="login-method" role="group" aria-label="登录方式">
     <button id="email-method" type="button" aria-pressed="true" aria-controls="email-entry">邮箱验证码</button>
     <button id="team-method" type="button" aria-pressed="false" aria-controls="team-entry">团队密码</button>
   </div>
   <div id="email-entry">
+    <label class="sign-name">昵称或姓名<input id="email-display-name" autocomplete="nickname" maxlength="28" required aria-describedby="sign-name-note"></label>
+    <p class="mail-hint" id="sign-name-note">审核、验收和修改记录都会显示这个署名。</p>
     <p class="mail-hint">输入已绑定的邮箱。第一次来？用团队密码进入后，可以在「邮件设置」绑定邮箱。</p>
     <div id="sign-in-verification"></div>
   </div>
   <div id="team-entry" hidden>
     <form id="login" method="post" autocomplete="off">
-      <label>你的团队昵称<input name="name" autocomplete="nickname" maxlength="28" required></label>
+      <label>昵称或姓名<input name="name" autocomplete="nickname" maxlength="28" required></label>
       <label>工单访问密码<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
       <button>进入工单</button>
     </form>
   </div>
-</section>
-<section id="board" hidden>
-<nav class="main-nav" aria-label="开发工作台"><button id="show-tickets">工单</button><button id="show-briefs">工单栏目</button><button id="show-plans">AI 数据表</button><button id="show-log">开发日志</button><button id="show-assets">素材目录</button><span id="who" class="identity-chip"></span><button id="open-mail" class="subtle" aria-haspopup="dialog">邮件设置</button><button id="logout" class="subtle">退出</button></nav>
-<section id="tickets-panel" aria-labelledby="tickets-heading">
-<div class="section-header"><div><h2 id="tickets-heading">工单列表 <span class="count" id="count"></span></h2></div><button type="button" id="add" class="primary">＋ 新建工单</button></div>
-<div id="tickets"></div></section>
-<section id="briefs" hidden aria-labelledby="column-heading"><h2 id="column-heading">工单栏目</h2>
-<label class="column-search">查找栏目<input id="column-query" type="search" placeholder="输入编号或栏目名称，例如 #10"></label>
-<div id="columns"></div><p id="column-empty" class="muted" role="status" hidden>没有符合条件的栏目。</p></section>
-<section id="plans" hidden aria-label="AI 数据表"></section>
-<div id="assets" hidden></div>
-<div id="log" hidden></div>
-</section>
-<dialog id="capture-view"><button id="close-capture" type="button">关闭大图</button><figure></figure></dialog>
-<dialog id="new-ticket" aria-labelledby="new-heading"><form id="create"><div class="dialog-heading"><h2 id="new-heading">新建工单</h2><button type="button" id="cancel" class="subtle">关闭</button></div><label>标题<input name="title" required maxlength="100"></label><div class="form-grid"><label>类型<select name="category" id="new-kind" required></select></label><label>优先级<select name="priority"><option>P1</option><option>P0</option><option>P2</option></select></label><label>负责人<input name="assignee" list="team-names" maxlength="35"></label><label>标签<input name="tags" placeholder="用逗号分隔" maxlength="250"></label></div><label>问题或目标<textarea name="body" maxlength="1500" required></textarea></label><label>验收条件<textarea name="checks" maxlength="1200"></textarea></label><div id="new-attachments"></div><p id="form-notice" role="status"></p><div class="actions"><button class="primary">创建工单</button></div></form></dialog>
-<dialog id="ticket-detail" aria-label="工单详情"></dialog>
-<dialog id="plan-edit" aria-label="编辑策划行"></dialog>
-<datalist id="team-names"></datalist>
+</dialog>
+<dialog id="member-bind" aria-labelledby="member-bind-title"><div class="dialog-heading"><h2 id="member-bind-title">验证团队邮箱</h2><button type="button" id="member-bind-close">关闭</button></div>
+<p>验证后可用这个邮箱进入团队管理。维护者邮箱可发送工单摘要。</p><div id="member-bind-fields"></div></dialog>
+<dialog id="digest-dialog" aria-labelledby="digest-title">
+ <div class="dialog-heading"><h2 id="digest-title">订阅工单更新</h2><button id="digest-close" type="button">关闭</button></div>
+ <div id="digest-content"><p>要接收 <b>auth@mayflare.art</b> 发来的工单更新吗？</p><p>每累计十条公开工单更新，会收到一封摘要。开发者也可以提前发送。你随时可以退订。</p>
+ <div class="actions"><button class="primary" type="button" id="digest-yes">愿意，订阅更新</button><button type="button" id="digest-later">暂不订阅</button></div></div><p id="digest-status" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="mail-settings" aria-labelledby="mail-title">
   <div class="mail-heading"><h2 id="mail-title">邮件设置</h2><button type="button" id="close-mail" class="subtle">关闭</button></div>
   <div id="mail-connect" hidden>
-    <h3>绑定登录邮箱</h3>
-    <p class="mail-hint">验证后，下次可以直接用这个邮箱登录。工单更新另行订阅。</p>
+    <h3>验证订阅邮箱</h3>
+    <p class="mail-hint">输入用于接收摘要的邮箱，验证后即可订阅。</p>
     <div id="bind-verification"></div>
   </div>
   <form id="mail-options" hidden>
-    <p class="identity-line"><span>登录邮箱</span><strong id="verified-email"></strong></p>
+    <p class="identity-line"><span>订阅邮箱</span><strong id="verified-email"></strong></p>
     <h3>工单更新邮件</h3>
-    <p class="mail-hint">有工单更新才寄，每周最多一封。也可通过邮件里的链接退订。</p>
-    <label class="mail-choice"><input id="consent" type="checkbox"><span>允许 <b>sage@mayflare.art</b> 给我发送工单更新邮件</span></label>
+    <p class="mail-hint">每十条公开更新合为一封。开发者也可以提前发送；每封都附退订入口。</p>
+    <label class="mail-choice"><input id="consent" type="checkbox"><span>允许 <b>auth@mayflare.art</b> 给我发送工单更新邮件</span></label>
     <div class="actions"><button id="save-mail" type="submit">保存选择</button><button type="button" id="decline-mail" class="subtle" hidden>暂不订阅</button></div>
   </form>
+  <button id="send-digest" type="button" hidden>向订阅者发送待发摘要</button>
   <p id="mail-status" class="mail-status" role="status"></p>
 </dialog>
 <template id="verification-fields">

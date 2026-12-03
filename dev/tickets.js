@@ -2,12 +2,12 @@ import {node,button,select,field,time,copy,tags,rich,download} from './controls.
 
 const columns=[
  ['id','单号',110],['title','标题',310],['state','状态',132],['category','类型',105],
- ['assignee','负责人',125],['created_by','创建人',125],['created','创建时间',172],['tags','标签',150]
+ ['assignee','负责人',125],['created_by','发起人',125],['acceptanceOwner','验收人',125],['created','创建时间',172],['tags','标签',150]
 ];
-const bugSteps=['新建BUG','修改中','初验审核','测试验收','需求完成'];
-const normalSteps=['准备中','进行中','初验审核','测试验收','需求完成'];
+const bugSteps=['新建BUG','修改中','审核中','测试验收','验收完成'];
+const normalSteps=['准备中','进行中','审核中','测试验收','验收完成'];
 const byId=id=>document.getElementById(id);
-const key='lena.worklog.column-widths.v1';
+const key='lena.worklog.column-widths.v2';
 const blank={value:'',exclude:false};
 
 export function matches(ticket,filters){
@@ -15,10 +15,10 @@ export function matches(ticket,filters){
   const f=filters[name]||blank;if(!f.value)return true;
   let value=ticket[name];
   if(name==='created')value=time(value);
-  if(name==='id')value='#'+value+' LENA-'+String(value).padStart(3,'0');
+  if(name==='id')value=[String(value),'#'+value,'LENA-'+String(value).padStart(3,'0'),...(ticket.briefNumber?['#'+ticket.briefNumber]:[])];
   const parts=Array.isArray(value)?value.map(String):[String(value??'')];
   const hit=f.value==='__none__'?parts.every(p=>!p.trim()):
-   ['state','category','assignee','created_by','tags'].includes(name)?parts.includes(f.value):
+   ['state','category','assignee','created_by','acceptanceOwner','tags'].includes(name)?parts.includes(f.value):
    parts.some(p=>p.toLocaleLowerCase().includes(f.value.toLocaleLowerCase()));
   return f.exclude?!hit:hit;
  });
@@ -48,13 +48,51 @@ function attachmentPicker(caption){
 const linkFor=id=>'https://mayflare.art/dev/#LENA-'+String(id).padStart(3,'0');
 const textField=(value,max=100)=>{const i=node('input');i.value=value||'';i.maxLength=max;return i;};
 const multi=(value,max)=>{const t=node('textarea');t.value=value||'';t.maxLength=max;return t;};
+function signedBy(name,id){
+ const span=node('span',name||'未记录');
+ if(id)span.title='署名标识 '+id;
+ return span;
+}
+function auditView(ticket,events){
+ const section=node('section',null,'issue-audit');
+ section.append(node('h3','责任与验收'));
+ const facts=node('dl',null,'audit-facts');
+ for(const [label,name,id,date,empty] of [
+  ['发起人',ticket.creator,ticket.creatorId,ticket.created,'未记录'],
+  ['验收人',ticket.acceptanceOwner,null,null,'待指定'],
+  ['当前负责人',ticket.assignee,ticket.assigneeId,null,'待认领'],
+  ['提交审核',ticket.reviewedBy,ticket.reviewedById,ticket.reviewedAt,'暂无署名记录'],
+  ['实际验收签字',ticket.acceptedBy,ticket.acceptedById,ticket.acceptedAt,'暂无署名记录']
+ ]){
+  const cell=node('div'),dd=node('dd');
+  if(name)dd.append(signedBy(name,id));else dd.textContent=empty;
+  if(date)dd.append(node('small',time(date)));
+  cell.append(node('dt',label),dd);facts.append(cell);
+ }
+ section.append(facts,node('h4','操作记录'));
+ const names={create:'创建工单',assign:'调整负责人',review:'提交审核',accept:'验收完成',status:'变更状态',edit:'修改工单',comment:'跟进记录',attachment:'更新附件'};
+ const history=node('ol',null,'audit-list');
+ for(const e of events){
+  const li=node('li'),line=node('div'),actor=signedBy(e.actor,e.actorId);
+  line.append(node('strong',names[e.action]||e.action),document.createTextNode(' · '),actor);
+  if(e.actorId){const id=node('small','标识 '+String(e.actorId).slice(-8),'actor-code');id.title=e.actorId;line.append(id);}
+  li.append(line,node('time',time(e.at)));
+  if(e.from||e.to){
+   const change=e.from&&e.to?e.from+' → '+e.to:e.action==='assign'?(e.from||'待认领')+' → '+(e.to||'待认领'):(e.to||e.from);
+   li.append(node('p',change,'audit-change'));
+  }
+  history.append(li);
+ }
+ section.append(history.children.length?history:node('p','这张工单还没有署名操作记录。','muted'));
+ return section;
+}
 function attachAsync(buttonEl,action,status){
  buttonEl.onclick=async()=>{
   if(buttonEl.disabled)return;buttonEl.disabled=true;
   try{await action();}catch(e){status.textContent=e.message;}finally{buttonEl.disabled=false;}
  };
 }
-export function ticketWorkspace({api,request,load,notify,num,board}){
+export function ticketWorkspace({api,request,load,notify,num,board,renderBrief}){
  let filters={},page=1,limit=50,detailSerial=0,currentId=0;
  let header,body,summary,navigation,frame,filterControls={},colGroup,widths;
  let detailUrls=[],createdId=0;
@@ -69,7 +107,7 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
   if(name==='state')for(const s of [...bugSteps,...normalSteps,...board().states])set.add(s);
   if(name==='category')for(const s of board().groups)set.add(s);
   const list=[['','全部'],...[...set].sort((a,b)=>a.localeCompare(b,'zh-CN'))];
-  if(['assignee','created_by','tags'].includes(name))list.splice(1,0,['__none__','未指定']);
+  if(['assignee','created_by','acceptanceOwner','tags'].includes(name))list.splice(1,0,['__none__','未指定']);
   if(filters[name]?.value&&!list.some(o=>(Array.isArray(o)?o[0]:o)===filters[name].value))list.push(filters[name].value);
   return list;
  }
@@ -127,21 +165,28 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
   const pages=Math.max(1,Math.ceil(rows.length/limit));page=Math.min(Math.max(1,page),pages);body.replaceChildren();
   for(const ticket of rows.slice((page-1)*limit,page*limit)){
    const tr=node('tr'),id=node('td'),title=node('td'),state=node('td');
-   const cp=button('#'+ticket.id,()=>copy(num(ticket.id)+' '+ticket.title+'\n'+linkFor(ticket.id),notify),'copy-number');cp.title='复制单号、标题和链接';
-   id.append(cp);const a=node('a',ticket.title,'issue-title');a.href='#'+num(ticket.id);
+   const number=node('a','#'+ticket.id,'issue-number');number.href='#'+num(ticket.id);
+   number.onclick=e=>{e.preventDefault();open(ticket.id);};
+   const cp=button('复制',()=>copy(num(ticket.id)+' '+ticket.title+'\n'+linkFor(ticket.id),notify),'copy-number');cp.setAttribute('aria-label','复制 '+num(ticket.id));cp.title='复制单号、标题和链接';
+   id.append(number,cp);
+   if(ticket.briefNumber && ticket.briefNumber!==ticket.id)id.append(node('small','原编号 #'+ticket.briefNumber,'original-number'));
+   const a=node('a',ticket.title,'issue-title');a.href='#'+num(ticket.id);
    a.onclick=e=>{e.preventDefault();open(ticket.id);};title.append(a);
-   const edit=button('编辑',()=>inlineTitle(title,ticket),'row-edit');edit.setAttribute('aria-label','编辑标题 '+ticket.title);title.append(edit);
+   const edit=button('编辑',()=>inlineTitle(title,ticket),'row-edit');edit.setAttribute('aria-label','编辑标题 '+ticket.title);if(board().permissions.editTickets)title.append(edit);
    const picker=select(steps(ticket,board()),ticket.state);picker.className='state-select';picker.dataset.state=ticket.state;
    picker.setAttribute('aria-label',num(ticket.id)+' 状态');
    picker.onchange=async()=>{const next=picker.value;picker.disabled=true;tr.inert=true;
     try{await api('/api/workdesk/tickets/'+ticket.id,'PATCH',{version:ticket.version,status:next});await load();notify(num(ticket.id)+' 状态已更新');}
     catch(e){picker.value=ticket.state;notify(e.message);}finally{picker.disabled=false;tr.inert=false;}};
-   state.append(picker);const group=node('td');group.append(node('span',ticket.category,'type-tag'));
+   if(board().permissions.review)state.append(picker);
+   else{const badge=node('span',ticket.state,'state-select');badge.dataset.state=ticket.state;state.append(badge);}
+   const group=node('td'),kind=node('span',ticket.category,'type-tag');kind.dataset.kind=ticket.category;group.append(kind);
    const ts=node('td',time(ticket.created),'time');const labels=node('td');
    if(ticket.tags.length)labels.append(...ticket.tags.map(t=>node('span',t,'tag')));else labels.textContent='—';
-   tr.append(id,title,state,group,node('td',ticket.assignee||'—'),node('td',ticket.created_by||'—'),ts,labels);body.append(tr);
+   const creator=node('td');creator.append(signedBy(ticket.created_by,ticket.creatorId));
+   tr.append(id,title,state,group,node('td',ticket.assignee||'待认领'),creator,node('td',ticket.acceptanceOwner||'待指定'),ts,labels);body.append(tr);
   }
-  if(!rows.length){const tr=node('tr'),td=node('td',board().tickets.length?'没有符合筛选条件的工单。':'还没有工单。用「新建工单」记录问题或建议。','empty');td.colSpan=8;tr.append(td);body.append(tr);}
+  if(!rows.length){const tr=node('tr'),td=node('td',board().tickets.length?'没有符合筛选条件的工单。':'还没有工单。用「新建工单」记录问题或建议。','empty');td.colSpan=columns.length;tr.append(td);body.append(tr);}
   byId('count').textContent=String(board().tickets.length);summary.textContent='显示 '+rows.length+' 条，共 '+board().tickets.length+' 条';
   const prev=button('上一页',()=>{page--;draw();}),next=button('下一页',()=>{page++;draw();});
   prev.disabled=page<=1;next.disabled=page>=pages;navigation.replaceChildren(prev,node('span',page+' / '+pages),next);
@@ -170,6 +215,7 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
   try{
    if(!createdId){
     const values=Object.fromEntries(new FormData(form));values.tags=tags(values.tags);
+    if(!board().permissions.member){values.visibility='public';delete values.assignee;}
     values.type=values.category==='BUG'?'bug':'requirement';
     createdId=(await api('/api/workdesk/tickets','POST',values)).ticket.id;
    }
@@ -188,7 +234,29 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
    const ticket={...result.ticket,state:result.ticket.status,created_by:result.ticket.creator};const activity=result.comments||[];
    const status=node('p','','notice');status.setAttribute('role','status');const meta=node('p',num(id)+' · '+(ticket.created_by||'—')+' · '+time(ticket.created),'muted');
    title.textContent=ticket.title;dialog.replaceChildren(head,meta);
-   const main=node('section');main.append(node('h3','问题或目标'),rich(ticket.body),node('h3','验收条件'),rich(ticket.checks||'未填写'));
+   const responsibilities=auditView(ticket,result.audit||[]);
+   if(board().permissions.editTickets && (!ticket.assigneeId || ticket.assigneeId!==board().actorId)){
+    const claim=button(ticket.assignee?'接手负责':'我来负责',()=>{});
+    attachAsync(claim,async()=>{await api('/api/workdesk/tickets/'+id,'PATCH',{version:ticket.version,claim:true});await load();await open(id);},status);
+    responsibilities.querySelector('.audit-facts').after(claim);
+   }
+   dialog.append(responsibilities);
+   const main=node('section');
+   const brief=result.brief;
+   if(brief)main.append(renderBrief(brief,blob=>{
+    const href=URL.createObjectURL(blob);detailUrls.push(href);return href;
+   }));
+   if(!brief || (ticket.body && ticket.body!==brief.original))main.append(node('h3','问题或目标'),rich(ticket.body));
+   if(ticket.checks || !brief)main.append(node('h3','验收条件'),rich(ticket.checks||'未填写'));
+   const related=(ticket.relatedBriefNumbers||[]).map(n=>board().tickets.find(t=>t.briefNumber===n)).filter(Boolean);
+   if(related.length){
+    const links=node('ul');
+    for(const t of related){
+     const li=node('li'),a=node('a',num(t.id)+' '+t.title);a.href='#'+num(t.id);
+     li.append(a);links.append(li);
+    }
+    main.append(node('h3','关联工单'),links);
+   }
    const tagsLine=node('div',null,'tag-list');tagsLine.append(...tags(ticket.tags).map(s=>node('span',s,'tag')));main.append(tagsLine);
    const attrs=node('details',null,'edit-panel');attrs.append(node('summary','编辑工单'));
    const editor=node('form'),grid=node('div',null,'form-grid');
@@ -197,11 +265,12 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
    ti.required=bodyField.required=true;
    ki.onchange=()=>{const allowed=steps({category:ki.value},board());st.replaceChildren(...select(allowed,allowed[0]).options);};
    grid.append(field('类型',ki),field('状态',st),field('负责人',as),field('标签',tg),field('优先级',priority));
+   const visibility=select([['team','仅团队'],['public','署名访客可见']],ticket.visibility||'team');grid.append(field('可见范围',visibility));
    const save=node('button','保存修改','primary');editor.append(field('标题',ti),grid,field('说明',bodyField),field('验收条件',checksField),save);
    editor.onsubmit=async event=>{event.preventDefault();save.disabled=true;
-    try{await api('/api/workdesk/tickets/'+id,'PATCH',{version:ticket.version,type:ki.value===ticket.category?ticket.type:ki.value==='BUG'?'bug':'requirement',priority:priority.value,title:ti.value,category:ki.value,status:st.value,assignee:as.value,tags:tags(tg.value),body:bodyField.value,checks:checksField.value});await load();await open(id);}
+    try{await api('/api/workdesk/tickets/'+id,'PATCH',{version:ticket.version,visibility:visibility.value,type:ki.value===ticket.category?ticket.type:ki.value==='BUG'?'bug':'requirement',priority:priority.value,title:ti.value,category:ki.value,status:st.value,assignee:as.value,tags:tags(tg.value),body:bodyField.value,checks:checksField.value});await load();await open(id);}
     catch(e){status.textContent=e.message;}finally{save.disabled=false;}};
-   attrs.append(editor);main.append(attrs);
+   attrs.append(editor);if(board().permissions.editTickets)main.append(attrs);
    const files=node('section');files.append(node('h3','附件'));
    function fileLink(item){
     const name=item.filename||item.name,get=button(name,()=>{});let media;
@@ -245,5 +314,5 @@ export function ticketWorkspace({api,request,load,notify,num,board}){
  function clear(){
   filters={};page=1;frame=null;newFiles.clear();createdId=0;form.reset();dialog.close();dialog.onpaste=null;cleanDetail();
  }
- return {render,open,create,clear};
+ return {render,open,create,clear,dismiss:()=>{if(dialog.open)dialog.close();}};
 }
