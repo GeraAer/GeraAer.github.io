@@ -27,25 +27,25 @@
     },
     "rokid": {
       "packageName": "com.lenalab.homev01.rokid",
-      "versionCode": 34,
-      "versionName": "0.6.4",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.4/LenaNightshift-Rokid.apk",
-      "sha256": "b2c7b9031c41896e079f23308cced7a7aab18e8729878b1ba0c7fd3af61f7121",
-      "size": 44554622,
+      "versionCode": 35,
+      "versionName": "0.6.5",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Rokid.apk",
+      "sha256": "be4ced6630ca1aea8740829358faba7ab9def710a31b566dc33150fc0e3b06b8",
+      "size": 44776194,
       "deltas": [
-        {
-          "fromVersionCode": 30,
-          "fromSha256": "2cd7b2ec63ab7b7c9ddf23ec615c9184e512e4dbf3d8fb2dc1717d737e19ebb9",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.4/LenaNightshift-Rokid-30-to-34.lnd",
-          "size": 17081382,
-          "sha256": "826eebfcce53e3ecc8bea27754d5bb79caec41d66877217411d85017c0ae98bb"
-        },
         {
           "fromVersionCode": 31,
           "fromSha256": "4b4ff5c88bfd1e7c1cd67f09d6a060e1977c8a9baaa7b23d8e885818008aea66",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.4/LenaNightshift-Rokid-31-to-34.lnd",
-          "size": 16851887,
-          "sha256": "c453cd5555c00f4954c82e5b4a1e2bf77d02b0de099395f3b49088d96cc9fe7e"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Rokid-31-to-35.lnd",
+          "size": 26259233,
+          "sha256": "9c1b91183550d7697ec242f602c88e63a9f6f4dbfc975987f77969a70f0cb159"
+        },
+        {
+          "fromVersionCode": 34,
+          "fromSha256": "b2c7b9031c41896e079f23308cced7a7aab18e8729878b1ba0c7fd3af61f7121",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Rokid-34-to-35.lnd",
+          "size": 26259253,
+          "sha256": "12bedcd30defe48fbcb02b8c7df73ed2f0c6e266b00271e84d8d597dd13dfff9"
         }
       ]
     }
