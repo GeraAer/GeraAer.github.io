@@ -3,25 +3,25 @@
   "channels": {
     "pocket": {
       "packageName": "com.lenalab.homev01",
-      "versionCode": 35,
-      "versionName": "0.6.5",
-      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Pocket.apk",
-      "sha256": "395187248877c903d5a304bb3a01958be90fe4a1c09d9e3fda6b00c4b63c5baa",
-      "size": 47651712,
+      "versionCode": 36,
+      "versionName": "0.6.6",
+      "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.6/LenaNightshift-Pocket.apk",
+      "sha256": "06e701de53e468335743fae17c1d70ba7e6bc37bcd56a4a09ba0358b9fde7578",
+      "size": 48381852,
       "deltas": [
-        {
-          "fromVersionCode": 32,
-          "fromSha256": "8aac229f75bd57c52ad31a6952bfcc2fa22d6eab980a4f87b2edaca760290d4e",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Pocket-32-to-35.lnd",
-          "size": 27385329,
-          "sha256": "fee89f59e86e8b90cdc0f309f13b71ee4d65e50ecc00a6003feb847f6a98d840"
-        },
         {
           "fromVersionCode": 34,
           "fromSha256": "a9e90943af8557587572f5ccf0c45bf5ef81872598548edceed80584a277a4fa",
-          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.5/LenaNightshift-Pocket-34-to-35.lnd",
-          "size": 24916879,
-          "sha256": "da5a3816a11660d5b53559c4bbdf0434310269c5ec6a7762b87036e72e858661"
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.6/LenaNightshift-Pocket-34-to-36.lnd",
+          "size": 28732026,
+          "sha256": "7e0ab4d5e45fb76b53ee3fd46c78f49e5214264efb22a390b1284ec0f3aa0f4f"
+        },
+        {
+          "fromVersionCode": 35,
+          "fromSha256": "395187248877c903d5a304bb3a01958be90fe4a1c09d9e3fda6b00c4b63c5baa",
+          "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-v0.6.6/LenaNightshift-Pocket-35-to-36.lnd",
+          "size": 28698387,
+          "sha256": "8ded70b61892274c38f63826ff4c099b797976db7299510872bf78383aa9fe44"
         }
       ]
     },
