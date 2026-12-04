@@ -1,6 +1,6 @@
 import { feedbackInbox } from './feedback.js';
 import { ticketWorkspace } from './tickets.js?v=20261203-gameart';
-import { planningWorkspace } from './planning.js?v=20261203-hover';
+import { planningWorkspace } from './planning.js?v=20261204-plans';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const notify=s=>$('notice').textContent=s;
@@ -270,9 +270,9 @@ function openLinkedItem(){
  tickets.dismiss();
  if(item.startsWith('plan/')){setTab('plans');if(data.permissions.member)plans.follow();return;}
  if(item==='feedback'){setTab('tickets');if(!$('new-ticket').open)$('add').click();return;}
- if(['log','assets','plans','overview'].includes(item)){setTab(item);return;}
+ if(['plans','overview'].includes(item)){setTab(item);return;}
  setTab('tickets');
- if(item==='briefs')history.replaceState(null,'','#tickets');
+ if(['briefs','log','assets'].includes(item))history.replaceState(null,'','#tickets');
  else if(legacy || (item && item!=='tickets'))notify('没有可查看的工单。');
 }
 async function load(){

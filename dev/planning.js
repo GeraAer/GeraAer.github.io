@@ -1,5 +1,5 @@
 import {node,button,select,field,time,copy,download} from './controls.js';
-import {schemaMap,withGameImage,gameImage} from './planning-maps.js?v=20261203-hover';
+import {schemaMap,withGameImage,gameImage} from './planning-maps.js?v=20261204-plans';
 import {appendItemText,itemAmount} from './item-art.js';
 
 const root=()=>document.getElementById('plans');
@@ -48,7 +48,7 @@ function textOf(value){
 }
 export function planningWorkspace({api,request,notify}){
  let tables=[],permissions={},active='',search='',filterKey='',review='',station='',view='table',dirty=false;
- let epoch=0,loadToken=0,versionToken=0,activeRow='',opening=false;
+ let epoch=0,loadToken=0,versionToken=0,activeRow='',linkedRecord='',opening=false;
  const datasets=new Map();
  const keyFor=(table,id)=>table+'#'+id;
  const rowByKey=key=>{const [t,id]=key.split('#');return datasets.get(t)?.rows.find(r=>String(r.id)===id);};
@@ -118,7 +118,7 @@ export function planningWorkspace({api,request,notify}){
   finally{if(current===epoch)opening=false;}
  }
  async function choose(id){
-  const turn=++loadToken;versionToken++;active=id;activeRow='';search='';filterKey='';review=station='';detail.replaceChildren();results.replaceChildren();controls.replaceChildren();
+  const turn=++loadToken;versionToken++;active=id;activeRow='';linkedRecord='';search='';filterKey='';review=station='';detail.replaceChildren();results.replaceChildren();controls.replaceChildren();
   shelf.replaceChildren(...tables.map(t=>{const b=withGameImage(button(t.title+' · '+t.count,()=>choose(t.id)),t.id);b.setAttribute('aria-pressed',String(t.id===id));return b;}));
   status.textContent='正在读取'+titleOf(id)+'…';
   try{
@@ -129,10 +129,10 @@ export function planningWorkspace({api,request,notify}){
  function toolbar(){
   const {table}=tableData();controls.replaceChildren();
   const query=node('input');query.type='search';query.placeholder='搜索名称、编号或内容';query.value=search;query.setAttribute('aria-label','筛选策划数据');
-  if(filterKey==='exactId' && isCurrency(active,search)){
-   const clear=button('清除',()=>{filterKey='';search='';toolbar();showRows();});
-   clear.prepend(itemAmount('sugar',null,{label:'星糖'}));
-   query.value='';controls.append(clear);
+  if(linkedRecord){
+   const entry=rowByKey(keyFor(active,linkedRecord));
+   const clear=recordCaption(button('',()=>{linkedRecord='';toolbar();showRows();}),active,entry);
+   clear.setAttribute('aria-label','清除筛选：'+labelOf(entry));clear.append(' ×');controls.append(clear);
   }
   const filters=select([['','所有字段'],['id','编号包含'],['exactId','编号完全相同'],...table.columns.map(c=>[c.key,fieldName(c)])],filterKey);
   filters.setAttribute('aria-label','检索字段');
@@ -157,6 +157,7 @@ export function planningWorkspace({api,request,notify}){
   if(permissions.editPlans!==false)controls.append(button('＋ 新建条目',()=>edit().catch(e=>status.textContent=e.message), 'primary'));
  }
  function matching(row){
+  if(linkedRecord && String(row.id)!==linkedRecord)return false;
   if(review&&(row.values.reviewState||'待填写')!==review||station&&row.values.station!==station)return false;
   const q=search.trim().toLocaleLowerCase();if(!q)return true;
   if(filterKey==='exactId')return String(row.id).toLocaleLowerCase()===q;
@@ -177,13 +178,12 @@ export function planningWorkspace({api,request,notify}){
    results.append(rail);if(!activeRow)graphFor(active,chosen[0].id);return;
   }
   const wrap=node('div',null,'table-scroll'),tbl=node('table',null,'plan-table'),head=node('thead'),titles=node('tr'),body=node('tbody');
-  titles.append(node('th','编号'),...table.columns.map(c=>node('th',fieldName(c))));
+  const columns=table.columns.filter(c=>c.key!=='stationId');
+  titles.append(...columns.map(c=>node('th',c.key==='station' && active==='materials'?'来源房间':c.key==='station' && active==='recipes'?'制作房间':fieldName(c))));
   titles.append(node('th','操作'));head.append(titles);tbl.append(head,body);
   for(const row of chosen){
-   const r=node('tr'),code=node('td',null,'mono');r.dataset.record=row.id;
-   if(isCurrency(active,row.id))code.append(itemAmount('sugar',null));else code.textContent=row.id;
-   r.append(code);
-   for(const c of table.columns){
+   const r=node('tr');r.dataset.record=row.id;
+   for(const c of columns){
     const cell=node('td');
     if(c.key==='name')recordCaption(cell,active,row);
     else planValue(cell,c.key,row.values[c.key]);
@@ -216,7 +216,7 @@ export function planningWorkspace({api,request,notify}){
    const group=(title,targets,usesSelected=false)=>{
     const div=node('section',null,'graph-group');div.append(node('h4',title));
     for(const target of targets){const [tab,targetId]=target.key.split('#'),entry=rowByKey(target.key);
-     const role=target.amount==='工位'?(usesSelected?'在此制作':'工房'):
+     const role=target.amount==='工位'?(usesSelected?(tab==='materials'?'产出材料':'制作菜品'):(t==='materials'?'来源房间':'制作房间')):
       target.amount!=null?(usesSelected?'每份用 '+target.amount:'× '+target.amount):'';
      const link=recordCaption(button('',()=>graphFor(tab,targetId)),tab,entry||{id:targetId});
      if(role)link.append(node('small',role));
@@ -227,12 +227,11 @@ export function planningWorkspace({api,request,notify}){
    const diagram=node('div',null,'relation-graph'),center=node('section',null,'graph-center');
    center.dataset.table=t;center.dataset.record=id;
    center.append(node('small',titleOf(t)),recordCaption(node('h3'),t,selected));
-   if(!isCurrency(t,id))center.append(node('code',id));
    if(selected.values.price!=null)center.append(planValue(node('p','售价 '),'price',selected.values.price));
    if(selected.values.seconds!=null)center.append(node('p','制作 '+selected.values.seconds+' 秒'));
    center.append(button('查看完整条目',async()=>{
     view='table';await choose(t);if(active!==t||!tableData())return;
-    search=String(id);filterKey='exactId';toolbar();showRows();history.replaceState(null,'','#plans');
+    linkedRecord=String(id);toolbar();showRows();history.replaceState(null,'','#plans');
     const matched=Array.from(results.querySelectorAll('tbody tr')).find(tr=>tr.dataset.record===String(id));
     matched?.scrollIntoView({block:'nearest'});
    }));

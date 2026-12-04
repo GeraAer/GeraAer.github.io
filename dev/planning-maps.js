@@ -1,7 +1,6 @@
 import {node,button} from './controls.js';
 import './game-art.js';
 import {appendItemText} from './item-art.js';
-import {roomRoutes} from './room-routes.js?v=20261203-hover';
 
 const examples={rooms:'room-1',materials:'sugar',recipes:'dish-1'};
 
@@ -26,10 +25,10 @@ function connector(label){
  link.append(node('span',label));
  return link;
 }
-function flowCard(table,id,title,sub,action){
- const card=button('',action,'flow-card');
+function flowCard(table,id,title,action){
+ const card=action?button('',action,'flow-card'):node('div',null,'flow-card');
  const caption=node('span',null,'flow-caption');
- caption.append(appendItemText(node('strong'),title),appendItemText(node('small'),sub));
+ caption.append(appendItemText(node('strong'),title));
  card.append(caption);return withGameImage(card,table,id);
 }
 function flowSection(title){
@@ -43,51 +42,38 @@ const flowArt={
 const overviewText={
  en:{
   title:'Game overview',language:'Overview language',
-  gameplay:{title:'From order to serving window',edges:['Pick up','Bake','Serve'],loop:'Choose continuous service and Lena takes the next order automatically.',steps:[
-   ['Take an order','Tap the biscuit on the ticket','Open the ticket at the Starlight Counter and tap the biscuit to have Lena make one.'],
-   ['Lena picks up the ingredients','2 sugar per biscuit','Lena gets the ingredients. If you have less than 2 sugar, collect a batch from the furnace at the counter.'],
-   ['Bake at the counter','5 seconds','Lena bakes the biscuit at the Starlight Counter for 5 seconds, then takes it to the serving window.'],
-   ['Serve the guest','5 sugar at the base price','The guest pays when the biscuit arrives. The receipt shows the ingredients used and the payment.']
-  ]},
-  economy:{title:'What you earn on one biscuit',edges:['Bake','Deduct cost','Reinvest'],loop:'Harvest beans in the garden to serve bean cakes on later orders.',steps:[
-   ['Spend 2 sugar','One batch, one biscuit','The ingredients cost 2 sugar from the same stock you use to buy rooms.'],
-   ['Sell the biscuit','Collect 5 sugar','At the base price, the guest pays 5 sugar for one biscuit.'],
-   ['Keep 3 sugar','5 − 2 = 3','After paying for the ingredients, you have 3 sugar more than you started with.'],
-   ['Add a garden','6 sugar for the first room card','Buy the Moonbud Garden card for 6 sugar and fit it to an open door. The garden grows beans.']
-  ]}
+  hearth:'A cyber hearth for late-night coding',
+  company:'While you write code, Lena keeps a little café open in the corner of your screen. Look up during a build and you might catch her pouring coffee. Take the next order together, or let her keep you company while you work.',
+  gameplay:{title:'From order to serving window',edges:['Pick up','Bake','Serve'],loop:'Choose continuous service and Lena takes the next order automatically.',
+   steps:['Take an order','Lena picks up the ingredients','Bake at the counter','Serve the guest']},
+  economy:{title:'What you earn on one biscuit',edges:['Bake','Deduct cost','Reinvest'],loop:'Harvest beans in the garden to serve bean cakes on later orders.',
+   steps:['Spend 2 sugar','Sell for 5 sugar','Keep 3 sugar','Add a garden']}
  },
  zh:{
   title:'游戏总览',language:'总览语言',
-  gameplay:{title:'一份脆饼怎么上桌',edges:['取料','开工','出餐'],loop:'选「连续营业」，Lena 会自动接下一位客人的单。',steps:[
-   ['点小票接单','客人点了脆饼','打开星灯吧台的小票，点一下脆饼，Lena 就接下这一单。'],
-   ['Lena 取料','每份用 2 颗星糖','Lena 会自己取料。库存不够时，先到吧台的炉子收一批星糖。'],
-   ['吧台烤饼','烤 5 秒','Lena 在星灯吧台烤 5 秒，把脆饼端到窗口。'],
-   ['客人取餐付款','基础售价 5 颗星糖','客人取餐后付款。打开小票，可以看到这一单用了多少原料、实收多少。']
-  ]},
-  economy:{title:'卖一份脆饼能赚多少',edges:['烤成','扣去原料','攒钱扩建'],loop:'花房产星豆，下单就能做豆茸团。',steps:[
-   ['花 2 颗星糖','做一份脆饼','做脆饼的 2 颗星糖从库存里扣，买房卡也花这笔钱。'],
-   ['卖出脆饼','收 5 颗星糖','按基础售价，客人为这一份脆饼付 5 颗星糖。'],
-   ['净赚 3 颗星糖','5 − 2 = 3','收款减去原料钱，库存比接单前多了 3 颗星糖。'],
-   ['攒钱添花房','第一张房卡 6 颗星糖','攒够 6 颗星糖，买下月芽花房，把花房接到空门上。']
-  ]}
+  hearth:'深夜写代码时，桌角的一盏赛博炉火',
+  company:'你写代码，Lena 在屏幕一角照看小店。等编译时抬头，正好看见她给客人倒咖啡。有空就陪她接一单，忙起来她也会自己看店。',
+  gameplay:{title:'一份脆饼怎么上桌',edges:['取料','开工','出餐'],loop:'选「连续营业」，Lena 会自动接下一位客人的单。',
+   steps:['点小票接单','Lena 取料','吧台烤饼','客人取餐付款']},
+  economy:{title:'卖一份脆饼能赚多少',edges:['烤成','扣去原料','攒钱扩建'],loop:'花房产星豆，下单就能做豆茸团。',
+   steps:['花 2 颗星糖','卖出得 5 颗星糖','净赚 3 颗星糖','攒钱添花房']}
  }
 };
-function pathDiagram(role,copy,selection){
- const section=flowSection(copy.title);
- const stage=node('div',null,'flow-track'),readout=node('p',null,'flow-readout');readout.setAttribute('role','status');
+function pathDiagram(role,copy){
+ const section=flowSection(copy.title),stage=node('div',null,'flow-track');
  section.dataset.flow=role;
- const cards=[];
- function select(i){
-  selection[role]=i;
-  cards.forEach((card,n)=>card.setAttribute('aria-pressed',String(n===i)));
-  readout.replaceChildren();appendItemText(readout,copy.steps[i][2]);
- }
- copy.steps.forEach(([title,sub],i)=>{
+ copy.steps.forEach((title,i)=>{
   const [table,id]=flowArt[role][i];
   if(i)stage.append(connector(copy.edges[i-1]));
-  const card=flowCard(table,id,title,sub,()=>select(i));cards.push(card);stage.append(card);
+  stage.append(flowCard(table,id,title));
  });
- section.append(stage,appendItemText(node('div',null,'flow-return'),copy.loop),readout);select(selection[role]);
+ section.append(stage,appendItemText(node('div',null,'flow-return'),copy.loop));
+ return section;
+}
+function hearthPanel(copy){
+ const section=node('section',null,'hearth-panel'),caption=node('div');
+ caption.append(node('h3',copy.hearth),node('p',copy.company));
+ section.append(gameImage('actions','lena'),caption);
  return section;
 }
 const overviewPreference='lena.workdesk.overview-language';
@@ -98,14 +84,13 @@ function preferredLanguage(){
 export function gameOverview(){
  const content=node('div',null,'game-overview'),head=node('header',null,'map-heading');
  const title=node('h2'),switcher=node('div',null,'overview-language'),diagrams=node('div',null,'overview-diagrams');
- const selection={gameplay:0,economy:0};
  switcher.setAttribute('role','group');
  function render(lang){
   const copy=overviewText[lang];
   content.lang=lang==='zh'?'zh-CN':'en';
   title.textContent=copy.title;switcher.setAttribute('aria-label',copy.language);
   for(const control of switcher.children)control.setAttribute('aria-pressed',String(control.dataset.overviewLang===lang));
-  diagrams.replaceChildren(roomRoutes(lang),pathDiagram('gameplay',copy.gameplay,selection),pathDiagram('economy',copy.economy,selection));
+  diagrams.replaceChildren(hearthPanel(copy),pathDiagram('gameplay',copy.gameplay),pathDiagram('economy',copy.economy));
  }
  for(const [lang,label] of [['zh','中文'],['en','English']]){
   const control=button(label,()=>{
@@ -119,12 +104,11 @@ export function gameOverview(){
 
 export function schemaMap(tables,onTable){
  const section=flowSection('房间、材料和菜谱');section.classList.add('schema-map');
- const descriptions={rooms:'星灯吧台能做哪些菜',materials:'哪些菜要用星糖',recipes:'做一份菜要用什么'};
  const track=node('div',null,'flow-track schema-track');
  for(const id of ['rooms','materials','recipes']){
   const t=tables.find(table=>table.id===id);if(!t)continue;
   if(track.childElementCount)track.append(connector(id==='materials'?'产出':'用来做菜'));
-  const card=flowCard(id,examples[id],t.title+' · '+t.count,descriptions[id],()=>onTable(id));
+  const card=flowCard(id,examples[id],t.title+' · '+t.count,()=>onTable(id));
   card.dataset.table=id;track.append(card);
  }
  section.append(track);

@@ -1,5 +1,5 @@
 import {mark} from './icons.js?v=20261203-gameart';
-import {gameOverview} from './planning-maps.js?v=20261203-hover';
+import {gameOverview} from './planning-maps.js?v=20261204-plans';
 const ids={'open-public-overview':'map','show-tickets':'ticket','show-overview':'map','show-plans':'plans','show-assets':'image','show-log':'book',logout:'exit',
  'team-tools':'user','open-mail':'mail','digest-prefs':'mail',add:'add','tickets-heading':'ticket','gate-heading':'user','profile-heading':'user',
  'new-heading':'ticket','digest-title':'mail','member-title':'user','member-bind-title':'mail','send-digest':'mail','save-mail':'check',
