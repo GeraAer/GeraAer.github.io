@@ -1,10 +1,10 @@
 {
   "platform": "windows",
-  "versionName": "0.6.13",
-  "size": 54421906,
-  "sha256": "1f03cbb5ed30fd400ca47a0a9a4c32334df4b2c4a9db7a77cc1b791887e5eb07",
-  "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-windows-v0.6.13/Lena-Nightshift-Windows.zip",
-  "manifestUrl": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-windows-v0.6.13/Lena-Windows-files.json",
-  "manifestSize": 36134,
-  "manifestSha256": "36137038daadea95f5f5fbad8cc34af1e4575b1d6de944a30ff27f6027e30ddf"
+  "versionName": "0.6.15",
+  "size": 54436909,
+  "sha256": "b3948593a6fcfdae51d4b4c1cede7d2a403c78da23de29fdd0e20e96016ee0cf",
+  "url": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-windows-v0.6.15/Lena-Nightshift-Windows.zip",
+  "manifestUrl": "https://github.com/GeraAer/GeraAer.github.io/releases/download/lena-nightshift-windows-v0.6.15/Lena-Windows-files.json",
+  "manifestSize": 35971,
+  "manifestSha256": "ca4129fc0d1fb95f8f1fa15ee936c1af2a88c18edee9f4a98f81461aa569f40e"
 }
