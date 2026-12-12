@@ -7,7 +7,8 @@ async function searchOnChange(evt) {
 
   if (searchQuery !== "") {
     if (!window.searchJson) {
-      window.searchJson = await fetch("/index.json").then((res) => res.json());
+      window.searchJson = await fetch(evt.target.dataset.index || "/index.json").then((res) => res.json());
+      if (searchQuery !== evt.target.value) return;
     }
 
     let searchResults = searchJson.filter((item) => {
@@ -41,6 +42,12 @@ async function searchOnChange(evt) {
       return res;
     });
     if (searchResults.length > 0) {
+      const query = searchQuery.trim().toLowerCase();
+      const rank = item => {
+        const name = (item.title || "").toLowerCase();
+        return name === query ? 2 : name.includes(query) ? 1 : 0;
+      };
+      searchResults.sort((a, b) => rank(b) - rank(a));
       let searchResultsHtml = "";
       searchResults.map((item) => {
         searchResultsHtml += `<div class="card">
@@ -54,8 +61,12 @@ async function searchOnChange(evt) {
       });
       document.getElementById("search-results").innerHTML = searchResultsHtml;
     } else {
-      let searchResultsHtml = `<p class="text-center py-3">No results found for "${searchQuery}"</p>`;
-      document.getElementById("search-results").innerHTML = searchResultsHtml;
+      const message = document.createElement("p");
+      message.className = "text-center py-3";
+      message.textContent = evt.target.dataset.index === "/index.json"
+        ? "没有找到与“" + searchQuery + "”相关的作品"
+        : 'No results found for "' + searchQuery + '"';
+      document.getElementById("search-results").replaceChildren(message);
     }
     alignSearchContent();
     document.getElementById("search-content").style.display = "block";
@@ -66,27 +77,17 @@ async function searchOnChange(evt) {
 }
 
 function alignSearchContent() {
-  const searchButtonEle = document.querySelectorAll("#search");
-  // check if search value is not empty
-  for (let i = 0; i < searchButtonEle.length; i++) {
-    if (searchButtonEle[i].value !== "") {
-      let searchButtonPosition;
-      if (window.innerWidth > 768) {
-        searchButtonPosition = searchButtonEle[0].getBoundingClientRect();
-        document.getElementById("search-content").style.width = "500px";
-      } else {
-        var navbarCollapse = document.querySelector("#navbarContent");
-        navbarCollapse.classList.add("show");
-        searchButtonPosition = searchButtonEle[1].getBoundingClientRect();
-        document.getElementById("search-content").style.width = "300px";
-      }
-
-      document.getElementById("search-content").style.top =
-        searchButtonPosition.top + 50 + "px";
-      document.getElementById("search-content").style.left =
-        searchButtonPosition.left + "px";
-    }
+  const field = [...document.querySelectorAll("input#search")].find(input => input.value && input.getClientRects().length);
+  const results = document.getElementById("search-content");
+  if (!field) {
+    if (results) results.style.display = "none";
+    return;
   }
+  const bounds = field.getBoundingClientRect();
+  const width = Math.min(500, innerWidth - 2 * Math.min(bounds.left, 20));
+  results.style.width = width + "px";
+  results.style.top = bounds.bottom + window.scrollY + 8 + "px";
+  results.style.left = Math.max(0, Math.min(bounds.left, innerWidth - width - 12)) + "px";
 }
 
 function resetSearch(e) {
@@ -107,7 +108,7 @@ function resetSearch(e) {
   }
 }
 
-document.onkeyup = function () {
+document.onkeyup = function (event) {
   switch (event.keyCode) {
     // ESC
     case 27:
@@ -117,7 +118,13 @@ document.onkeyup = function () {
     // ctrl + k
     case 75:
       if (event.ctrlKey) {
-        document.getElementById("search").focus();
+        const input = [...document.querySelectorAll("input#search")].find(field => field.getClientRects().length);
+        if (input) input.focus();
+        else {
+          const menu = document.getElementById("navbarContent");
+          menu?.addEventListener("shown.bs.collapse", () => menu.querySelector("#search")?.focus(), { once: true });
+          document.querySelector("#profileHeader .navbar-toggler")?.click();
+        }
       }
       break;
   }

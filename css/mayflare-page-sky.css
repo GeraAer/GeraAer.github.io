@@ -25,3 +25,19 @@
 @media (max-width: 600px) {
   .game-showcase > .mf-page-sky { height: min(100%, 28rem); }
 }
+.ms-hold {
+  color:inherit; appearance:none; border:1px solid #d5eeff59; border-radius:50%;
+  width:2.44rem; height:2.44rem; padding:0; flex:none; display:inline-grid; place-items:center;
+  background:#131b3038; cursor:pointer; vertical-align:middle;
+}
+.ms-hold[hidden] { display:none; }
+.ms-hold:hover { background:#c6ddff26; }
+.ms-hold span { display:block; width:.5rem; height:.68rem; border-inline:2px solid currentColor; }
+.ms-hold[aria-pressed="true"] span { width:.61rem; border:0; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
+.ms-lang { font-family:"DM Sans","Counter SC","Microsoft YaHei",sans-serif; letter-spacing:0; min-height:44px; display:inline-flex; align-items:center; }
+.ms-tools { display:flex; align-items:center; gap:clamp(.75rem,1.4vw,1.5rem); color:#f3f7ff; }
+.ms-tools .ms-lang { color:inherit!important; font-size:.94rem; text-decoration:none!important; }
+.ms-tools .ms-lang:hover { color:var(--tint)!important; }
+@media(min-width:992px) { .ms-tools { order:3; } }
+@media(max-width:991px) { .ms-tools { margin-left:auto; } }
+@media(max-width:450px) { .ms-tools { gap:.45rem; } .ms-tools .ms-hold { width:2.15rem; height:2.15rem; } }

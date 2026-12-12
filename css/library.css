@@ -1,0 +1,70 @@
+@font-face {
+  font-family:"Book SC";
+  src:url("/fonts/mayflare/Book-zh.woff2") format("woff2");
+  font-display:swap;
+  unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF;
+}
+.ms-library {
+  --page:#090f23; --ink:#e8edf9; --muted:#b9c9df; --gold:#ffdda6; --line:#98bbef52;
+  --book:"Book SC","Letters SC","Kaiti SC","KaiTi",serif;
+  min-height:100svh; color:var(--ink);
+  background:radial-gradient(ellipse 82vw 66rem at 18% 0%,#1b325a,transparent 83%),var(--page);
+}
+.ms-library.is-paper {
+  --page:#fffaf0; --ink:#392c31; --muted:#615460; --gold:#864627; --line:#65523b59;
+  background:var(--page);
+}
+.is-paper .ms-paper-sky { opacity:.29; }
+.is-paper .mf-motion { color:#301b37; border-color:var(--line); background:transparent; }
+.is-paper .mf-wordmark::before { filter:drop-shadow(0 0 3px #37224350); }
+.is-paper .mf-header a:is(:hover,:focus-visible) { color:#773448; }
+.ms-paper-sky { position:absolute; top:0; left:0; width:100%; height:min(86vh,45rem); pointer-events:none; mask-image:linear-gradient(#000,transparent); }
+.ms-library-grid {
+  width:min(calc(100% - var(--inset) * 2),68rem); position:relative;
+  display:grid; grid-template-columns:1fr .98fr; gap:7%; align-items:center;
+  min-height:calc(100svh - 8rem); padding-block:2rem 6rem;
+}
+.ms-library-grid header { text-align:center; }
+.ms-imprint { font:500 1.3rem/1.4 "Pixelify Sans",sans-serif; color:var(--gold); }
+.ms-library-grid h1 { font:500 clamp(4rem,7vw,6.6rem)/1.08 "Pixelify Sans",var(--book); margin:.17em 0; }
+.ms-library-grid h1:lang(zh) { letter-spacing:.19em; text-indent:.19em; }
+.ms-note { color:var(--muted); }
+.ms-book { display:block; width:100%; aspect-ratio:1.66; }
+.ms-library-grid nav a {
+  display:flex; align-items:center; gap:1.2em; border-top:1px solid var(--line); padding:1.4rem .5rem;
+  font:400 clamp(1.5rem,2.12vw,2rem)/1.2 "DM Sans",var(--book); text-decoration:none;
+  transition:color .28s, padding .28s;
+}
+.ms-library-grid nav a:last-child { border-bottom:1px solid var(--line); }
+.ms-library-grid nav a:is(:hover,:focus-visible) { color:var(--gold); padding-left:1rem; }
+.ms-library-grid nav span { font:.75em "Pixelify Sans",sans-serif; color:var(--gold); }
+.ms-library-grid nav i { margin-left:auto; font-style:normal; color:var(--muted); }
+.ms-library-grid>.mf-motion { right:0; }
+.ms-reader { position:relative; margin:auto; width:min(100% - 2 * var(--inset),44rem); padding-bottom:6rem; }
+.ms-settings,.ms-neighbors,.ms-share { display:flex; align-items:center; gap:.6rem; min-height:4.8rem; }
+.ms-settings { border-block:1px solid var(--line); margin:1.5rem 0 3.4rem; }
+.ms-settings a { margin-right:auto; }
+.ms-reader nav a,.ms-reader button,.ms-share a { display:inline-grid; place-items:center; min-height:44px; padding:.2rem .46rem; font:500 1rem var(--body); text-decoration:none; }
+.ms-reader button:not(.mf-motion) { color:inherit; border:0; cursor:pointer; background:none; min-width:44px; }
+.ms-reader button[hidden] { display:none; }
+.ms-reader button:disabled { opacity:.36; cursor:default; }
+.ms-reader .mf-motion { position:static; flex-shrink:0; }
+.ms-reader nav a:hover,.ms-reader button:hover,.ms-share a:hover { color:var(--gold); }
+.ms-reader h1,.ms-reader .ms-imprint { text-align:center; }
+.ms-reader h1 { font:400 3rem/1.5 var(--book); letter-spacing:.16em; text-indent:.16em; margin:1rem auto 2.6rem; }
+.ms-reader article { font:400 var(--size,1.31rem)/2.04 var(--book); letter-spacing:.026em; overflow-wrap:anywhere; line-break:strict; }
+.ms-reader article p { margin:1.2em 0; }
+.ms-reader article :is(h1,h2,h3) { font-weight:400; font-size:1.42em; margin:1.5em 0 .5em; color:var(--gold); }
+.ms-neighbors { justify-content:space-between; border-block:1px solid var(--line); margin-top:4rem; }
+.ms-share { justify-content:center; color:var(--muted); }
+.ms-share a { font-size:.9rem; }
+.ms-progress { position:fixed; top:0; left:0; z-index:5; width:100%; height:3px; background:var(--gold); transform-origin:left; transform:scaleX(var(--read,0)); }
+@media(max-width:720px) {
+  .ms-library-grid { grid-template-columns:1fr; gap:1.6rem; min-height:auto; }
+  .ms-library-grid nav a { padding-block:1.06rem; }
+  .ms-book { width:min(70%,16rem); margin:auto; }
+  .ms-settings { gap:.15rem; margin:0 0 2.5rem; }
+  .ms-reader nav a,.ms-reader button { font-size:.9rem; padding-inline:.25rem; }
+  .ms-reader article { font-size:var(--size,1.17rem); line-height:1.96; }
+  .ms-reader h1 { font-size:2.38rem; margin-bottom:1.7rem; }
+}

@@ -1,0 +1,123 @@
+/* Shared navigation only. Each project retains its own typography and palette. */
+#profileHeader.mf-project-menu {
+  --bar: #10162e;
+  --tint: #9de8ff;
+  --menu-font: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bar);
+}
+body:has(.lena-page) #profileHeader.mf-project-menu { --bar: #150e29; --tint: #a3f3df; }
+.tulips-showcase #profileHeader.mf-project-menu { --bar: #1d1416; --tint: #ffcf93; }
+.throng-showcase #profileHeader.mf-project-menu { --bar: #081816; --tint: #97edde; }
+.ruri-page #profileHeader.mf-project-menu { --bar: #19181e; --tint: #dac8ef; }
+.sf-page #profileHeader.mf-project-menu { --bar: #21141a; --tint: #ffd2ba; }
+.xenia-page #profileHeader.mf-project-menu { --bar: #0d1f27; --tint: #afffee; }
+body.games-page #profileHeader.mf-project-menu .navbar {
+  padding: 0 !important;
+  min-height: 4.75rem;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--bar) 93%, var(--tint)), var(--bar) 43%) !important;
+  color: #f3f7ff;
+  border: 0 !important;
+  border-bottom: 1px solid #dbe8ff26 !important;
+  box-shadow: none !important;
+}
+#profileHeader.mf-project-menu .container-fluid {
+  width: min(89vw, 82rem);
+  margin-inline: auto !important;
+  padding: .5rem 0;
+  gap: 0 clamp(1rem, 2.6vw, 2.45rem);
+}
+#profileHeader.mf-project-menu .navbar-brand {
+  margin: 0;
+  padding: .5rem 0;
+  display: inline-flex;
+  align-items: center;
+  font: 600 clamp(1.6rem, 2vw, 2.05rem)/1 "Pixelify Sans", monospace !important;
+  letter-spacing: -.04em;
+  color: #f3f7ff !important;
+  text-decoration: none !important;
+}
+#profileHeader.mf-project-menu .navbar-brand span { color: var(--tint); }
+#profileHeader.mf-project-menu .navbar-brand img {
+  margin-right: .38em;
+  width: 1.17em;
+  height: 1.17em;
+  border-radius: 0;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+#profileHeader.mf-project-menu .navbar-toggler {
+  border: 1px solid #c5d7ff4f !important;
+  color: #f4f8ff;
+  border-radius: .25rem;
+  width: 44px;
+  height: 44px;
+  padding: .3rem;
+  background: #ffffff05 !important;
+}
+#profileHeader.mf-project-menu .navbar-toggler span {
+  display: block;
+  margin: auto;
+  width: 18px;
+  height: 2px;
+  background: #f6f8ff;
+  box-shadow: 0 -6px #f6f8ff, 0 6px #f6f8ff;
+}
+#profileHeader.mf-project-menu .navbar-toggler[aria-expanded=true] span { box-shadow: none; }
+#profileHeader.mf-project-menu .navbar .navbar-nav { gap: clamp(.8rem, 2vw, 2.2rem); }
+#profileHeader.mf-project-menu .navbar .navbar-nav .nav-link {
+  padding: .75rem 0 !important;
+  font: 550 clamp(.92rem, 1.1vw, 1.06rem)/1.4 var(--menu-font) !important;
+  color: #f2f5ff !important;
+  letter-spacing: .005em;
+  text-decoration: none;
+}
+#profileHeader.mf-project-menu .navbar .navbar-nav a.nav-link:is(:hover,:focus-visible),
+#profileHeader.mf-project-menu .navbar .navbar-brand:hover {
+  background: transparent !important;
+  color: var(--tint) !important;
+  text-shadow: 0 0 .8rem color-mix(in srgb, var(--tint) 33%, transparent);
+}
+#profileHeader.mf-project-menu .navbar input.form-control {
+  color: #eef5ff !important;
+  font: 450 .9rem/1.4 var(--menu-font) !important;
+  background: #ffffff08 !important;
+  border: 1px solid #d5e2ff42 !important;
+  border-radius: .38rem !important;
+  padding: .5rem .9rem;
+}
+#profileHeader.mf-project-menu .navbar input.form-control::placeholder { color: #c3cade !important; }
+#profileHeader.mf-project-menu .navbar input.form-control:focus { border-color: var(--tint) !important; }
+#profileHeader.mf-project-menu .cafe-nav-search { flex: 0 1 clamp(10rem, 18vw, 14rem); }
+body.games-page #search-content {
+  --background-color: #203155;
+  --secondary-color: #101a34;
+  background: #101a34 !important;
+  color: #d9eaff;
+  border: 1px solid #bedbff40;
+  border-radius: .55rem;
+  box-shadow: 0 1.2rem 3rem #02071966;
+  max-height: min(22rem, 51svh);
+}
+body.games-page #search-results .card { background: transparent; margin-bottom: .25rem; }
+body.games-page #search-results .card a {
+  color: #dbe8ff !important;
+  font: 400 .94rem/1.52 "DM Sans", sans-serif;
+  text-decoration: none !important;
+}
+body.games-page #search-results .card h5 {
+  margin: 0 0 .36rem;
+  color: #aae8ff !important;
+  font: 600 1.12rem/1.2 "DM Sans", sans-serif;
+}
+@media (max-width: 991px) {
+  body.games-page #profileHeader.mf-project-menu .navbar { min-height: 4rem; }
+  #profileHeader.mf-project-menu .navbar .navbar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem 1.3rem; padding: .75rem 0 1rem; }
+  #profileHeader.mf-project-menu .navbar .navbar-nav .nav-link { border-radius: 0; border-bottom: 1px solid #ceddff2e; }
+  #profileHeader.mf-project-menu .cafe-nav-search { display: block !important; margin-block: .85rem .2rem; }
+  #profileHeader.mf-project-menu .navbar input.form-control { width: 100%; max-width: none; font-size: 1rem !important; }
+}
+#profileHeader.mf-project-menu .ms-tools .ms-lang { font-family:"DM Sans","Counter SC",sans-serif; }
+@media(min-width:992px) and (max-width:1120px) {
+  #profileHeader.mf-project-menu .navbar .navbar-nav { gap:1.1rem; }
+  #profileHeader.mf-project-menu .navbar-nav .nav-link { padding-inline:.05rem; }
+}

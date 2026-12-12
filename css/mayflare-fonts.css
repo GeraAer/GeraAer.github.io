@@ -19,3 +19,17 @@
   font-display: swap;
   unicode-range: U+4F5C, U+54C1, U+591A, U+66F4;
 }
+@font-face {
+  font-family: "Counter SC";
+  src: url("/fonts/mayflare/Counter-zh.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-303F,U+3400-9FFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Letters SC";
+  src: url("/fonts/mayflare/Letters-zh.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-303F,U+3400-9FFF,U+FF00-FFEF;
+}

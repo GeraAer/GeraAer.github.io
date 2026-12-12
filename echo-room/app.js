@@ -3,7 +3,7 @@
   const root = document.getElementById('app');
   const saved = (key) => { try { return sessionStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { if (value == null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); } catch {} };
-  let lang = new URLSearchParams(location.search).get('lang') || saved('echo-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en');
+  let lang = new URLSearchParams(location.search).get('lang') || document.documentElement.dataset.entryLang || saved('echo-lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en');
   let token = saved('echo-token'), user = null, room = null, authMode = 'register', chosenRole = 'judge', busy = false;
   let polling = false, signature = '', clockOffset = 0, connectionLost = false, currentView = '';
   const drafts = {}, params = new URLSearchParams(location.search);
@@ -37,7 +37,14 @@
     } catch (error) { if (!error.status) throw new Error('network'); throw error; } finally { clearTimeout(timer); }
   }
   function rules() { return `<details class="rules"><summary>${t('规则与说明','Rules & details')}</summary><ol><li>${t('两个人一起玩：一人提问、判断，另一人回答。','Two people play: one asks and judges; the other answers.')}</li><li>${t('共 6 轮。前三轮 AI 照抄真人，后三轮 AI 自己回答。','Six rounds. The AI copies the human for three, then writes its own answers.')}</li><li>${t('A、B 的回答同时出现，身份整局不变。','A and B reply together. Their identities stay fixed.')}</li><li>${t('最后 20 秒选出真人。选对，两人一起赢；选错或超时，AI 赢。','Pick the human in the final 20 seconds. Get it right and both players win. A wrong choice or timeout gives the AI the win.')}</li></ol><p class="fine">${t('每次回答限 90 秒。房间 30 分钟后过期。对话会发送给 DeepSeek，请勿填写敏感信息。账号暂不支持找回密码。','Each answer has a 90-second limit. Rooms expire after 30 minutes. Dialogue is sent to DeepSeek; avoid sensitive information. Password recovery is not yet available.')}</p></details>`; }
-  function header() { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'; document.getElementById('language').textContent = t('EN', '中文'); const logout = document.getElementById('logout'); logout.hidden = !user; logout.textContent = t('退出', 'Sign out'); root.removeAttribute('aria-busy'); }
+  function header() { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'; document.getElementById('language').textContent = t('EN', '中文'); const logout = document.getElementById('logout'); logout.hidden = !user; logout.textContent = t('退出', 'Sign out'); root.removeAttribute('aria-busy');
+    if (document.documentElement.dataset.entryLang) {
+      const home = document.querySelector('.portfolio-link');
+      home.href = t('/#art','/en/#art');
+      home.textContent = t('全部作品','MAYFLARE / WORKS');
+      document.querySelector('.wordmark small').textContent = t('回声室','');
+      document.title = t('ECHO ROOM · 回声室','ECHO ROOM · Mayflare Art');
+    } }
   function auth() {
     root.innerHTML = `<section class="welcome">
       <div class="hero">

@@ -1,0 +1,22 @@
+body,input,button,select,textarea { font-family:"DM Sans","Counter SC","Microsoft YaHei",sans-serif; }
+body .shell .ms-hold { color:#d4fa87; border-color:#def8a050; background:transparent; min-height:0; padding:0; }
+body .shell .ms-hold:hover { background:#d4fa8714; }
+body .shell .mf-page-sky { height:31rem; mask-image:linear-gradient(transparent,#000 28%,#000 78%,transparent); }
+body .shell .topbar { position:relative; }
+@media(max-width:680px) {
+  body .shell .top-actions { gap:.65rem; }
+  body .shell .ms-hold { width:2.08rem; height:2.08rem; }
+  body .shell .portfolio-link { display:inline-flex; font-size:0; width:2.05rem; height:2.05rem; align-items:center; justify-content:center; gap:0; }
+  body .shell .portfolio-link::before { content:"↖"; font-size:1.15rem; color:#d4fa87; }
+}
+@media(max-width:400px) {
+  body .shell { padding-inline:1rem; }
+  body .shell .topbar { flex-wrap:wrap; padding-block:.85rem; gap:.55rem; }
+  body .shell .top-actions { gap:.48rem; }
+}
+@media(max-width:380px) {
+  .shell .auth-switch { gap:8px; }
+  .shell .auth-switch button { min-width:0; gap:.46rem; justify-content:center; padding:12px 6px; font-size:clamp(1rem,5.6vw,1.31rem); }
+  .shell .hero-title { font-size:27.4vw; }
+}
+:lang(en) .title-cut small { display:none; }
