@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape Velocity · 11 / Three.js</title>
+<style>
+*{box-sizing:border-box}body{background:#101319;color:#e7e7f3;font:14px system-ui;margin:0}main{width:100%;margin:auto}canvas,video{width:100%;display:block;background:#0c0e16;aspect-ratio:16/9}
+footer,.stats{display:flex;align-items:center;gap:12px;padding:12px 10px;background:#1d2331;justify-content:space-between}input{accent-color:#ffb280}#seek{flex:1;width:48px;min-width:42px}button{background:#ffc499;color:#151923;border:none;border-radius:4px;min-width:4em;height:32px;cursor:pointer}label{white-space:nowrap}#clock,.stats{font:14px monospace;color:#ffcb9b}.stats{background:#101319;color:#b7ccdd;font-size:13px;gap:4px}.stats b{color:#eaeaf1}.stats span{display:block;margin-bottom:5px;color:#b0bacc}button:focus-visible{outline:2px solid white}#notice{padding:14px} @media(max-width:520px){footer{gap:5px;font-size:11px}#clock,.stats{font-size:11px}.stats{padding:9px 5px}}
+</style>
+<main><canvas id="film"></canvas><footer>
+<button id="toggle">暂停</button><input type="range" id="seek" min="0" max="4" step=".001" value="0" aria-label="Time"><span id="clock">0.00 s</span><label><input type="checkbox" id="plume" checked><span id="plabel">尾焰</span></label></footer>
+<div class="stats"><div><span>Camera distance</span><b id="dist"></b></div><div><span>View angle</span><b id="angle"></b></div><div><span>Bank</span><b id="bank"></b></div><div><span>Scale XYZ</span><b>1 1 1</b></div></div></main>
+<script type="module">
+const en=new URLSearchParams(location.search).get('lang')==='en';
+document.querySelector('#plabel').textContent=en?'Plume':'尾焰';
+document.querySelector('#toggle').textContent=en?'Pause':'暂停';
+try{await import('./view.js')}catch(e){document.querySelector('main').innerHTML='<video controls playsinline src="../film/ship.mp4"></video><div id="notice">'+(en?'WebGL is unavailable. This is the rendered shot.':'此浏览器没有启用 WebGL，正在展示同一镜的预渲染视频。')+'</div>'}
+</script></html>

@@ -1,0 +1,143 @@
+"""Escape Velocity BK02. Same H3 ref2va noise, image sequence and caption, +/- five video passes."""
+import argparse,os,sys,time,datetime as dt,hashlib,json,subprocess,gc,struct
+from pathlib import Path as P
+os.chdir(P(__file__).resolve().parent)
+root=P(os.environ.get('CVM_ROOT','CodeVideoModel')).resolve()
+weights=P(os.environ.get('H3_ROOT','model')).resolve()
+out=P('results');out.mkdir(exist_ok=True)
+source=json.loads(P('manifest.json').read_text())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def stamp():return dt.datetime.now(dt.timezone.utc).strftime('%T')
+def digest(x):return hashlib.sha256(x.contiguous().cpu().numpy().tobytes()).hexdigest()
+def probe(p,audio=False):
+    raw=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
+    u=next(x for x in raw if x['codec_type']=='video')
+    assert (u['width'],u['height'],u['r_frame_rate'],int(u['nb_frames']))==(960,544,'24/1',124),p
+    assert any(x['codec_type']=='audio' for x in raw)==audio
+def check(code,count):
+    j=source[code]
+    vid=P(f'proxy/{code}.mp4');txt=P(f'prompt/{code}.txt')
+    assert sha(vid)==j['proxy'] and sha(txt)==j['prompt']
+    probe(vid)
+    pics=[]
+    for x in j['pictures'][:count]:
+        p=P('keys')/(x['id']+'.png')
+        assert sha(p)==x['sha256'] and struct.unpack('>II',p.read_bytes()[16:24])==(1600,900)
+        pics.append(p)
+    assert len(set(pics))==count
+    assert not any(w in txt.read_text() for w in ('白发','矿坑','style_reference_guidance'))
+    return vid,pics,txt
+def condition_image(h,p):
+    # Keep input pixels identical between arms, with H3 integer canvas rounding.
+    from PIL import Image
+    from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3ImageReference
+    import numpy as np
+    with Image.open(p) as f: im=f.convert('RGB')
+    m=h.generation.canvas_multiple
+    im=im.resize(tuple(round(x*768/im.height/m)*m for x in im.size),Image.Resampling.LANCZOS)
+    pixels=torch.from_numpy(np.array(im)).to(h.device).permute(2,0,1)[None,:,None]
+    return MiniMaxH3ImageReference(image=im),h.encode_pixels(pixels)
+def prepare(h,src):
+    vid,pictures,txt=src
+    pv,vl=h.proxy(vid)
+    shape=vl.shape;n=audio_latent_num_frames(cvm.FRAMES)
+    geom=(*shape[2:],n)
+    pics=[];lat=[];rows=[]
+    for j,p in enumerate(pictures):
+        ref,z=condition_image(h,p)
+        pics.append(ref);lat.append(z)
+        rows.append(h.reference_rows(z,cv.stream_seed(42,'target_first_frame_condition_noise',-20-j)))
+    ir=torch.cat(rows);vr=h.reference_rows(vl,cv.stream_seed(42,'ref2va_condition_noise'))
+    t=txt.read_text().strip()
+    # Encode both presentations independently. No reference to the video survives in the base context.
+    base=h.condition(t,pics,lat,ir,geom)
+    full=h.condition(t,pics+[pv],lat+[vl],torch.cat((ir,vr)),geom)
+    assert full.rows.size(0)>base.rows.size(0)>0
+    assert torch.equal(full.rows[:ir.shape[0]],base.rows)
+    return base,full,shape,n,dict(image_rows_sha256=digest(ir),image0_rows_sha256=digest(rows[0]),base_text_sha256=digest(base.embeds.float()),reference_size=pics[0].image.size)
+def label(code,count,k):
+    return f'{code}-r{count}-k{k}-s42'
+def sample(h,code,count,k,inputs,src):
+    base,full,shape,n,same=inputs
+    g=h.generation;name=label(code,count,k)
+    trace=[];start=time.monotonic()
+    print('BEGIN',name,stamp(),flush=True)
+    for sc,shift in ((g.scheduler,12),(g.audio_scheduler,3)):
+        sc.set_timesteps(cvm.STEPS+1,device=h.device)
+        assert len(sc.timesteps)==cvm.STEPS and sc.shift==shift
+    rng=torch.Generator(device='cpu').manual_seed(cv.stream_seed(42,'sdedit_base_noise'))
+    def noise(size):return torch.randn(size,generator=rng,dtype=torch.float32).to(h.device)
+    v=noise(shape); a=noise((n*g.audio_channels,g.audio_latent_channels))
+    initial=[digest(v),digest(a)]
+    v=patchify_video_latents(v,g.patch_size)
+    for i in range(cvm.STEPS):
+        cond=full if i<k else base
+        tv=g.scheduler.timesteps[i];ta=g.audio_scheduler.timesteps[i]
+        vp,ap=h.predict(cond,v,a,float(tv),float(ta))
+        v=cv.advance(v,vp,tv,g.scheduler.sigmas[i],g.scheduler.sigmas[i+1])
+        a=cv.advance(a,ap,ta,g.audio_scheduler.sigmas[i],g.audio_scheduler.sigmas[i+1])
+        trace.append(dict(step=i+1,pictures=count,video=cond is full,rows=int(cond.rows.shape[0]),t=[float(tv),float(ta)]))
+        print(name,i+1,trace[-1]['rows'],stamp(),flush=True)
+    assert [r['video'] for r in trace]==[True]*k+[False]*(20-k)
+    assert torch.isfinite(v).all() and torch.isfinite(a).all()
+    frames,sound=h.decode(cv.unpatchify(v,shape,g.patch_size),a,n)
+    temp=out/(name+'.partial.mp4');dest=out/(name+'.mp4')
+    encode_video(frames,fps=24,output_path=str(temp),audio=sound,audio_sample_rate=int(g.audio_sampling_rate))
+    cvm.check_video(temp,audio=True);probe(temp,True)
+    temp.replace(dest)
+    vid,pics,txt=src
+    data=dict(shot=code,count=count,keep_steps=k,seed=42,steps=trace,images=[p.name for p in pics],initial_noise=initial,
+        source={p.name:sha(p) for p in [txt,*pics]+([vid] if k else [])},**same,
+        elapsed=time.monotonic()-start,gpu=torch.cuda.get_device_name(0),output=sha(dest),
+        elapsed_scope='sampling, decoding and validation after batch encoding',renderer=sha(P(__file__)),
+        cvm=sha(root/'cvm/video.py'),torch=torch.__version__,diffusers=diffusers.__version__,transformers=transformers.__version__)
+    tmp=out/(name+'.tmp');tmp.write_text(json.dumps(data,indent=2));tmp.replace(dest.with_suffix('.json'))
+    print('VERIFIED',name,stamp(),round(data['elapsed'],1),flush=True)
+def run(todo):
+    h=cv.H3("cuda:0","cuda:0")
+    try:
+        with torch.inference_mode():
+            print('BEGIN load',stamp(),flush=True)
+            h.load(weights)
+            q=[]
+            for code,num,ks,src in todo:
+                q.append(prepare(h,src))
+                print('encoded',code,num,stamp(),int(torch.cuda.memory_allocated()/2**20),flush=True)
+            h.managers[0].disable_auto_cpu_offload();gc.collect();torch.cuda.empty_cache()
+            for code,num,ks,src in todo:
+                args=q.pop(0)
+                for k in ks:
+                    if P('hold').exists() or time.time()>=opts.until:print('time cut',stamp(),flush=True);return
+                    sample(h,code,num,k,args,src)
+                    gc.collect()
+                del args
+            print('FINISHED',stamp(),flush=True)
+    finally:h.close()
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--check',action='store_true')
+    ap.add_argument('--until',type=int,default=2**36,help='Unix time after which no new sample may begin')
+    ap.add_argument('--shots',nargs='+',default=['08','12B','13'],choices=source)
+    ap.add_argument('--counts',type=int,nargs='+',default=[4,1],choices=[1,4])
+    opts=ap.parse_args();todo=[]
+    for num in opts.counts:
+        for code in opts.shots:
+            src=check(code,num)
+            ks=[]
+            for k in ([5,0] if (code=='12B')==(num==1) else [0,5]):
+                dest=out/(label(code,num,k)+'.mp4')
+                if dest.with_suffix('.json').exists():
+                    assert json.loads(dest.with_suffix('.json').read_text())['output']==sha(dest)
+                else:ks.append(k)
+            print('checked',code,num,ks)
+            if ks:todo.append((code,num,ks,src))
+    if opts.check or not todo:sys.exit(0)
+    sys.path.insert(0,str(root))
+    import cvm,torch,diffusers,transformers
+    assert sha(root/'cvm/video.py')=='7c3e840601b0bb03381e1cbae370fd2cd2688769635e53e29e935d86fb2215df'
+    assert (cvm.FRAMES,cvm.FPS,cvm.STEPS,cvm.WIDTH,cvm.HEIGHT)==(124,24,20,960,544)
+    from cvm import video as cv
+    from diffusers.modular_pipelines.minimax_h3.before_denoise import patchify_video_latents
+    from diffusers.modular_pipelines.minimax_h3.modular_pipeline import audio_latent_num_frames
+    from diffusers.utils.export_utils import encode_video
+    run(todo)
