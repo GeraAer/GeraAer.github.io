@@ -29,22 +29,22 @@ function block(id){
  out+=card(0,104,198,135,'text:'+id,'<strong>'+L('导演原话','Director')+' ↗</strong><p>'+esc(orig(id).replace(/^S01\s*/,''))+'</p>')+card(226,104,214,135,'text:'+id,'<strong>'+L('送模原文','Sent prompts')+' ↗</strong><p>'+esc(master?L('两轮 · 16 条回片','2 rounds · 16 takes'):j.text)+'</p>');
  let wires=path(198,172,226,172)+path(440,172,516,220)+path(440,350,516,298);
  if(master){
- out+=card(0,261,440,317,null,'<strong>'+L('逐镜查看','Shot index')+'<small class="num">26 CUTS</small></strong><div class="seq">'+D.timeline.map((r,i)=>tool('cut:'+i,r.shot,'')).join('')+'</div>');
+ out+=card(0,261,440,317,null,'<strong>'+L('逐镜查看','Shot index')+'<small class="num">26 SHOTS</small></strong><div class="seq">'+D.timeline.map((r,i)=>tool('cut:'+i,r.shot,'')).join('')+'</div>');
  }else{
  let items=j.storyboard;
  out+=card(0,258,440,guide?171:213,null,'<strong>'+L('分镜参考 · 无帧号','Untimed boards')+'<small>APISR ×2</small></strong><div class="tiles" style="grid-template-columns:repeat('+Math.min(4,items.length)+',1fr);'+(items.length<3?'width:'+items.length*144+'px':'')+'">'+items.map(i=>thumb(i,'pic:'+id+':'+i,j.paths[i])).join('')+'</div>');
  const ref=j.design[0];
  if(ref)out+=card(0,guide?437:483,201,guide?141:96,'pic:'+id+':'+ref,'<img src="'+j.paths[ref]+'" loading="lazy" alt=""><b>'+L('人设参考','Character')+'<small>'+ref+'</small></b>','visual');
  else out+=card(0,guide?437:483,201,guide?141:96,'gallery:'+id,'<strong>'+L('分镜原画','Storyboards')+' ↗</strong>');
- if(ref)wires+=path(201,guide?564:535,516,430,'#78869d');if(guide){out+=clip(226,437,214,141,'play:'+id+':pre',id==='14'?'img/14-02.webp':j.paths[items[0]],labels.pre,'guide mint');wires+=path(440,505,516,380,'#80d8c1')}
+ if(ref)wires+='<path d="M103 '+(guide?437:483)+'v-'+(guide?8:12)+'" stroke="#78869d" stroke-width="2"/>';if(guide){out+=clip(226,437,214,141,'play:'+id+':pre','bk03/g'+(id==='08'?'Fall':id)+'.webp',labels.pre,'guide mint');wires+=path(440,505,516,380,'#80d8c1')}
  else out+=card(226,483,214,96,'gallery:'+id,'<strong>'+L('全部输入','Inputs')+' ↗</strong>');
  }
- out+=card(516,152,224,291,'text:'+id,'<span class="mono">MINIMAX　/　API</span><h3>MiniMax H3</h3><hr><div class="mono">768P　·　24 FPS</div><p>'+(master?L('初轮 14 条 · 复拍 2 条','14 takes + 2 reshoots'):L('参考图 ','Images ')+Object.keys(j.paths).length+'　/　'+j.duration+' s')+'</p><p class="num">'+L('查看两份文字 ↗','View prompts ↗')+'</p>','engine');
+ out+=card(516,152,224,291,'text:'+id,'<span class="mono">MINIMAX　/　API</span><h3>MiniMax H3</h3><hr><div class="mono">768P　·　24 FPS</div><p>'+(master?L('首轮 14 条 · 复拍 2 条','14 takes + 2 reshoots'):L('参考图 ','Images ')+Object.keys(j.paths).length+'　/　'+j.duration+' s')+'</p><p class="num">'+L('查看两份文字 ↗','View prompts ↗')+'</p>','engine');
  out+=card(516,469,224,82,master?'gallery:S01':old(id)?('play:S01:first:'+({'05':192,'08':271,'09':408})[id]):'play:S01:mix:'+Math.max(0,D.timeline.find(r=>r.source===id)?.start||0),'<strong>'+(master?L('人设与分镜','Artwork'):(old(id)?L('在初剪中看','In round 1'):L('在成片中看','See in film')))+' ↗</strong>');
  if(master){
   out+=card(814,555,426,37,'play:S01:first2','<span>'+L('初剪 ↔ 修订　·　同步对比','Round 1 ↔ Round 2')+'</span>','history');
   out+=clip(814,104,426,266,'play:S01:mix',art('13','B'),L('混合版 · 45 秒','Hybrid · 45 s'),'hot peach',L('2 段预演','2 GUIDES'));
-  out+=clip(814,390,205,156,'play:S01:B',art('14','B'),labels.B,'blue',L('0 段','0'));
+  out+=clip(814,390,205,156,'play:S01:B',art('14','B'),labels.B,'blue','');
   out+=clip(1035,390,205,156,'play:S01:A',art('14','A'),labels.A,'hot peach',L('4 段','4'));
   wires+=path(740,262,814,234,'#ffb382')+path(740,334,814,464)
  }else if(pair){
@@ -75,16 +75,37 @@ function player(id,mode,at=0){
  const list=({pair:['B','A'],mixB:['B','mix'],mixA:['mix','A'],first2:['first','mix']})[mode]||[mode],link=k=>all?fm(k):k==='pre'?j.guidepath:'bk03/'+id+k+'.mp4';
  const caption=k=>({...labels,pair:L('无 / 有','B / A'),mixB:L('无 / 混合','B / MIX'),mixA:L('混合 / 有','MIX / A'),first2:L('初剪 / 修订','R1 / R2')})[k];
  const total=all?1080:Math.min(...list.map(k=>k==='pre'?(id==='14'?168:124):j.record[k].frames));
- modal(label(id),'<div class="tabrow">'+modes.map(k=>tool('switch:'+id+':'+k,caption(k),'pbtn '+(k===mode?'sel':''))).join('')+btn(L('原话 / 提示词','Prompts'),'text:'+id)+'</div><div class="player" style="--n:'+list.length+'">'+list.map(k=>'<div><label>'+caption(k)+(list.length===2?'<button class="hear" title="Audio" data-hear="'+k+'">'+(k===list[0]?'◉':'○')+' '+L('听这边','Audio')+'</button>':'')+' <a href="'+link(k)+'" target="_blank">'+(all?L('视频','File'):L('原片','File'))+' ↗</a></label><video preload="auto" playsinline src="'+link(k)+'"></video></div>').join('')+'</div><div class="rail">'+tool('toggle','▶','')+tool('back','−1','')+tool('forth','+1','')+'<input aria-label="Time" type="range" value="0" min="0" max="'+(total-1)+'"><span class="mono" id="tc"></span>'+tool('mute','♫','')+tool('expand','⛶','')+'</div>'+(all?(mode==='first'||mode==='first2'?'<div class="foot"><span class="summary">'+L('初剪 · 原分段与原声　/　修订 · 15 秒长镜与新音轨','Original cut vs long take')+'</span></div>':'<div class="strip">'+D.timeline.map((r,i)=>tool('jump:'+i,r.shot,'')).join('')+'</div><div class="foot" id="current"></div>'):'<div class="foot"><span class="summary">'+(id==='Fall'?L('原片 · 整段一次生成','Single generation'):(id==='11'?L('模型回片 · 网页转码','Web encode'):L('模型原片','Model output')))+'</span>'+btn(L('查看输入','Inputs'),'gallery:'+id)+'</div>'),true);
+ modal(label(id),'<div class="tabrow">'+modes.map(k=>tool('switch:'+id+':'+k,caption(k),'pbtn '+(k===mode?'sel':''))).join('')+btn(L('原话 / 提示词','Prompts'),'text:'+id)+'</div><div class="player" style="--n:'+list.length+'">'+list.map(k=>'<div><label>'+caption(k)+(list.length===2?'<button class="hear" title="Audio" data-hear="'+k+'">'+(k===list[0]?'◉':'○')+' '+L('听这边','Audio')+'</button>':'')+' <a href="'+link(k)+'" target="_blank">'+(all?L('视频','File'):L('原片','File'))+' ↗</a></label><video preload="auto" playsinline src="'+link(k)+'"></video></div>').join('')+'</div><div class="rail">'+tool('toggle','▶','')+tool('back','−1','')+tool('forth','+1','')+'<input aria-label="Time" type="range" value="0" min="0" max="'+(total-1)+'"><span class="mono" id="tc"></span>'+tool('mute','♫','')+tool('expand','⛶','')+'</div>'+(all?(mode==='first'||mode==='first2'?'<div class="foot"><span class="summary">'+L('初剪 · 原分段与原声　/　修订 · 15 秒长镜与新音轨','Original cut vs long take')+'</span></div>':'<div class="strip">'+D.timeline.map((r,i)=>tool('jump:'+i,r.shot,'')).join('')+'</div><div class="foot" id="current"></div>'):'<div class="foot"><span class="summary">'+(mode==='pre'?L('运动参考 · 不绑定采样步','Movement guide'):id==='Fall'?L('原片 · 整段一次生成','Single generation'):(id==='11'?L('模型回片 · 网页转码','Web encode'):L('模型原片','Model output')))+'</span>'+btn(L('查看输入','Inputs'),'gallery:'+id)+'</div>'),true);
  const vids=$$('.player video'),v=vids[0],bar=$('.rail input'),go=$('[data-go=toggle]');let raf=0,last=-1,alive=true;
  function show(f){openAt=f;bar.value=f;$('#tc').textContent=stamp(f)+' / '+stamp(total);if(!all||mode==="first"||mode==="first2")return;let i=D.timeline.findIndex(r=>r.start<=f&&f<r.start+r.count);if(i<0||i===last)return;last=i;const r=D.timeline[i];$$('.strip button').forEach((b,n)=>b.classList.toggle('sel',n===i));const active=$('.strip .sel');if(active)active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-active.parentElement.clientWidth*.45;$('#current').innerHTML='<span>'+label(r.source)+'　'+stamp(r.start)+'</span><span class="tabrow">'+btn(L('两份提示词','Prompts'),'text:'+r.source)+btn(L('查看流程','Graph'),'select:'+r.source)+'</span>'}
- function pause(){cancelAnimationFrame(raf);vids.forEach(w=>w.pause());go.textContent='▶'}
- function jump(n){let f=Math.min(total-1,Math.max(0,n));vids.forEach(w=>w.currentTime=(f+.05)/24);show(f)}
- function tick(){if(!alive)return;let f=Math.floor(v.currentTime*24+.001);if(f>=total||v.ended){pause();show(total-1);return}show(f);for(const w of vids.slice(1))if(!w.seeking&&w.readyState>=2&&Math.abs(w.currentTime-v.currentTime)>.085)w.currentTime=v.currentTime;raf=requestAnimationFrame(tick)}
- function play(){if(openAt>=total-1)jump(0);go.textContent='Ⅱ';Promise.all(vids.map(w=>w.play())).then(()=>{if(alive){cancelAnimationFrame(raf);tick()}}).catch(()=>{if(alive)pause()})}
- vids.forEach((w,n)=>{w.muted=n!==0;w.onclick=()=>go.click();w.onerror=()=>{if(alive)$('#tc').textContent=L('媒体加载失败','Media unavailable')}});
+ let wanted=false,armed=false,request=0,waiting=false;
+ function hold(){cancelAnimationFrame(raf);vids.forEach(w=>w.pause());armed=false;request++}
+ function pause(){wanted=waiting=false;hold();go.textContent='▶'}
+ function need(){return vids.some(w=>w.seeking||w.readyState<3)}
+ function buffer(){
+  if(!alive||!wanted||waiting)return;
+  hold();waiting=true;go.textContent='…';
+  const sync=Math.min(...vids.map(w=>w.currentTime));
+  for(const w of vids)if(w.readyState&&w.currentTime>sync+.03)w.currentTime=sync;
+  show(Math.max(0,Math.floor(sync*24)));
+  kick()
+ }
+ function kick(){
+  if(!alive||!wanted||armed)return;
+  if(need()){waiting=true;go.textContent='…';return}
+  const stamp=++request;
+  waiting=false;armed=true;go.textContent='Ⅱ';
+  Promise.all(vids.map(w=>w.play())).then(()=>{if(alive&&wanted&&stamp===request){cancelAnimationFrame(raf);tick()}}).catch(()=>{if(alive&&stamp===request)pause()})
+ }
+ function jump(n){const resume=wanted;if(resume)hold();let f=Math.min(total-1,Math.max(0,n));vids.forEach(w=>w.currentTime=(f+.05)/24);show(f);if(resume)kick()}
+ function tick(){if(!alive||!wanted||waiting)return;let f=Math.floor(v.currentTime*24+.001);if(f>=total||v.ended){pause();show(total-1);return}show(f);for(const w of vids.slice(1))if(!w.seeking&&w.readyState>=2&&Math.abs(w.currentTime-v.currentTime)>.085)w.currentTime=v.currentTime;raf=requestAnimationFrame(tick)}
+ function play(){if(openAt>=total-1)jump(0);wanted=true;kick()}
+ vids.forEach((w,n)=>{w.muted=n!==0;w.onclick=()=>go.click();w.onseeked=w.oncanplay=w.oncanplaythrough=kick;
+  w.onwaiting=()=>{if(alive&&wanted&&armed&&w.readyState<3&&!w.ended)buffer()};
+  w.onended=()=>{if(alive){pause();show(total-1)}};
+  w.onerror=()=>{if(alive){pause();$('#tc').textContent=L('加载失败，请重试','Media unavailable')}}});
  dispose=()=>{alive=false;pause();vids.forEach(w=>{w.removeAttribute('src');w.load()})};
- go.onclick=()=>v.paused?play():pause();bar.oninput=()=>{pause();jump(+bar.value)};
+ go.onclick=()=>wanted?pause():play();bar.oninput=()=>{pause();jump(+bar.value)};
  $('[data-go=back]').onclick=()=>{pause();jump(openAt-1)};$('[data-go=forth]').onclick=()=>{pause();jump(openAt+1)};
  let hearing=0;
  const hear=$$('.hear');
@@ -92,7 +113,7 @@ function player(id,mode,at=0){
  hear.forEach((b,i)=>b.onclick=()=>{hearing=i;audioState()});
  $('[data-go=mute]').onclick=()=>{hearing=hearing<0?0:-1;audioState()};
  $('[data-go=expand]').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('.player').requestFullscreen)$('.player').requestFullscreen();else v.webkitEnterFullscreen?.()};
- $$('.strip button').forEach((b,n)=>b.onclick=()=>{jump(D.timeline[n].start);if(v.paused)play()});
+ $$('.strip button').forEach((b,n)=>b.onclick=()=>{jump(D.timeline[n].start);if(!wanted)play()});
  jump(at);play()
 }
 

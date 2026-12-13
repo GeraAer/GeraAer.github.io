@@ -9,3 +9,9 @@ header .bar .brand{font-size:22px;letter-spacing:-.7px;color:white;text-decorati
 .node .tiles button:only-child img,.node .tiles button:first-child:nth-last-child(2) img,.node .tiles button:first-child:nth-last-child(2)~button img{max-height:100px}
 .player label{min-height:22px}.tabrow .pbtn{font-size:14px}.player:fullscreen video{object-fit:contain}.player:fullscreen label{padding:0 10px}
 @media(max-width:760px){.tabrow{gap:6px}.tabrow .pbtn,.tabrow .tiny{padding:5px 7px;font-size:12px}.dhead button{line-height:24px}.rail .mono{font-size:10px}header .bar .brand{font-size:16px!important}.rail button{min-width:26px}.player video{max-height:26dvh}}
+
+header .bar:nth-child(2) a:first-child{font-size:13px;font-weight:400;letter-spacing:0;text-decoration:none}.tabrow .pbtn{line-height:1.24}.tiles button:hover img{filter:brightness(1.12)}
+dialog.wide .content:has(.player){padding-top:12px;padding-bottom:14px}
+dialog.wide:has(.player){overflow-x:hidden}
+@media(min-width:761px){.content .player video{max-height:max(200px,calc(93dvh - 320px))}.player>div{display:flex;flex-direction:column;justify-content:center}.dhead:has(+.content .player){padding:6px 22px}.foot{margin-top:8px}.content .player:fullscreen video{max-height:94vh}.player:has(>div:only-child){max-width:calc((93dvh - 300px)*1.78);margin-inline:auto;min-width:min(580px,95%)}}
+@media(max-width:760px){header .bar:nth-child(2) a:first-child{font-size:12px}.player:has(>div:only-child) video{max-height:44dvh}}
