@@ -79,8 +79,27 @@ function player(id,mode,at=0){
  const vids=$$('.player video'),v=vids[0],bar=$('.rail input'),go=$('[data-go=toggle]');let raf=0,last=-1,alive=true;
  function show(f){openAt=f;bar.value=f;$('#tc').textContent=stamp(f)+' / '+stamp(total);if(!all||mode==="first"||mode==="first2")return;let i=D.timeline.findIndex(r=>r.start<=f&&f<r.start+r.count);if(i<0||i===last)return;last=i;const r=D.timeline[i];$$('.strip button').forEach((b,n)=>b.classList.toggle('sel',n===i));const active=$('.strip .sel');if(active)active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-active.parentElement.clientWidth*.45;$('#current').innerHTML='<span>'+label(r.source)+'　'+stamp(r.start)+'</span><span class="tabrow">'+btn(L('两份提示词','Prompts'),'text:'+r.source)+btn(L('查看流程','Graph'),'select:'+r.source)+'</span>'}
  let wanted=false,armed=false,request=0,waiting=false;
+ const loadInfo=document.createElement('span');
+ loadInfo.className='summary';go.parentNode.insertAdjacentElement('afterend',loadInfo);
+ function waitingText(){loadInfo.textContent=L('载入中　','Loading　')+vids.map((w,i)=>caption(list[i])+' '+(w.readyState>=3?'✓':'…')).join('　')}
+ const blobs=new Set(),kill=new AbortController();
+ function warm(w){
+  if(!w.paused||w.readyState>=3||w.seeking&&w.readyState>0)return;
+  const ready=w.play();
+  if(ready)ready.then(()=>{if(alive&&waiting&&!armed){w.pause();kick()}}).catch(()=>{});
+ }
+ async function fallback(w){
+  if(!alive||w.readyState!==0||!wanted||!waiting||w.error)return;
+  const src=w.getAttribute('src');
+  try{
+   const res=await fetch(src,{signal:kill.signal});
+   if(!res.ok)return;
+   const b=await res.blob();if(!alive||!waiting||!wanted||w.readyState!==0)return;
+   const ref=URL.createObjectURL(b);blobs.add(ref);w.src=ref;w.currentTime=(openAt+.05)/24;warm(w)
+  }catch{}
+ }
  function hold(){cancelAnimationFrame(raf);vids.forEach(w=>w.pause());armed=false;request++}
- function pause(){wanted=waiting=false;hold();go.textContent='▶'}
+ function pause(){loadInfo.textContent='';wanted=waiting=false;hold();go.textContent='▶'}
  function need(){return vids.some(w=>w.seeking||w.readyState<3)}
  function buffer(){
   if(!alive||!wanted||waiting)return;
@@ -92,19 +111,27 @@ function player(id,mode,at=0){
  }
  function kick(){
   if(!alive||!wanted||armed)return;
-  if(need()){waiting=true;go.textContent='…';return}
+  if(need()){
+   waiting=true;go.textContent='…';waitingText();
+   for(const w of vids)if(!w.paused&&w.readyState>=3)w.pause();
+   return
+  }
+  loadInfo.textContent='';
   const stamp=++request;
   waiting=false;armed=true;go.textContent='Ⅱ';
   Promise.all(vids.map(w=>w.play())).then(()=>{if(alive&&wanted&&stamp===request){cancelAnimationFrame(raf);tick()}}).catch(()=>{if(alive&&stamp===request)pause()})
  }
  function jump(n){const resume=wanted;if(resume)hold();let f=Math.min(total-1,Math.max(0,n));vids.forEach(w=>w.currentTime=(f+.05)/24);show(f);if(resume)kick()}
- function tick(){if(!alive||!wanted||waiting)return;let f=Math.floor(v.currentTime*24+.001);if(f>=total||v.ended){pause();show(total-1);return}show(f);for(const w of vids.slice(1))if(!w.seeking&&w.readyState>=2&&Math.abs(w.currentTime-v.currentTime)>.085)w.currentTime=v.currentTime;raf=requestAnimationFrame(tick)}
- function play(){if(openAt>=total-1)jump(0);wanted=true;kick()}
+ function tick(){if(!alive||!wanted||waiting)return;let f=Math.floor(v.currentTime*24+.001);if(f>=total||v.ended){pause();show(total-1);return}show(f);for(const w of vids.slice(1))if(!w.seeking&&w.readyState>=2&&Math.abs(w.currentTime-v.currentTime)>.047)w.currentTime=v.currentTime;raf=requestAnimationFrame(tick)}
+ function play(){if(openAt>=total-1)jump(0);wanted=true;kick();if(waiting)vids.forEach(warm)}
  vids.forEach((w,n)=>{w.muted=n!==0;w.onclick=()=>go.click();w.onseeked=w.oncanplay=w.oncanplaythrough=kick;
+  w.onplaying=()=>{if(alive&&waiting&&!armed){w.pause();kick()}};
+  setTimeout(()=>fallback(w),6500);
+  w.onloadedmetadata=()=>{if(alive&&waiting)waitingText()};
   w.onwaiting=()=>{if(alive&&wanted&&armed&&w.readyState<3&&!w.ended)buffer()};
   w.onended=()=>{if(alive){pause();show(total-1)}};
   w.onerror=()=>{if(alive){pause();$('#tc').textContent=L('加载失败，请重试','Media unavailable')}}});
- dispose=()=>{alive=false;pause();vids.forEach(w=>{w.removeAttribute('src');w.load()})};
+ dispose=()=>{alive=false;kill.abort();pause();vids.forEach(w=>{w.removeAttribute('src');w.load()});blobs.forEach(b=>URL.revokeObjectURL(b))};
  go.onclick=()=>wanted?pause():play();bar.oninput=()=>{pause();jump(+bar.value)};
  $('[data-go=back]').onclick=()=>{pause();jump(openAt-1)};$('[data-go=forth]').onclick=()=>{pause();jump(openAt+1)};
  let hearing=0;
