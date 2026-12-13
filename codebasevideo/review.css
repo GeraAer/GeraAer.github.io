@@ -116,3 +116,13 @@ button.node:hover,.drawings button:hover{border-color:var(--gold);box-shadow:0 0
 @media(max-height:540px) and (orientation:landscape){
  .stage:is(:fullscreen,.large) .screens{max-width:min(100%,calc((100dvh - 130px)*3.46))}.stage:is(:fullscreen,.large) .s4{max-width:min(100%,calc((100dvh - 156px)*1.76))}.stage:is(:fullscreen,.large) .deck{margin:0 auto;width:100%;flex-wrap:nowrap}.stage:is(:fullscreen,.large) .deck:after{display:none}.stage:is(:fullscreen,.large) .deck .playAll{order:-2}.rhead span{display:none}
 }
+
+.plot{overflow:clip;overflow-anchor:none}.plot .group{contain:layout}.group:not(:focus-within) button{outline-offset:2px}
+.swapBar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:var(--muted);font-size:13px}
+.review:has(.s4) .context{margin-top:4px}
+@media(min-width:1000px){.review .s4{max-width:min(100%,max(635px,calc((100dvh - 388px)*1.75)))}}
+@media(max-width:670px){
+ .s2 .reel{width:min(100%,max(268px,calc((100dvh - 465px)*.85)))}
+ .review{padding-top:7px}.ribbon img{height:30px}.ribbon button{gap:3px}.context .row{justify-content:center}.deck{margin-top:2px}
+ .plot{min-height:0}.zoomPad{bottom:10px}.canvasPage .topline{gap:5px}
+}

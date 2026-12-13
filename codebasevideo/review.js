@@ -30,7 +30,7 @@ const labelName=id=>({
  '12':zh('触地','Touchdown'),'15T':zh('伞布落下','Canopy wipe'),'14':zh('镜片倒影','Reflection'),'15':zh('太空交会','Orbit'),'15B':zh('物资船','Supply ship')
 })[id]||id;
 const cueFor=(id,n)=>({'30':540,'08':n===1?76:24,'12B':87,'13':n===1?24:57})[id]??0;
-const cue=()=>cueFor(shot,mode==='quad'&&shot==='13'?1:amount);
+const cue=()=>cueFor(shot,['quad','a','b'].includes(mode)&&shot==='13'?1:amount);
 const last=()=>shot==='30'?719:123;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const tc=n=>(n/24).toFixed(2).padStart(5,'0');
@@ -53,14 +53,14 @@ function ribbon(onCanvas=false){
  (onCanvas||legacy(shot)?`<select class="oldlist" aria-label="${zh('第一轮镜头','First round')}" id="oldList"><option value="">${zh('早期镜头','First round')}</option>${past.map(i=>`<option value="old-${i}" ${shot==='old-'+i?'selected':''}>${i} · ${labelName(i)}</option>`).join('')}</select>`:'')
 }
 function options(){
- if(shot==='30')return `<div class="barend">${tool('go:flow','graph',zh('流程画板','Workflow'),'act',zh('流程画板','Workflow'))}</div>`;
- const count=sample()&&!['quad','a','b'].includes(mode)?segment([[4,zh('四张原画','4 stills')],[1,zh('单张原画','1 still')]],amount,'amount',zh('参考图','References')):'';
+ if(shot==='30')return '';
+ const count=sample()&&!['a','b','quad'].includes(mode)?segment([[4,zh('四张原画','4 stills')],[1,zh('单张原画','1 still')]],amount,'amount',zh('参考图','References')):'';
  const modes=[['pair',zh('双屏','Pair')],['trio',zh('三屏','Trio')]];
  if(sample())modes.push(['quad',zh('四格','Grid')]);
- return `<div class="barend">${count}${segment(modes,['a','b'].includes(mode)?'quad':mode,'mode',zh('布局','Layout'))}</div>`
+ return `<div class="barend">${count}${segment(modes,['a','b'].includes(mode)?'pair':mode,'mode',zh('布局','Layout'))}</div>`
 }
 function reels(){
- if(shot==='30')return [['p30',zh('预演剪辑','Previs cut'),'film/p30.mp4','pre','Three.js'],['g30',zh('生成剪辑','Generated cut'),'film/g30.mp4','warm','MiniMax H3']];
+ if(shot==='30')return [['p30',zh('预演剪辑','Previs cut'),'film/p30.mp4','pre',zh('早期版本','Early edit')],['g30',zh('生成剪辑','Generated cut'),'film/g30.mp4','warm','MiniMax H3']];
  if(legacy(shot)){
    const id=shot.slice(4);return [['pre',zh('预演视频','Previs'),`old/${id}pre.mp4`,'pre','Three.js'],['B',zh('无预演','No previs'),`old/${id}B.mp4`,'cool','MiniMax API'],['A',zh('有预演','With previs'),`old/${id}A.mp4`,'warm','RunPod H3']]
  }
@@ -79,7 +79,7 @@ function reelCard([k,title,file,color,sub],idx){
  const cover=legacy(shot)?'':`poster="${poster(shot,k,n)}"`;
  if(quad){title+=' · '+zh(`${n} 张原画`,`${n} still${n==1?'':'s'}`);sub=''}
  const name=zh('单独查看','View clip')+' · '+title;
- return `<article class="reel ${color}"><div class="rhead"><i></i><h2>${title}</h2><span>${sub}</span>${tool('solo:'+idx,'zoom',name)}</div><button class="movie" data-do="solo:${idx}" aria-label="${name}"><video playsinline muted preload="auto" disablepictureinpicture data-sync="${k}" ${cover} src="${file}"></video><span>${icon('expand',22)}</span></button></article>`
+ return `<article class="reel ${color}"><div class="rhead"><i></i><h2>${title}</h2><span>${sub}</span>${tool('solo:'+idx,'zoom',zh('放大','Enlarge')+' · '+title)}</div><button class="movie" data-do="solo:${idx}" aria-label="${name}"><video playsinline muted preload="auto" disablepictureinpicture data-sync="${k}" ${cover} src="${file}"></video><span>${icon('expand',22)}</span></button></article>`
 }
 function controls(){
  const t=zh('同步播放','Play together');
@@ -91,11 +91,12 @@ function controls(){
  <output id="end">${tc(last()+1)}s</output>
  <div class="stepset">${tool('prev','back',zh('上一帧','Previous frame'))}<span id="counter">F${frame}</span>${tool('next','next',zh('下一帧','Next frame'))}</div>
  <select id="rate" aria-label="${zh('倍速','Playback speed')}">${[0.25,0.5,1,1.5,2].map(v=>`<option ${v===speed?'selected':''} value="${v}">${v}×</option>`).join('')}</select>
- ${tool('audio',sound?'sound':'mute',zh('右侧音轨','Right audio'))}
+ ${tool('audio',sound?'sound':'mute',zh('播放声音','Right audio'))}
  ${tool('loop','repeat',zh('循环','Loop'),'ib'+(repeat?' lit':''))}
  ${tool('fullscreen','full',zh('全屏对比','Fullscreen'))}</div>`
 }
 function cueText(){
+ if(mode==='quad'&&shot==='08')return zh('看单图和四图的取景范围。','Compare framing with one and four drawings.');
  const info={
  '08':amount===1?zh('看画面右侧的手，预演里手臂还在抬。','Watch the rising arm on screen right.'):zh('看画面左侧的手，哪一版先碰到头发？','Which hand reaches the hair first on screen left?'),
  '12B':amount===1?zh('有预演版的伞布已经落到头顶。','The guided canopy is already above her head.'):zh('无预演版还坐着，有预演版已向后躺下。','She is still seated without previs, already reclining with it.'),
@@ -108,7 +109,7 @@ function below(){
  const prompt=tool('currentText','txt',zh('提示词原文','Exact prompt'),'act',zh('提示词原文','Exact prompt'));
  if(shot==='30')return `<div class="chapters">${chapters.map(n=>{let [f,id]=sourceAt(n);return `<button data-do="jump:${f}">${shotTitles()[id]}</button>`}).join('')}</div><div class="context"><span id="clipname"></span>${prompt}${tool('sourceMap','graph',zh('查看此镜流程','Shot workflow'),'act',zh('此镜流程','Shot workflow'))}</div>`;
  const note=legacy(shot)?`<span>${zh('两版使用不同推理平台。','Different inference platforms.')}</span>`:`<button class="cue" data-do="jump:${cue()}">${icon('loc')}<strong>${tc(cue())}s</strong><span>${cueText()}</span></button>`;
- return `<div class="context">${note}<div class="row">${prompt}${tool('go:flow','graph',zh('流程画板','Workflow'),'act',zh('流程画板','Workflow'))}</div></div>`
+ return `<div class="context">${note}<div class="row">${prompt}${tool('go:flow','graph',zh('本镜画板','Shot map'),'act',zh('本镜画板','Shot map'))}</div></div>`
 }
 function compare(){
  let cards=visibleReels();
@@ -118,6 +119,7 @@ function compare(){
  <div class="stage" id="stage"><div class="screens s${cards.length}">${cards.map(reelCard).join('')}</div>
  ${controls()}<div id="status" role="status"></div></div>
  ${pair?`<div class="pairbar">${segment([['pair',zh('无预演 / 有预演','Without / With')],['left',zh('预演 / 无预演','Previs / Without')],['right',zh('预演 / 有预演','Previs / With')]],mode,'pair',zh('选择对比','Select pair'))}</div>`:''}
+ ${sample()&&['quad','a','b'].includes(mode)?`<div class="swapBar"><span>${zh('单图 / 四图','1 vs 4 stills')}</span>${segment([['b',zh('无预演','Without previs')],['a',zh('有预演','With previs')]],mode,'pair',zh('比较原画数量','Compare still count'))}</div>`:''}
  ${below()}</section>`
 }
 
@@ -227,7 +229,7 @@ function currentText(){
 
 // Each group has its own local coordinates. Wires and nodes share a single camera.
 const diagramIds=[...cases,...past.map(id=>'old-'+id)];
-const origin=index=>[(index%4)*1480,Math.floor(index/4)*790];
+const origin=index=>[(index%4)*1800,Math.floor(index/4)*890];
 const pos=(x,y,w,h)=>`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
 function node(x,y,w,h,action,html,style=''){
  let tagName=action?'button':'div';
@@ -256,8 +258,8 @@ function renderExperiment(id){
  html+=node(240,463,135,145,'breakdown:'+id,`<small>Three.js</small><b>${zh('早期拆镜','Early cuts')} ↗</b>`,'proc filmnode');
  html+=modelCard(463,168,231,290,'MiniMax H3','H200  /  REF2VA',`<div class="ports"><span>${zh('共用提示词','Same prompt')}</span><span>${zh('首张 / 全部四张','First / all four')}</span><span>${zh('无预演 / 前五步加入','No video / steps 1–5')}</span></div><small>SEED 42　·　24 FPS</small>`);
  html+=node(463,477,231,52,'trace:'+id,`${zh('采样日志','Sampling logs')}　↗`,'textnode');
- let wires=line(153,170,194,170)+line(375,170,463,238)+line(375,346,463,314)+line(224,536,239,536,'pre');
- wires+=`<g class="pre"><path d="M212 608v12H414Q428 620 428 604V410Q428 390 447 390H463"/><circle cx="212" cy="608" r="4"/><path d="M455 385L463 390L455 395" class="end"/></g>`;
+ let wires=line(153,170,194,170)+line(375,170,463,238)+line(375,346,463,314);
+ wires+=`<g class="pre"><path d="M112 608v4Q112 621 126 621H406Q428 621 428 601V410Q428 390 447 390H463"/><circle cx="112" cy="608" r="4"/><path d="M455 385L463 390L455 395" class="end"/></g>`;
  [4,1].forEach((n,i)=>{
   const y=112+i*259;
   html+=node(786,y,478,236,null,`<div class="groupLine"><b>${n===4?zh('四张原画','Four drawings'):zh('仅第一张','First drawing')}</b><button data-do="show:${id}-${n}">${icon('play',14)}${zh('两版对比','Play pair')}</button></div>`,'takegroup');
@@ -322,9 +324,10 @@ function wireCanvas(){
   $('#ratio').textContent=Math.round(z*100)+'%';
  }
  function fit(all=false){
-  const [u,v]=all?[0,0]:origin(diagramIds.indexOf(shot)),w=all?5704:1264,h=all?3790:630;
-  z=Math.min(1.45,(plot.clientWidth-38)/w,(plot.clientHeight-66)/h);
-  if(!all&&plot.clientWidth<650)z=Math.max(z,.46);
+  plot.scrollTop=plot.scrollLeft=0;
+  const [u,v]=all?[0,0]:origin(diagramIds.indexOf(shot)),w=all?6664:1264,h=all?4190:630;
+  z=Math.min(1.45,(plot.clientWidth-(plot.clientWidth<650?18:38))/w,(plot.clientHeight-75)/h);
+  if(!all&&plot.clientWidth<650)z=Math.max(z,.23);
   x=(plot.clientWidth-w*z)/2-u*z;y=(plot.clientHeight-40-h*z)/2-v*z;draw()
  }
  function zoom(n,a=plot.clientWidth/2,b=plot.clientHeight/2){
@@ -336,10 +339,11 @@ function wireCanvas(){
   $('#oldList').value=legacy(id)?id:'';fit()
  }
  const media=new IntersectionObserver(items=>{for(let {target:v,isIntersecting:on} of items){
-  if(on&&z>.2&&!v.hasAttribute('src')){v.preload='metadata';v.src=v.dataset.preview+'#t=1.6'}
+  if(on&&z>=.2&&!v.hasAttribute('src')){v.preload='metadata';v.src=v.dataset.preview+'#t=1.6'}
   else if(!on&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
  }},{root:plot});
  $$('#plane video').forEach(v=>media.observe(v));
+ plot.addEventListener('focusin',e=>{if(!e.target.matches('button:focus-visible'))return;let g=e.target.closest('.group');if(!g)return;let box=e.target.getBoundingClientRect(),b=plot.getBoundingClientRect();if(box.top<b.top||box.bottom>b.bottom||box.left<0||box.right>b.right)pick(g.dataset.group)});
  plot.onwheel=e=>{e.preventDefault();const b=plot.getBoundingClientRect();
   if(e.shiftKey){x-=e.deltaY+e.deltaX;draw()}else zoom(z*Math.exp(-clamp(e.deltaY,-200,200)*.0018),e.clientX-b.left,e.clientY-b.top)
  };
@@ -594,7 +598,7 @@ document.addEventListener('keydown',ev=>{
 });
 addEventListener('hashchange',()=>{if(pages.includes(location.hash.slice(1)))navigate(location.hash.slice(1))});
 $('#lang').onclick=()=>{en=!en;render()};
-$('#link').onclick=()=>{url();copyText(location.href,$('#link'));notify(zh('链接已复制','Link copied'))};
+$('#link').onclick=()=>{if(page==='compare'&&!fresh)clock?.pause();url();copyText(location.href,$('#link'));notify(zh('链接已复制','Link copied'))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clock?.pause()});
 fetch('data.json').then(r=>r.json()).then(d=>{
  D=d;frame=fresh?cue():clamp(Math.floor(+q.get('f')||0),0,last());
