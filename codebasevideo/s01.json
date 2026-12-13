@@ -1,0 +1,694 @@
+{
+  "title": "Escape Velocity · S01 · BK 02",
+  "rate": 24,
+  "frames": 1080,
+  "note": "Timing is for the edit and pose review. These frame indices were never passed to the sampler.",
+  "design": {
+    "character": [
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04"
+    ],
+    "submitted": false
+  },
+  "cuts": [
+    {
+      "shot": "01",
+      "first": 0,
+      "frames": 40,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "01-01",
+          "action": "左下压住画面，远处留一颗矿物星",
+          "frame": 0
+        }
+      ]
+    },
+    {
+      "shot": "02",
+      "first": 40,
+      "frames": 30,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "02-01",
+          "action": "一抹浅灰紫斜穿矿物星",
+          "frame": 40
+        }
+      ]
+    },
+    {
+      "shot": "03",
+      "first": 70,
+      "frames": 27,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "03-01",
+          "action": "星球的边缘亮起来",
+          "frame": 70
+        },
+        {
+          "panel": "03-02",
+          "action": "越过薄薄的蓝光，平原一直铺到远处",
+          "frame": 83
+        }
+      ]
+    },
+    {
+      "shot": "04",
+      "first": 97,
+      "frames": 31,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "04-01",
+          "action": "亮线沿着接缝裂开",
+          "frame": 97
+        },
+        {
+          "panel": "04-02",
+          "action": "碎片从画面右侧迸出来",
+          "frame": 115
+        }
+      ]
+    },
+    {
+      "shot": "04W",
+      "first": 128,
+      "frames": 48,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "04W-01",
+          "action": "一条快断掉的线，一个远远的人影",
+          "frame": 128
+        }
+      ]
+    },
+    {
+      "shot": "V1",
+      "first": 176,
+      "frames": 32,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "V1-01",
+          "action": "近星还占着左下角",
+          "frame": 176
+        }
+      ]
+    },
+    {
+      "shot": "05",
+      "first": 208,
+      "frames": 36,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "05-01",
+          "action": "薄雾和靴尖之间，隔着很长一段距离",
+          "frame": 208
+        }
+      ]
+    },
+    {
+      "shot": "V2",
+      "first": 244,
+      "frames": 26,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "V2-01",
+          "action": "远星的浅色尘带仍朝右上方倾斜",
+          "frame": 244
+        }
+      ]
+    },
+    {
+      "shot": "07a",
+      "first": 270,
+      "frames": 17,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "07a-01",
+          "action": "手腕松着，手指顺着风垂下",
+          "frame": 270
+        }
+      ]
+    },
+    {
+      "shot": "07b",
+      "first": 287,
+      "frames": 13,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "07b-01",
+          "action": "衣料和工具袋先离开身体",
+          "frame": 287
+        }
+      ]
+    },
+    {
+      "shot": "V3",
+      "first": 300,
+      "frames": 20,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "V3-01",
+          "action": "近星只剩薄薄一道弧",
+          "frame": 300
+        }
+      ]
+    },
+    {
+      "shot": "08I",
+      "first": 320,
+      "frames": 34,
+      "take": "08",
+      "offset": 0,
+      "poses": [
+        {
+          "panel": "08I-01",
+          "action": "先看清双手都没枕在头后",
+          "frame": 320
+        },
+        {
+          "panel": "08I-02",
+          "action": "右肘打开，另一只手还垂着",
+          "frame": 340
+        }
+      ]
+    },
+    {
+      "shot": "V4",
+      "first": 354,
+      "frames": 16,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "V4-01",
+          "action": "近处的暗弧退到画角",
+          "frame": 354
+        }
+      ]
+    },
+    {
+      "shot": "08L",
+      "first": 370,
+      "frames": 26,
+      "take": "08",
+      "offset": 34,
+      "poses": [
+        {
+          "panel": "08L-01",
+          "action": "左肘张开，手掌藏到头发下面",
+          "frame": 370
+        }
+      ]
+    },
+    {
+      "shot": "V5",
+      "first": 396,
+      "frames": 12,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "V5-01",
+          "action": "暗弧退尽，剩下远处的矿物星",
+          "frame": 396
+        }
+      ]
+    },
+    {
+      "shot": "08R",
+      "first": 408,
+      "frames": 64,
+      "take": "08",
+      "offset": 60,
+      "poses": [
+        {
+          "panel": "08R-01",
+          "action": "双手托住后脑，嘴角还平着",
+          "frame": 408
+        },
+        {
+          "panel": "08R-02",
+          "action": "停一拍，才看见那点笑意",
+          "frame": 434
+        },
+        {
+          "panel": "08R-03",
+          "action": "镜头拉开，脚踝悠悠地叠在一起",
+          "frame": 460
+        }
+      ]
+    },
+    {
+      "shot": "09",
+      "first": 472,
+      "frames": 57,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "09-01",
+          "action": "双手还枕在脑后",
+          "frame": 472
+        },
+        {
+          "panel": "09-02",
+          "action": "绳已绷紧，腿还在原来的高度",
+          "frame": 483
+        },
+        {
+          "panel": "09-03",
+          "action": "手臂松开，膝盖弯下来",
+          "frame": 491
+        },
+        {
+          "panel": "09-04",
+          "action": "重心落入吊带，双脚悬空",
+          "frame": 505
+        }
+      ]
+    },
+    {
+      "shot": "10",
+      "first": 529,
+      "frames": 23,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "10-01",
+          "action": "布面还皱着，惯性把腿带向前",
+          "frame": 529
+        },
+        {
+          "panel": "10-02",
+          "action": "伞面吃满风，腿自然垂下",
+          "frame": 535
+        },
+        {
+          "panel": "10-03",
+          "action": "她在暮色里变成一个小点",
+          "frame": 542
+        }
+      ]
+    },
+    {
+      "shot": "11",
+      "first": 552,
+      "frames": 48,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "11-01",
+          "action": "两台发动机擦过平原上方",
+          "frame": 552
+        },
+        {
+          "panel": "11-02",
+          "action": "地平线沉下去，双尾迹向远处收紧",
+          "frame": 572
+        }
+      ]
+    },
+    {
+      "shot": "12",
+      "first": 600,
+      "frames": 24,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "12-01",
+          "action": "鞋底和影子之间还透着光",
+          "frame": 600
+        },
+        {
+          "panel": "12-02",
+          "action": "第一只脚接住重量",
+          "frame": 605
+        },
+        {
+          "panel": "12-03",
+          "action": "另一只脚跟上",
+          "frame": 612
+        },
+        {
+          "panel": "12-04",
+          "action": "双脚踩实，停半拍",
+          "frame": 617
+        }
+      ]
+    },
+    {
+      "shot": "12B",
+      "first": 624,
+      "frames": 124,
+      "take": "12B",
+      "offset": 0,
+      "poses": [
+        {
+          "panel": "12B-01",
+          "action": "站稳之后，伞还没落地",
+          "frame": 624
+        },
+        {
+          "panel": "12B-02",
+          "action": "绳往后带，膝盖卸力",
+          "frame": 651
+        },
+        {
+          "panel": "12B-03",
+          "action": "臀部先碰地，扬起一点灰",
+          "frame": 680
+        },
+        {
+          "panel": "12B-04",
+          "action": "腰背继续向后倒，绳子松了",
+          "frame": 710
+        },
+        {
+          "panel": "12B-05",
+          "action": "肩背着地，双腿向前伸直",
+          "frame": 740
+        }
+      ]
+    },
+    {
+      "shot": "15Ta",
+      "first": 748,
+      "frames": 29,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "15Ta-01",
+          "action": "伞布从画面右边落到她头上",
+          "frame": 748
+        },
+        {
+          "panel": "15Ta-02",
+          "action": "只剩两只靴尖",
+          "frame": 763
+        }
+      ]
+    },
+    {
+      "shot": "15Tb",
+      "first": 777,
+      "frames": 16,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "15Tb-01",
+          "action": "两处布褶被她从下面顶起",
+          "frame": 777
+        }
+      ]
+    },
+    {
+      "shot": "13",
+      "first": 793,
+      "frames": 124,
+      "take": "13",
+      "offset": 0,
+      "poses": [
+        {
+          "panel": "13-01",
+          "action": "她把伞布拽到画面右边",
+          "frame": 793
+        },
+        {
+          "panel": "13-02",
+          "action": "眼睛还闭着，先换一口气",
+          "frame": 824
+        },
+        {
+          "panel": "13-03",
+          "action": "睁眼，发梢贴在地面",
+          "frame": 847
+        },
+        {
+          "panel": "13-04",
+          "action": "视线离开正上方",
+          "frame": 873
+        },
+        {
+          "panel": "13-05",
+          "action": "目光停住，镜片上有一束光",
+          "frame": 909
+        }
+      ]
+    },
+    {
+      "shot": "14",
+      "first": 917,
+      "frames": 80,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "14-01",
+          "action": "沿用上一镜的脸，推进到眉眼",
+          "frame": 917
+        },
+        {
+          "panel": "14-02",
+          "action": "在右侧镜片里辨认出双尾迹",
+          "frame": 934
+        },
+        {
+          "panel": "14-03",
+          "action": "左下角映出浅色尘带和弧形亮边",
+          "frame": 956
+        },
+        {
+          "panel": "14-04",
+          "action": "亮边留在原位，四周变回深空",
+          "frame": 972
+        }
+      ]
+    },
+    {
+      "shot": "15",
+      "first": 997,
+      "frames": 83,
+      "take": null,
+      "offset": null,
+      "poses": [
+        {
+          "panel": "15-01",
+          "action": "第二艘船的船首从右下探进来",
+          "frame": 997
+        },
+        {
+          "panel": "15-02",
+          "action": "近处出现橙色货箱，远船还在",
+          "frame": 1018
+        },
+        {
+          "panel": "15-03",
+          "action": "让一整列物资舱接管画面",
+          "frame": 1041
+        }
+      ]
+    }
+  ],
+  "h3": {
+    "13": {
+      "prompt": "一段五秒的日本二维手绘动画，沿用参考图中同一位机械师的五官比例和发型。参考画按时间顺序描绘她的动作。蓝黑色蓬松短发、偏分的刘海、深蓝方护目镜始终推在额头，浅杏色翻领衬衫和深色内搭。大而简洁的深靛色方形眼睛，瞳中一点方形亮光，极小的嘴。可爱克制的表情，细靛线，干净的双色平涂，杏橙伞布和灰紫色月尘。\n摄影机在她正上方向下垂直俯拍正脸，头顶朝画面上方。她全程仰躺，后脑和肩背贴地，短发散开压在石屑间。起初橙白相间的降落伞布遮了半张脸，双眼轻闭。她用自己左手抓住布边，把布往画面右侧轻轻推开，手和布移出画面。先露出额上的护目镜和闭着的双眼。嘴微张，肩胸起伏，短促喘两口气。第二秒才缓缓睁开眼睛，视线朝画面左上方追着天空中的一个点。摄影机平稳缓慢地靠近，最后停在脸部近景，额头的镜片闪过一线细微的光，嘴角有了一丝笑意。单镜头，始终保持朝向，无切镜无字幕，只有伞布摩擦、风声和轻微的呼吸声。",
+      "sha256": "d7676da39f002fd0196dae2fc885aea38534f93daded1c4c7a2bab3ead19396f",
+      "boundKeyframes": [],
+      "versions": {
+        "B1": {
+          "imageReferences": [
+            "13-01"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/13B1.json"
+        },
+        "A1": {
+          "imageReferences": [
+            "13-01"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/13A1.json"
+        },
+        "B4": {
+          "imageReferences": [
+            "13-01",
+            "13-02",
+            "13-03",
+            "13-05"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/13B4.json"
+        },
+        "A4": {
+          "imageReferences": [
+            "13-01",
+            "13-02",
+            "13-03",
+            "13-05"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/13A4.json"
+        }
+      }
+    },
+    "08": {
+      "prompt": "一段五秒的日本二维手绘动画，连续跟拍一个动作。画中只有参考图里的同一位机械师，参考画按时间顺序描绘她的动作。前额是深蓝色方形护目镜，蓝黑色蓬松短发，浅杏色卷袖工作衬衣内搭深色圆领，橙色工装长裤，深色小工具包固定在本人右髋。纤细深靛线，干净的双色赛璐璐平涂，灰紫色月尘平原。强风拂过发梢和袖口。\n镜头在她正上方垂直拍向地面。她仰面高速下坠，背朝地，脸朝天，远在下方的银紫色平原薄雾掠过，细小石纹迅速放大。镜头上缘只见她的嘴角、下巴和发梢，眼睛在画外。开场双臂松松垂在身旁，身体轻轻倾斜。第一秒，她本人的右臂从画面左边先抬起，指尖从右耳旁滑入发后，此时另一臂仍垂着。第二秒另一手从画面右边跟上。第三秒两只手掌心贴着后脑，手指被头发完全遮住，双肘展开，肩膀放松。最后一秒略微推近，嘴角只扬起一点。她早料到这次升空会失败，像躺在吊床里一样悠闲。全程一个连贯镜头，无切换，无字幕，只有风声和衣料声。",
+      "sha256": "69357895513d147c488787a788c6ddfd835649da2a2ec0f8a56dc286587d4b57",
+      "boundKeyframes": [],
+      "versions": {
+        "B1": {
+          "imageReferences": [
+            "08I-01"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/08B1.json"
+        },
+        "A1": {
+          "imageReferences": [
+            "08I-01"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/08A1.json"
+        },
+        "B4": {
+          "imageReferences": [
+            "08I-01",
+            "08I-02",
+            "08L-01",
+            "08R-02"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/08B4.json"
+        },
+        "A4": {
+          "imageReferences": [
+            "08I-01",
+            "08I-02",
+            "08L-01",
+            "08R-02"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/08A4.json"
+        }
+      }
+    },
+    "12B": {
+      "prompt": "一段五秒的日本二维手绘动画，单个固定全身镜头。画中只有参考图里的同一位机械师，参考画按时间顺序描绘她的动作。蓝黑短发，方形深蓝护目镜推在额头，浅杏色卷袖工作衬衣，橙色工装长裤，深色厚底靴，背后是小型深蓝伞包。纤细的靛色线条，干净双色平涂，深蓝星空下的银紫色月尘平原，低而平的地平线。\n从她左侧略偏后方拍。人物面向画面左边，靴底已经踩实。她先静静站稳半拍，右上方杏橙相间的伞布还兜着风，松垂的绳子渐渐拉直。第一秒后肩带从背后往画面右方轻牵，肩先向右，脚跟仍在原地。双臂本能地伸向左边找平衡，膝盖弯下来，臀部下沉。到第三秒屁股先坐在平地上，扬起一小撮尘土，双靴向左滑出。随即背部缓缓往后靠，肩胛着地，最后后脑贴地。末尾停半拍，她仰面平躺，脚在画面左侧，头在右侧，伞绳松弛，伞布在画面右上缓缓落下。全程镜头静止，动作有重量和惯性。只有风、绳索绷紧和两次轻轻触地的声音，无对白无字幕。",
+      "sha256": "5e4ba7362de67058881532bc09ff7ff382e12bb6d858abcd61e11e333fd1725d",
+      "boundKeyframes": [],
+      "versions": {
+        "B1": {
+          "imageReferences": [
+            "12B-01"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/12BB1.json"
+        },
+        "A1": {
+          "imageReferences": [
+            "12B-01"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/12BA1.json"
+        },
+        "B4": {
+          "imageReferences": [
+            "12B-01",
+            "12B-02",
+            "12B-03",
+            "12B-05"
+          ],
+          "videoSteps": [],
+          "seed": 42,
+          "log": "log/12BB4.json"
+        },
+        "A4": {
+          "imageReferences": [
+            "12B-01",
+            "12B-02",
+            "12B-03",
+            "12B-05"
+          ],
+          "videoSteps": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seed": 42,
+          "log": "log/12BA4.json"
+        }
+      }
+    }
+  }
+}
